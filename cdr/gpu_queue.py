@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,13 @@ JOBS_FILE = QUEUE_DIR / "jobs.json"
 STATUS_FILE = QUEUE_DIR / "status.json"
 PID_FILE = QUEUE_DIR / "daemon.pid"
 PY_BIN = os.environ.get("PY", sys.executable or shutil.which("python") or "python")
+DEFAULT_RESERVATION_START = "2026-11-01 00:00:00"
+
+
+def reservation_start_epoch(not_before: str = DEFAULT_RESERVATION_START) -> float:
+    """Parse local reservation start timestamp 'YYYY-MM-DD HH:MM:SS' into epoch seconds."""
+    dt = datetime.strptime(not_before, "%Y-%m-%d %H:%M:%S")
+    return dt.timestamp()
 
 
 def default_jobs() -> list[dict]:
@@ -263,7 +271,21 @@ def refresh_summaries() -> None:
     subprocess.run([PY_BIN, "-m", "cdr.stats"], cwd=ROOT, env=env, check=False)
 
 
-def run_daemon(allowed_gpus: list[int], min_free_mb: int, max_per_gpu: int, poll_sec: float) -> None:
+def run_daemon(
+    allowed_gpus: list[int],
+    min_free_mb: int,
+    max_per_gpu: int,
+    poll_sec: float,
+    not_before: str = DEFAULT_RESERVATION_START,
+    force_now: bool = False,
+) -> None:
+    if not force_now and time.time() < reservation_start_epoch(not_before):
+        print(
+            f"[queue] current time ({time.strftime('%Y-%m-%d %H:%M:%S %Z')}) is before "
+            f"reservation start ({not_before}). Refusing to start GPU jobs.",
+            flush=True,
+        )
+        return
     QUEUE_DIR.mkdir(parents=True, exist_ok=True)
     PID_FILE.write_text(f"{os.getpid()}\n")
     jobs = init_queue_file()
@@ -419,6 +441,8 @@ def main() -> None:
     d_p.add_argument("--min-free-mb", type=int, default=4500)
     d_p.add_argument("--max-per-gpu", type=int, default=1)
     d_p.add_argument("--poll-sec", type=float, default=5.0)
+    d_p.add_argument("--not-before", default=DEFAULT_RESERVATION_START)
+    d_p.add_argument("--force-now", action="store_true")
 
     sub.add_parser("status")
     sub.add_parser("init")
@@ -431,7 +455,14 @@ def main() -> None:
         print_status()
     elif args.cmd == "daemon":
         gpus = [int(x.strip()) for x in args.gpus.split(",") if x.strip()]
-        run_daemon(gpus, args.min_free_mb, args.max_per_gpu, args.poll_sec)
+        run_daemon(
+            gpus,
+            args.min_free_mb,
+            args.max_per_gpu,
+            args.poll_sec,
+            not_before=args.not_before,
+            force_now=args.force_now,
+        )
 
 
 if __name__ == "__main__":

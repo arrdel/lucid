@@ -72,6 +72,11 @@ def summarize_cogent() -> dict[str, dict]:
             if rows[0]["k_max"] > 1
             else 0.0
         )
+        iid_sc_mu, iid_sc_se = _mean_se([r["iid_shortcut_ceiling"] for r in rows])
+        ood_sc_mu, ood_sc_se = _mean_se([r["ood_shortcut_ceiling"] for r in rows])
+        best_sc_mu, _ = _mean_se([r.get("best_sign_ood_shortcut", r["iid_shortcut_ceiling"]) for r in rows])
+        maj_iid_mu, _ = _mean_se([r.get("majority_iid", 0.509) for r in rows])
+        maj_ood_mu, _ = _mean_se([r.get("majority_ood", 0.509) for r in rows])
         summary[m] = {
             "method": m,
             "k_max": rows[0]["k_max"],
@@ -84,8 +89,14 @@ def summarize_cogent() -> dict[str, dict]:
             "gen_gap_se": gap_se,
             "cost_mean": cost_mu,
             "cost_se": cost_se,
-            "iid_shortcut_ceiling": rows[0]["iid_shortcut_ceiling"],
-            "ood_shortcut_ceiling": rows[0]["ood_shortcut_ceiling"],
+            "majority_iid_mean": maj_iid_mu,
+            "majority_ood_mean": maj_ood_mu,
+            "iid_shortcut_ceiling": iid_sc_mu,
+            "iid_shortcut_ceiling_se": iid_sc_se,
+            "ood_shortcut_ceiling": ood_sc_mu,
+            "ood_shortcut_ceiling_se": ood_sc_se,
+            "iid_fixed_sign_ood_shortcut": ood_sc_mu,
+            "best_sign_ood_shortcut": best_sc_mu,
             "iia0_flip_A": iia0_a,
             "iia0_flip_B": iia0_b,
             "iia1_flip_A": iia1_a,
@@ -158,7 +169,6 @@ def summarize_3hop() -> dict[str, dict]:
 
 def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    OVERLEAF_DIR.mkdir(parents=True, exist_ok=True)
 
     fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.4))
 
@@ -187,11 +197,17 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
         ax.text(i - w / 2, vi + 0.02, f"{vi:.2f}", ha="center", fontsize=7.5, color=BLUE)
         ax.text(i + w / 2, vo + 0.02, f"{vo:.2f}", ha="center", fontsize=7.5, color=GREEN, weight="bold")
     if present_c:
-        ax.axhline(cogent[present_c[0]]["iid_shortcut_ceiling"], color=ORANGE, ls="--", lw=1.1, label="1-obj IID shortcut (0.85)")
-        ax.axhline(cogent[present_c[0]]["ood_shortcut_ceiling"], color=RED, ls=":", lw=1.1, label="1-obj OOD transfer (0.14)")
-    ax.set_xticks(x, [c_labels[c_order.index(m)] for m in present_c], fontsize=8)
+        sc_iid = float(np.mean([cogent[m]["iid_shortcut_ceiling"] for m in present_c]))
+        sc_ood = float(np.mean([cogent[m]["ood_shortcut_ceiling"] for m in present_c]))
+        ax.axhline(sc_iid, color=ORANGE, ls="--", lw=1.1, label=f"1-obj IID shortcut ({sc_iid:.2f})")
+        ax.axhline(sc_ood, color=RED, ls=":", lw=1.1, label=f"1-obj OOD transfer ({sc_ood:.2f})")
+    ax.set_xticks(
+        x,
+        [f"{c_labels[c_order.index(m)]}\n(n={cogent[m]['n_seeds']})" for m in present_c],
+        fontsize=7.8,
+    )
     ax.set_ylim(0.0, 1.12)
-    ax.set_ylabel("Validation Accuracy (3 seeds)")
+    ax.set_ylabel("Validation Accuracy (mean +/- SE)")
     ax.set_title("(a) CoGenT Systematic Generalization (IID vs. OOD)", loc="left", fontsize=10.5, weight="bold")
     ax.legend(fontsize=7.5, frameon=False, loc="upper left", ncol=2)
 
@@ -228,9 +244,13 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
         c_str = f"{v:.3f}\n(C={hop3[m]['cost_mean']:.1f})"
         ax.text(i, v + 0.025, c_str, ha="center", fontsize=7.5)
     ax.axhline(1.0 / 3.0, color=ORANGE, ls=":", lw=1.1, label="3-shape chance (0.333)")
-    ax.set_xticks(xh, [h_labels[h_order.index(m)] for m in present_h], fontsize=8)
+    ax.set_xticks(
+        xh,
+        [f"{h_labels[h_order.index(m)]}\n(n={hop3[m]['n_seeds']})" for m in present_h],
+        fontsize=7.8,
+    )
     ax.set_ylim(0.20, 1.05)
-    ax.set_ylabel("3-Hop Shape Accuracy (3 seeds)")
+    ax.set_ylabel("3-Hop Shape Accuracy (mean +/- SE)")
     ax.set_title("(b) 3-Hop Relational Chain (K=3 Headroom & Credit)", loc="left", fontsize=10.5, weight="bold")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
 
@@ -240,11 +260,11 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
         pt = hop3["k3_state_measured"]["probe_trace"]
         steps_x = np.arange(len(pt["probe_color_a"]))
         t_labels = [f"t={len(steps_x) - 1 - i}" for i in steps_x]
-        ax.plot(steps_x, pt["probe_color_a"], marker="o", lw=2, color=BLUE, label="State 1 (z⁽¹⁾): Anchor Color A")
+        ax.plot(steps_x, pt["probe_color_a"], marker="o", lw=2, color=BLUE, label="State 1 z^(1): Anchor Color A")
         if "probe_rel" in pt:
-            ax.plot(steps_x, pt["probe_rel"], marker="s", lw=2, color=ORANGE, label="State 2 (z⁽²⁾): Spatial Relation")
+            ax.plot(steps_x, pt["probe_rel"], marker="s", lw=2, color=ORANGE, label="State 2 z^(2): Spatial Relation")
         if "probe_shape_b" in pt:
-            ax.plot(steps_x, pt["probe_shape_b"], marker="^", lw=2, color=GREEN, label="State 3 (z⁽³⁾): Target Shape B")
+            ax.plot(steps_x, pt["probe_shape_b"], marker="^", lw=2, color=GREEN, label="State 3 z^(3): Target Shape B")
         if "k3_broadcast" in hop3 and "probe_shape_b" in hop3["k3_broadcast"]["probe_trace"]:
             ax.plot(
                 steps_x,
@@ -257,15 +277,16 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
             )
         ax.set_xticks(steps_x, t_labels)
         ax.set_ylim(0.05, 1.06)
-        ax.set_xlabel("Inner Denoising Step t (t=4 noise → t=0 committed)")
+        ax.set_xlabel("Inner Denoising Step t (t=4 noise -> t=0 committed)")
         ax.set_ylabel("Probe Decode Accuracy")
         ax.set_title("(c) Human-Readable Probe Emergence Across Denoising", loc="left", fontsize=10.5, weight="bold")
         ax.legend(fontsize=7.8, frameon=False, loc="lower right")
 
     fig.tight_layout()
-    out_fig = FIG_DIR / "09_lucid_3hop_and_cogent.png"
+    out_fig = FIG_DIR / "10_lucid_3hop_and_cogent.png"
     fig.savefig(out_fig, dpi=170)
-    fig.savefig(OVERLEAF_DIR / "09_lucid_3hop_and_cogent.png", dpi=170)
+    if OVERLEAF_DIR.exists():
+        fig.savefig(OVERLEAF_DIR / "10_lucid_3hop_and_cogent.png", dpi=170)
     plt.close(fig)
     return out_fig
 

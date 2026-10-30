@@ -54,5 +54,9 @@
     "ctrl_move_other_state0": 1.0,
     "ctrl_move_other_state1": 1.0,
     "swap_all_move_other": 1.0
-  }
+  },
+  "majority_iid": 0.503000020980835,
+  "majority_ood": 0.503000020980835,
+  "iid_fixed_sign_ood_shortcut": 0.13899999856948853,
+  "best_sign_ood_shortcut": 0.8610000014305115
 }

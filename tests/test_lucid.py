@@ -90,15 +90,59 @@ def test_lucid_3hop_rollout_probes_and_twins():
     assert len(ev["causal"]["probe_trace"]["probe_shape_b"]) == cfg.t_max + 1
 
 
-def test_cogent_splits_invert_single_object_shortcut():
-    from pathlib import Path
-    from cdr.cogent_gen import evaluate_single_object_shortcut
+def _synthetic_cogent_raw(n: int = 240, seed: int = 0) -> dict[str, torch.Tensor]:
+    """In-repo synthetic binding dataset so CoGenT tests run without external CLEVR files."""
+    from cdr.bind_data import FEAT_DIM as B_FEAT, N_OBJECTS as B_OBJ, QUESTION_DIM as B_Q, SIDE_DIM as B_SIDE
 
-    root = Path(__file__).resolve().parents[1] / "data" / "CLEVR_v1.0"
-    if not (root / "cdr_bind" / "val_1000.pt").exists():
-        return
-    splits = build_cogent_splits(root, n_train=8000, n_val=1000, bias_prob=0.85, seed=0)
-    sc = evaluate_single_object_shortcut(splits["val_iid"], splits["val_ood"])
-    # In Condition A (IID), single-object threshold achieves ~0.85+; on Condition B (OOD), it drops to ~0.15
+    g = torch.Generator().manual_seed(seed)
+    scene = torch.zeros(n, B_OBJ, B_FEAT)
+    question = torch.zeros(n, B_Q)
+    # Assign distinct colors 0 and 1 to slots 0 and 1
+    scene[:, 0, 0] = 1.0
+    scene[:, 0, 8] = 1.0
+    scene[:, 0, -1] = 1.0
+    scene[:, 1, 1] = 1.0
+    scene[:, 1, 9] = 1.0
+    scene[:, 1, -1] = 1.0
+    question[:, 0] = 1.0
+    question[:, 8 + 1] = 1.0
+    answer = torch.randint(0, 2, (n,), generator=g)
+    return {
+        "scene": scene,
+        "question": question,
+        "answer": answer,
+        "relation": torch.full((n,), 2, dtype=torch.long),
+        "unrelated": torch.zeros(n, dtype=torch.long),
+        "side": torch.zeros(n, B_SIDE),
+    }
+
+
+def test_cogent_splits_invert_single_object_shortcut():
+    from cdr.cogent_gen import apply_cogent_layout, evaluate_single_object_shortcut
+
+    raw = _synthetic_cogent_raw(n=240, seed=0)
+    val_iid = apply_cogent_layout(raw, bias_prob=0.85, ood=False, split_seed=20)
+    val_ood = apply_cogent_layout(raw, bias_prob=0.85, ood=True, split_seed=30)
+
+    ceil_iid = shortcut_ceiling({"scene": val_iid.scene, "question": val_iid.question, "answer": val_iid.answer})
+    ceil_ood = shortcut_ceiling({"scene": val_ood.scene, "question": val_ood.question, "answer": val_ood.answer})
+    sc = evaluate_single_object_shortcut(val_iid, val_ood)
+
+    # 1. Best-sign ceiling (scanning both signs +1 and -1) stays ~0.85 on both splits
+    assert ceil_iid["x_A_only"] > 0.80
+    assert ceil_ood["x_A_only"] > 0.80
+    assert abs(sc["best_sign_ood_shortcut"] - ceil_ood["x_A_only"]) < 1e-6
+
+    # 2. Fixed-sign shortcut (threshold and sign fit on IID Condition A) achieves >0.80 on IID
+    #    but collapses below 0.25 on OOD Condition B where the single-object bias is inverted.
     assert sc["iid_shortcut_acc"] > 0.80
-    assert sc["ood_shortcut_acc"] < 0.25
+    assert sc["iid_fixed_sign_ood_shortcut"] < 0.25
+
+
+def test_gpu_queue_reservation_gate():
+    from cdr.gpu_queue import DEFAULT_RESERVATION_START, reservation_start_epoch, run_daemon
+
+    assert DEFAULT_RESERVATION_START == "2026-11-01 00:00:00"
+    assert reservation_start_epoch("2026-11-01 00:00:00") > reservation_start_epoch("2026-10-30 00:00:00")
+    # Calling run_daemon with a future reservation timestamp must return immediately without touching GPUs
+    run_daemon([0, 1, 2, 3, 4, 5, 6, 7], 4500, 1, 5.0, not_before="2099-11-01 00:00:00", force_now=False)

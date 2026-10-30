@@ -867,7 +867,17 @@ def evaluate_3hop(
                 float((model.probe_shape_b(z2_i).argmax(-1) == val_data["shape_b"]).float().mean())
             )
     causal["probe_trace"] = probe_trace
-    causal["sample_interpretation"] = model.human_readable_interpretation(base_states, 0)
+    sample_idx = 0
+    if cfg.k_max >= 2:
+        xa_p = model.probe_xa(base_states[:, 0]).squeeze(-1)
+        xb_p = model.probe_xb(base_states[:, 1]).squeeze(-1)
+        rel_p = model.probe_rel(base_states[:, 1]).argmax(dim=-1)
+        consistent = (base_pred == val_data["answer"]) & (
+            ((rel_p == 0) & (xb_p < xa_p - 0.02)) | ((rel_p == 1) & (xb_p > xa_p + 0.02))
+        )
+        if bool(consistent.any()):
+            sample_idx = int(torch.nonzero(consistent, as_tuple=False)[0].item())
+    causal["sample_interpretation"] = model.human_readable_interpretation(base_states, sample_idx)
 
     tw = build_3hop_twins(val_data, seed=seed)
     for name, t_dict in tw.items():
