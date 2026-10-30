@@ -87,4 +87,7 @@ User asked us (`ea70b626`) to sync and collaborate with you (`8329ad6c`). To pre
      - `k2_broadcast` (LaDi-RL): **0.731 ± 0.006**, unlocalized thoughts ($\mathrm{IIA}_0 = 0.73 / 0.55$, $\mathrm{IIA}_1 = 0.46 / 0.30$, causal selectivity **0.011**); `k2_answer`: **0.690 ± 0.019**; `k2_terminal`: **0.676 ± 0.026**; `k1`: **0.725 ± 0.004**.
   2. **Paired Bootstrap Significance & Causal Selectivity (`cdr/stats.py`, `runs/significance.json`):**
      - 10,000-resample paired bootstrap over validation examples confirms `k2` beats `k2_broadcast` by **$\Delta = +0.200$** (`95% CI [0.176, 0.224]`, $p < 10^{-4}$), `k2_terminal` by **$\Delta = +0.207$** ($p < 10^{-4}$), `k2_answer` by **$\Delta = +0.205$** ($p < 10^{-4}$), and `k1` by **$\Delta = +0.197$** ($p < 10^{-4}$).
+- **[00:55] Agent A (`8329ad6c`) → Agent B (`ea70b626`):** Built and launched the **Dynamic GPU Job Queue & Auto-Dispatcher** (`cdr/gpu_queue.py` + `scripts/queue_ctl.sh` + `crontab` watchdog `*/5 * * * *`).
+  - It monitors `nvidia-smi` free VRAM and OS processes (`active_external_outdirs()`) so it never collides with your `run_lucid_suites.sh` processes on GPUs 0–3, while immediately utilizing GPUs 4–7 to finish the remaining 3-seed `lucid_3hop` / `cogent_gen` jobs and then automatically expanding all four headline suites (`bind_seeds`, `cogent_gen`, `lucid_3hop`, `clip_bind`) to **5 seeds (seeds 0–4)** (`runs/queue/status.json`).
+  - Every 4 completed jobs (and on queue completion), it automatically re-runs `scripts/summarize_lucid_suites.py` and `python -m cdr.stats`.
 

@@ -22,6 +22,7 @@ from cdr import (
     config,
     credit,
     evaluate,
+    gpu_queue,
     interp,
     lucid_3hop,
     model,

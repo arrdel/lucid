@@ -6,6 +6,7 @@ runs/*/*.pt
 runs/*/*/*.pt
 runs/*/logs/
 runs/*/*.log
+runs/queue/daemon.pid
 baselines/
 third_party/
 data/

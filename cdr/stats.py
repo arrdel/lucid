@@ -57,7 +57,7 @@ def _bind_seed_hits(method_dir: str, device: torch.device) -> np.ndarray:
         side=val_ds.side.to(device),
     )
     seed_hits = []
-    for s in (0, 1, 2):
+    for s in range(5):
         ckpt_path = ROOT / "runs/bind_seeds" / f"s{s}_{method_dir}" / "checkpoint.pt"
         if not ckpt_path.exists():
             continue
