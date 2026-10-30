@@ -289,6 +289,7 @@ class Lucid3HopModel(nn.Module):
 
         self.pointer_query = nn.Sequential(nn.Linear(h, h), nn.GELU(), nn.Linear(h, h))
         self.pointer_key = nn.Linear(h, h)
+        self.pointer_rel = nn.Sequential(nn.Linear(3 * h, h), nn.GELU(), nn.Linear(h, 1))
         self.slot_value = nn.Linear(h, h)
         self.clean_head = nn.Sequential(nn.Linear(2 * h, h), nn.GELU(), nn.Linear(h, d))
 
@@ -329,6 +330,10 @@ class Lucid3HopModel(nn.Module):
         q = self.pointer_query(h + self.prefix_embed(prefix) + self.state_embed(idx))
         keys = self.pointer_key(tokens)
         scores = torch.einsum("bnh,bh->bn", keys, q) / math.sqrt(tokens.shape[-1])
+        # Pairwise spatial relation interaction with prefix for k >= 1
+        rel_interact = self.pointer_rel(torch.cat([tokens, self.prefix_embed(prefix).unsqueeze(1).expand_as(tokens), h.unsqueeze(1).expand_as(tokens)], dim=-1)).squeeze(-1)
+        if k > 0:
+            scores = scores + rel_interact
         return scores.masked_fill(~present, -1e9)
 
     def transition_mean(
@@ -402,8 +407,19 @@ class Lucid3HopModel(nn.Module):
 
     def state_ground_target(self, batch: dict[str, torch.Tensor], k: int) -> torch.Tensor:
         rows = torch.arange(batch["scene"].shape[0], device=batch["scene"].device)
-        slot_idx = self.target_slot_for_state(batch, k)
-        sfeat = batch["scene"][rows, slot_idx, :14] * 2.0 - 1.0
+        if k == 0:
+            sfeat = batch["scene"][rows, batch["slot_a"], :14].clone() * 2.0 - 1.0
+            sfeat[:, X_IDX : X_IDX + 3] *= 3.0
+            return sfeat @ self.ground_proj
+        if k == 1:
+            sfeat = torch.zeros(batch["scene"].shape[0], 14, device=batch["scene"].device)
+            sfeat[:, : len(COLORS)] = batch["scene"][rows, batch["slot_b"], : len(COLORS)] * 2.0 - 1.0
+            sfeat[:, X_IDX : X_IDX + 3] = (batch["scene"][rows, batch["slot_b"], X_IDX : X_IDX + 3] * 2.0 - 1.0) * 3.0
+            return sfeat @ self.ground_proj
+        sfeat = torch.zeros(batch["scene"].shape[0], 14, device=batch["scene"].device)
+        sfeat[:, len(COLORS) : len(COLORS) + N_SHAPES] = (
+            batch["scene"][rows, batch["slot_b"], len(COLORS) : len(COLORS) + N_SHAPES] * 3.0
+        )
         return sfeat @ self.ground_proj
 
     def state_struct_target(self, batch: dict[str, torch.Tensor], k: int) -> torch.Tensor:
@@ -690,7 +706,7 @@ def rl_3hop_step(
         for k in range(cfg.k_max):
             lat = rollout["z_in"][:, k, 0]
             pref = (
-                torch.stack(states_built, dim=1).mean(dim=1).detach()
+                torch.stack(states_built, dim=1).mean(dim=1)
                 if states_built
                 else torch.zeros(bsz, cfg.slot_dim, device=device)
             )
@@ -706,15 +722,15 @@ def rl_3hop_step(
                 verifier_loss
                 + cfg.lambda_ground * F.mse_loss(lat, g_tgt)
                 + cfg.lambda_ground * F.cross_entropy(p_scores, slot_tgt)
-                + cfg.lambda_struct * F.cross_entropy(model.struct_head(lat.detach()), s_tgt)
+                + cfg.lambda_struct * F.cross_entropy(model.struct_head(lat), s_tgt)
             )
-        full_s = torch.stack([s.detach() for s in states_built], dim=1)
+        full_s = torch.stack(states_built, dim=1)
         full_v = torch.ones(bsz, cfg.k_max, dtype=torch.bool, device=device)
         verifier_loss = verifier_loss + F.cross_entropy(model.decode(full_s, full_v, h), grouped["answer"])
         if cfg.stop in ("denoise", "both") and cfg.t_max > 1:
             for k in range(cfg.k_max):
                 pref = (
-                    full_s[:, :k].mean(dim=1)
+                    full_s[:, :k].mean(dim=1).detach()
                     if k > 0
                     else torch.zeros(bsz, cfg.slot_dim, device=device)
                 )
@@ -863,9 +879,18 @@ def evaluate_3hop(
         if int(mask.sum()) == 0:
             mask = t_dict["valid"]
         for k in range(cfg.k_max):
-            swapped = base_states.clone()
-            swapped[:, k] = t_states[:, k]
-            p_swap = model.decode(swapped, all_valid, h).argmax(dim=-1)
+            # In a sequential chain z^(1) -> z^(2) -> z^(3), intervening on state k at committed step (i = t_max)
+            # and re-running downstream states k+1..K-1 measures the true causal effect IIA_k of state k!
+            p_states_k, _, _, _ = _fixed_3hop_rollout(
+                model,
+                val_data["scene"],
+                val_data["question"],
+                cfg,
+                z_init,
+                step_noise,
+                patch=(k, cfg.t_max, t_states[:, k]),
+            )
+            p_swap = model.decode(p_states_k, all_valid, h).argmax(dim=-1)
             tgt = t_dict["answer"] if name.startswith("flip") else base_pred
             key = f"iia_state{k}_{name}" if name.startswith("flip") else f"ctrl_{name}_state{k}"
             causal[key] = float((p_swap == tgt)[mask].float().mean())

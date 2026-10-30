@@ -1,0 +1,56 @@
+{
+  "method": "k1",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 2,
+  "k_max": 1,
+  "accuracy": 0.729370653629303,
+  "val_se": 0.011748801553334144,
+  "mean_cost": 4.0,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.6629371047019958,
+    "read_B_state0": 0.0237762238830328,
+    "col_within1_A_state0": 0.8937063217163086,
+    "col_within1_B_state0": 0.45874127745628357,
+    "iia_state0_flip_A": 1.0,
+    "clock_state0_flip_A": [
+      0.0,
+      0.44986072182655334,
+      0.8941503763198853,
+      1.0
+    ],
+    "iia_state0_flip_B": 1.0,
+    "clock_state0_flip_B": [
+      0.0,
+      0.2142857313156128,
+      0.785714328289032,
+      1.0
+    ],
+    "ctrl_noise_state0": 0.8571429252624512,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_move_other_state0": 1.0
+  },
+  "config": {
+    "method": "k1",
+    "seed": 2,
+    "k_max": 1,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "fixed"
+  }
+}

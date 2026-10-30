@@ -1,0 +1,77 @@
+{
+  "method": "k2",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 2,
+  "k_max": 2,
+  "accuracy": 0.7608391642570496,
+  "val_se": 0.011280372532337327,
+  "mean_cost": 8.0,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.6188811659812927,
+    "read_B_state0": 0.08251748234033585,
+    "col_within1_A_state0": 0.8377622961997986,
+    "col_within1_B_state0": 0.48671332001686096,
+    "read_A_state1": 0.20769231021404266,
+    "read_B_state1": 0.4300699532032013,
+    "col_within1_A_state1": 0.5741258859634399,
+    "col_within1_B_state1": 0.7391608953475952,
+    "iia_state0_flip_A": 0.9758453965187073,
+    "clock_state0_flip_A": [
+      0.0,
+      0.4057970941066742,
+      0.8582930564880371,
+      0.9855072498321533
+    ],
+    "iia_state1_flip_A": 0.02254428341984749,
+    "clock_state1_flip_A": [
+      0.0,
+      0.009661835618317127,
+      0.012882447801530361,
+      0.02254428341984749
+    ],
+    "iia_state0_flip_B": 0.039647575467824936,
+    "clock_state0_flip_B": [
+      0.0,
+      0.022026430815458298,
+      0.030837003141641617,
+      0.039647575467824936
+    ],
+    "iia_state1_flip_B": 0.9581497311592102,
+    "clock_state1_flip_B": [
+      0.0,
+      0.24008809030056,
+      0.7819383144378662,
+      0.9581497311592102
+    ],
+    "ctrl_noise_state0": 0.9823788404464722,
+    "ctrl_noise_state1": 0.9515417814254761,
+    "ctrl_stay_B_state0": 0.9971910119056702,
+    "ctrl_stay_B_state1": 0.9906367063522339,
+    "ctrl_move_other_state0": 0.994339644908905,
+    "ctrl_move_other_state1": 0.9990566372871399
+  },
+  "config": {
+    "method": "k2",
+    "seed": 2,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "fixed"
+  }
+}

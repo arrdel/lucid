@@ -1,0 +1,77 @@
+{
+  "method": "k2_terminal",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 2,
+  "k_max": 2,
+  "accuracy": 0.6244755387306213,
+  "val_se": 0.012805861864096567,
+  "mean_cost": 8.0,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.41678324341773987,
+    "read_B_state0": 0.027972029522061348,
+    "col_within1_A_state0": 0.6944056153297424,
+    "col_within1_B_state0": 0.42797204852104187,
+    "read_A_state1": 0.40349653363227844,
+    "read_B_state1": 0.0335664339363575,
+    "col_within1_A_state1": 0.6790210008621216,
+    "col_within1_B_state1": 0.429370641708374,
+    "iia_state0_flip_A": 0.5809524059295654,
+    "clock_state0_flip_A": [
+      0.0,
+      0.261904776096344,
+      0.4166666865348816,
+      0.6119047999382019
+    ],
+    "iia_state1_flip_A": 0.5666666626930237,
+    "clock_state1_flip_A": [
+      0.0,
+      0.21904762089252472,
+      0.36666667461395264,
+      0.5666666626930237
+    ],
+    "iia_state0_flip_B": 0.45000001788139343,
+    "clock_state0_flip_B": [
+      0.0,
+      0.15000000596046448,
+      0.25,
+      0.5
+    ],
+    "iia_state1_flip_B": 0.45000001788139343,
+    "clock_state1_flip_B": [
+      0.0,
+      0.20000000298023224,
+      0.30000001192092896,
+      0.45000001788139343
+    ],
+    "ctrl_noise_state0": 0.949999988079071,
+    "ctrl_noise_state1": 1.0,
+    "ctrl_stay_B_state0": 0.9999999403953552,
+    "ctrl_stay_B_state1": 0.9999999403953552,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552
+  },
+  "config": {
+    "method": "k2_terminal",
+    "seed": 2,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "terminal_critic",
+    "stop": "fixed"
+  }
+}

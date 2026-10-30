@@ -1,0 +1,77 @@
+{
+  "method": "k2_broadcast",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 0,
+  "k_max": 2,
+  "accuracy": 0.7419580817222595,
+  "val_se": 0.011570890854525062,
+  "mean_cost": 8.0,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.6286713480949402,
+    "read_B_state0": 0.018881119787693024,
+    "col_within1_A_state0": 0.9153846502304077,
+    "col_within1_B_state0": 0.4629370868206024,
+    "read_A_state1": 0.5930070281028748,
+    "read_B_state1": 0.021678322926163673,
+    "col_within1_A_state1": 0.9000000357627869,
+    "col_within1_B_state1": 0.46433568000793457,
+    "iia_state0_flip_A": 0.743813693523407,
+    "clock_state0_flip_A": [
+      0.0,
+      0.22125181555747986,
+      0.5094614624977112,
+      0.7190684080123901
+    ],
+    "iia_state1_flip_A": 0.4323144257068634,
+    "clock_state1_flip_A": [
+      0.0,
+      0.16885007917881012,
+      0.29839885234832764,
+      0.4323144257068634
+    ],
+    "iia_state0_flip_B": 0.5,
+    "clock_state0_flip_B": [
+      0.0,
+      0.0555555559694767,
+      0.3888888955116272,
+      0.5
+    ],
+    "iia_state1_flip_B": 0.3888888955116272,
+    "clock_state1_flip_B": [
+      0.0,
+      0.1666666716337204,
+      0.2222222238779068,
+      0.3888888955116272
+    ],
+    "ctrl_noise_state0": 0.944444477558136,
+    "ctrl_noise_state1": 1.0,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552
+  },
+  "config": {
+    "method": "k2_broadcast",
+    "seed": 0,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "broadcast",
+    "stop": "fixed"
+  }
+}

@@ -16,6 +16,7 @@ from cdr import (
     clevr_data,
     clevr_train,
     cli,
+    clip_bind,
     clip_cache,
     cogent_gen,
     config,
@@ -27,6 +28,7 @@ from cdr import (
     optimize,
     rewards,
     rollout,
+    stats,
     tasks,
     train,
 )
@@ -61,6 +63,7 @@ __all__ = [
     "clevr_data",
     "clevr_train",
     "cli",
+    "clip_bind",
     "clip_cache",
     "cogent_gen",
     "config",
@@ -72,6 +75,7 @@ __all__ = [
     "optimize",
     "rewards",
     "rollout",
+    "stats",
     "tasks",
     "train",
 ]

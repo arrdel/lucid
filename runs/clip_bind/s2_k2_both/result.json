@@ -1,0 +1,77 @@
+{
+  "method": "k2_both",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 2,
+  "k_max": 2,
+  "accuracy": 0.7384615540504456,
+  "val_se": 0.011621540382712847,
+  "mean_cost": 7.795804500579834,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.5853146910667419,
+    "read_B_state0": 0.09020979702472687,
+    "col_within1_A_state0": 0.8314685821533203,
+    "col_within1_B_state0": 0.4993007183074951,
+    "read_A_state1": 0.2153846174478531,
+    "read_B_state1": 0.3741258978843689,
+    "col_within1_A_state1": 0.5916084051132202,
+    "col_within1_B_state1": 0.6916084289550781,
+    "iia_state0_flip_A": 0.9663093686103821,
+    "clock_state0_flip_A": [
+      0.0,
+      0.45329251885414124,
+      0.8545176386833191,
+      0.9877488613128662
+    ],
+    "iia_state1_flip_A": 0.027565084397792816,
+    "clock_state1_flip_A": [
+      0.0,
+      0.009188361465930939,
+      0.018376722931861877,
+      0.027565084397792816
+    ],
+    "iia_state0_flip_B": 0.046875,
+    "clock_state0_flip_B": [
+      0.0,
+      0.02812500111758709,
+      0.04062500223517418,
+      0.046875
+    ],
+    "iia_state1_flip_B": 0.9625000357627869,
+    "clock_state1_flip_B": [
+      0.0,
+      0.16250000894069672,
+      0.637499988079071,
+      0.9625000357627869
+    ],
+    "ctrl_noise_state0": 0.9906250238418579,
+    "ctrl_noise_state1": 0.971875011920929,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "ctrl_move_other_state0": 0.9941118955612183,
+    "ctrl_move_other_state1": 0.9960745573043823
+  },
+  "config": {
+    "method": "k2_both",
+    "seed": 2,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "both"
+  }
+}
