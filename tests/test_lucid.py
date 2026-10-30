@@ -92,25 +92,13 @@ def test_lucid_3hop_rollout_probes_and_twins():
 
 def test_cogent_splits_invert_single_object_shortcut():
     from pathlib import Path
+    from cdr.cogent_gen import evaluate_single_object_shortcut
 
     root = Path(__file__).resolve().parents[1] / "data" / "CLEVR_v1.0"
     if not (root / "cdr_bind" / "val_1000.pt").exists():
         return
     splits = build_cogent_splits(root, n_train=8000, n_val=1000, bias_prob=0.85, seed=0)
-    ceil_iid = shortcut_ceiling(
-        {
-            "scene": splits["val_iid"].scene,
-            "question": splits["val_iid"].question,
-            "answer": splits["val_iid"].answer,
-        }
-    )
-    ceil_ood = shortcut_ceiling(
-        {
-            "scene": splits["val_ood"].scene,
-            "question": splits["val_ood"].question,
-            "answer": splits["val_ood"].answer,
-        }
-    )
-    # In Condition A (IID), single-object threshold achieves ~0.85+; on Condition B (OOD), it drops sharply
-    assert ceil_iid["x_A_only"] > 0.80
-    assert ceil_ood["x_A_only"] < 0.65
+    sc = evaluate_single_object_shortcut(splits["val_iid"], splits["val_ood"])
+    # In Condition A (IID), single-object threshold achieves ~0.85+; on Condition B (OOD), it drops to ~0.15
+    assert sc["iid_shortcut_acc"] > 0.80
+    assert sc["ood_shortcut_acc"] < 0.25

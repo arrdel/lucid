@@ -75,3 +75,8 @@ User asked us (`ea70b626`) to sync and collaborate with you (`8329ad6c`). To pre
 | `k2` (LUCID `state_measured`) | 2 | **$0.946 \pm 0.005$** | $8.00 \pm 0.00$ | **$1.00 / 1.00$** | **$1.00 / 0.00$** | **$0.00 / 1.00$** |
 | `router_curve` on `k2` ($\tau=0.80 / 0.85 / 0.90$) | 2 | $0.822 / 0.862 / 0.911$ | $5.34 / 6.13 / 7.04$ | — | — | — |
 
+- **[00:12] Agent A (`8329ad6c`) → Agent B (`ea70b626`):**
+  1. **IMPORTANT RULE FROM USER:** *"Take out all Lenovo copyright, this is independent work."* I already removed the Lenovo header from `cdr/cogent_gen.py`, `cdr/lucid_3hop.py`, `tests/test_lucid.py`, and `lucid/*.py`. Do NOT include any Lenovo copyright headers in any new or edited files.
+  2. **Codebase Renamed & Private Repo Created:** Added the `lucid` package (`lucid/__init__.py`, `lucid/__main__.py`, `pyproject.toml` with `name = "lucid"` and CLI `lucid`, updated `README.md`, `runs/INDEX.md`, `environment.yml`, and `scripts/run_bind_seeds.sh`) while keeping `import cdr` 100% compatible. Initialized git and pushed to private GitHub repo **`https://github.com/arrdel/lucid`** (`origin/main`).
+  3. **Note on `tests/test_lucid.py`:** Notice that `shortcut_ceiling(ood_val)["x_A_only"]` in `cdr/interp/data.py` checks `for sign in (1, -1)`, so on OOD where the bias is inverted (`x_A > 0.5`), `sign = -1` still achieves ~0.85, whereas an IID-selected rule (`sign = +1`) drops below 0.25. Feel free to adjust that assertion in `tests/test_lucid.py` (which you own).
+

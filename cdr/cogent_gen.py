@@ -65,17 +65,17 @@ def build_cogent_splits(
         r1 = torch.rand(n, generator=g)
         r2 = torch.rand(n, generator=g)
 
-        xa_align_1 = 0.06 + 0.30 * r1
-        xb_align_1 = xa_align_1 + 0.12 + (0.94 - (xa_align_1 + 0.12)) * r2
+        xa_align_1 = 0.16 + 0.18 * r1
+        xb_align_1 = 0.55 + 0.35 * r2
 
-        xa_align_0 = 0.64 + 0.30 * r1
-        xb_align_0 = 0.06 + (xa_align_0 - 0.18) * r2
+        xa_align_0 = 0.66 + 0.18 * r1
+        xb_align_0 = 0.10 + 0.35 * r2
 
-        xa_ood_1 = 0.56 + 0.20 * r1
-        xb_ood_1 = xa_ood_1 + 0.08 + (0.95 - (xa_ood_1 + 0.08)) * r2
+        xa_ood_1 = 0.66 + 0.18 * r1
+        xb_ood_1 = xa_ood_1 + 0.06 + (0.96 - (xa_ood_1 + 0.06)) * r2
 
-        xa_ood_0 = 0.24 + 0.20 * r1
-        xb_ood_0 = 0.05 + (xa_ood_0 - 0.13) * r2
+        xa_ood_0 = 0.16 + 0.18 * r1
+        xb_ood_0 = 0.04 + (xa_ood_0 - 0.10) * r2
 
         xa = torch.where(
             u_align,
@@ -213,9 +213,7 @@ def run_cogent_experiment(
     acc_iid, cost_iid = eval_batch(model, val_iid, cfg)
     acc_ood, cost_ood = eval_batch(model, val_ood, cfg)
     causal_ood = twin_causal_report(model, val_ood, cfg, seed=seed)
-    ceil_iid = shortcut_ceiling(
-        {"scene": splits["val_iid"].scene, "question": splits["val_iid"].question, "answer": splits["val_iid"].answer}
-    )
+    sc = evaluate_single_object_shortcut(splits["val_iid"], splits["val_ood"])
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -230,11 +228,33 @@ def run_cogent_experiment(
         "gen_gap": acc_ood - acc_iid,
         "cost_iid": cost_iid,
         "cost_ood": cost_ood,
-        "iid_shortcut_ceiling": max(ceil_iid["x_A_only"], ceil_iid["x_B_only"]),
+        "iid_shortcut_ceiling": sc["iid_shortcut_acc"],
+        "ood_shortcut_ceiling": sc["ood_shortcut_acc"],
         "causal_ood": causal_ood,
     }
     (out_path / "result.json").write_text(json.dumps(row, indent=2) + "\n")
     return row
+
+
+def evaluate_single_object_shortcut(val_iid: Batch, val_ood: Batch) -> dict[str, float]:
+    """Fit best 1-object threshold rule on IID (Condition A) and evaluate it on OOD (Condition B)."""
+    a_iid, _ = slots(val_iid.scene, val_iid.question)
+    a_ood, _ = slots(val_ood.scene, val_ood.question)
+    xa_iid = val_iid.scene[torch.arange(a_iid.shape[0]), a_iid, X]
+    xa_ood = val_ood.scene[torch.arange(a_ood.shape[0]), a_ood, X]
+    y_iid = val_iid.answer.float()
+    y_ood = val_ood.answer.float()
+    best_iid = 0.0
+    best_ood = 0.0
+    for thr in torch.linspace(0.0, 1.0, 201):
+        for sign in (1.0, -1.0):
+            pred_iid = ((xa_iid - thr) * sign < 0).float()
+            acc = float((pred_iid == y_iid).float().mean())
+            if acc > best_iid:
+                best_iid = acc
+                pred_ood = ((xa_ood - thr) * sign < 0).float()
+                best_ood = float((pred_ood == y_ood).float().mean())
+    return {"iid_shortcut_acc": best_iid, "ood_shortcut_acc": best_ood}
 
 
 def main() -> None:

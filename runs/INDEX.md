@@ -1,0 +1,14 @@
+# LUCID (`runs/`) Experiment Ledger
+
+Every directory under `runs/` records its configuration, seed, validation accuracy, binomial standard error, mean compute cost, and (where applicable) counterfactual twin interchange intervention metrics ($\mathrm{IIA}_k$ and $\mathrm{IIA}_{k,t}$).
+
+| Run Directory | Task / Mode | Backbone | Seeds | Steps (Pretrain + RL) | Headline Result | Reproduction Script |
+|---|---|---|---:|---:|---|---|
+| `runs/interp/` | CLEVR 2-object spatial binding (`M1`–`M5` diagnostic suite) | Scene-graph slots | 3 (`0,1,2`) | `8000` supervised | `M3` (`step_supervised`): **0.999 ± 0.000** (`IIA0=0.82/0.00`, `IIA1=0.18/1.00`) vs. `M4` (`bypass`): **0.999 ± 0.000** (`IIA=0.00/0.33`) | `bash scripts/run_interp.sh && python -m lucid.interp.analyze` |
+| `runs/bind_verified/` | CLEVR 2-hop binding (RL verification) | Scene-graph slots (`one_object=True`) | 1 (`0`) | `400 + 1200` | `k2` (`state_measured`): **0.954 ± 0.007** (`IIA0=1.00/0.00`, `IIA1=0.00/1.00`) vs. `k2_broadcast`: **0.755 ± 0.014** | `bash scripts/run_bind_headroom.sh` |
+| `runs/bind_seeds/` | CLEVR 2-hop binding (11 methods × 3 seeds = 33 runs) | Scene-graph slots (`one_object=True`) | 3 (`0,1,2`) | `400 + 1200` | `k2` (`state_measured`): **0.946 ± 0.005** (cost `8.00`), `k2_denoise`: **0.948 ± 0.007** (cost `7.71`), `k2_reason`: **0.925 ± 0.005** (cost `7.47`), `k2_both`: **0.915 ± 0.009** (cost `7.08`), `k2_inner`: **0.901 ± 0.007** vs. `k2_broadcast`: **0.751 ± 0.002**, `k2_terminal`: **0.743 ± 0.000**, `k2_answer`: **0.738 ± 0.008**, `k1`: **0.747 ± 0.005** | `bash scripts/run_bind_seeds.sh` |
+| `runs/clevr_clip_exist_seeds/` | CLEVR color existence | Frozen CLIP ViT-B/32 | 3 (`0,1,2`) | `300 + 2000` | `both_stops`: **0.613** at cost **4.00** vs. fixed `state_measured`: **0.606** at cost **8.00** (`broadcast`: **0.582**) | `MODE=exist BACKBONE=clip bash scripts/run_clevr_feasibility.sh` |
+| `runs/clevr_clip_exist_long/` | CLEVR color existence (9 methods) | Frozen CLIP ViT-B/32 | 1 (`0`) | `300 + 2000` | `both_stops`: **0.612** (cost `4.00`), `state_measured`: **0.596** (cost `8.00`), `broadcast`: **0.574** (cost `8.00`) | `MODE=exist BACKBONE=clip bash scripts/run_clevr_feasibility.sh` |
+| `runs/k_headroom_athena/` | Compositional CLEVR yes/no ($K=1,2,3$ headroom) | Frozen CLIP ViT-B/32 | 1 (`0`) | `300 + 1200` | Saturated at 1 state (`0.526–0.540` vs. majority `0.528`, SE `0.022`) | `bash scripts/run_k_headroom_cached.sh` |
+| `runs/bind_headroom_athena/` | Legacy pre-fix 2-hop binding | Scene-graph slots | 1 (`0`) | `800 + 2500` | Historical baseline before pointer-MLP & coordinate-grounding fix (`k1=0.745`, `k2=0.478`) | Superseded by `runs/bind_seeds/` |
+| `runs/smoke/` | Synthetic spatial toy smoke check | Synthetic slots | 1 (`0`) | `1 + 1` | Pipeline smoke test (`python -m lucid smoke`) | `python -m lucid smoke` |
