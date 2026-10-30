@@ -2,7 +2,7 @@
 # Reproduce the 33-run (11 methods x 3 seeds) LUCID two-hop binding sweep on GPUs 4-7.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PY="${PY:-/home/achinda1/miniconda3/envs/cdr-gpu/bin/python}"
+PY="${PY:-${CONDA_PREFIX:-$HOME/miniconda3/envs/cdr-gpu}/bin/python}"
 DATA="${DATA:-$ROOT/data/CLEVR_v1.0}"
 OUT="${OUT:-$ROOT/runs/bind_seeds}"
 export TMPDIR="$ROOT/.cache/tmp" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONUNBUFFERED=1

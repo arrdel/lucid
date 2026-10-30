@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -19,7 +21,7 @@ QUEUE_DIR = ROOT / "runs" / "queue"
 JOBS_FILE = QUEUE_DIR / "jobs.json"
 STATUS_FILE = QUEUE_DIR / "status.json"
 PID_FILE = QUEUE_DIR / "daemon.pid"
-PY_BIN = "/home/achinda1/miniconda3/envs/cdr-gpu/bin/python"
+PY_BIN = os.environ.get("PY", sys.executable or shutil.which("python") or "python")
 
 
 def default_jobs() -> list[dict]:

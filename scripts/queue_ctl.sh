@@ -2,7 +2,7 @@
 # Control script for the LUCID Dynamic GPU Job Queue (start | stop | status | watchdog | install-cron).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PY="/home/achinda1/miniconda3/envs/cdr-gpu/bin/python"
+PY="${PY:-${CONDA_PREFIX:-$HOME/miniconda3/envs/cdr-gpu}/bin/python}"
 QDIR="$ROOT/runs/queue"
 PIDFILE="$QDIR/daemon.pid"
 LOGFILE="$QDIR/daemon.log"
