@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">Novelty 2: measurements that never read the answer</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Each committed state is checked against the scene itself, so the reward is dense without leaking the label.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Continuous Diffusion Reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">13 / 17</tspan></text>
+<path d="M170,300 L300,240" fill="none" stroke="#8c939d" stroke-width="1.6"/>
+<path d="M170,300 L290,380" fill="none" stroke="#8c939d" stroke-width="1.6"/>
+<path d="M300,240 L290,380" fill="none" stroke="#8c939d" stroke-width="1.6"/>
+<text x="222" y="254" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="15">left of</tspan></text>
+<rect x="110" y="196" width="236" height="230" rx="10" fill="none" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="170" cy="300" r="24" fill="#d0574a" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="300" cy="240" r="24" fill="#4a7fc1" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="290" cy="380" r="24" fill="#c9a227" stroke="#8c939d" stroke-width="1.2"/>
+<text x="228" y="452" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="18">scene graph of the image</tspan></text>
+<rect x="150" y="500" width="96" height="96" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="151.0" y="501.0" width="22.9" height="22.9" fill="rgb(185,207,230)"/>
+<rect x="174.5" y="501.0" width="22.9" height="22.9" fill="rgb(74,130,185)"/>
+<rect x="198.0" y="501.0" width="22.9" height="22.9" fill="rgb(130,169,207)"/>
+<rect x="221.5" y="501.0" width="22.9" height="22.9" fill="rgb(204,220,237)"/>
+<rect x="151.0" y="524.5" width="22.9" height="22.9" fill="rgb(102,149,196)"/>
+<rect x="174.5" y="524.5" width="22.9" height="22.9" fill="rgb(167,194,222)"/>
+<rect x="198.0" y="524.5" width="22.9" height="22.9" fill="rgb(56,117,177)"/>
+<rect x="221.5" y="524.5" width="22.9" height="22.9" fill="rgb(139,175,211)"/>
+<rect x="151.0" y="548.0" width="22.9" height="22.9" fill="rgb(213,227,241)"/>
+<rect x="174.5" y="548.0" width="22.9" height="22.9" fill="rgb(121,162,204)"/>
+<rect x="198.0" y="548.0" width="22.9" height="22.9" fill="rgb(176,201,226)"/>
+<rect x="221.5" y="548.0" width="22.9" height="22.9" fill="rgb(84,136,189)"/>
+<rect x="151.0" y="571.5" width="22.9" height="22.9" fill="rgb(148,181,215)"/>
+<rect x="174.5" y="571.5" width="22.9" height="22.9" fill="rgb(195,214,234)"/>
+<rect x="198.0" y="571.5" width="22.9" height="22.9" fill="rgb(93,143,192)"/>
+<rect x="221.5" y="571.5" width="22.9" height="22.9" fill="rgb(65,123,181)"/>
+<text x="198" y="626" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="20">state</tspan><tspan font-size="20"> </tspan><tspan font-size="20" font-style="italic">z</tspan><tspan font-size="14.4" dy="-8">(</tspan><tspan font-size="14.4" font-style="italic">k</tspan><tspan font-size="14.4">)</tspan></text>
+<rect x="440" y="186" width="640" height="104" rx="10" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.2"/>
+<text x="466" y="230" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="26">R</tspan><tspan font-size="18.7" dy="7">ground</tspan></text>
+<text x="600" y="228" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="21">Does the state point at the scene?</tspan></text>
+<text x="600" y="262" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">cosine</tspan><tspan font-size="17"> </tspan><tspan font-size="17">to</tspan><tspan font-size="17"> </tspan><tspan font-size="17">fixed</tspan><tspan font-size="17"> </tspan><tspan font-size="17">projection</tspan><tspan font-size="17"> </tspan><tspan font-size="17" font-style="italic">φ</tspan><tspan font-size="17"> </tspan><tspan font-size="17">of</tspan><tspan font-size="17"> </tspan><tspan font-size="17">scene</tspan><tspan font-size="17"> </tspan><tspan font-size="17">features</tspan></text>
+<rect x="440" y="306" width="640" height="104" rx="10" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.2"/>
+<text x="466" y="350" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="26">R</tspan><tspan font-size="18.7" dy="7">struct</tspan></text>
+<text x="600" y="348" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="21">Does a probe read the right fact?</tspan></text>
+<text x="600" y="382" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">probe</tspan><tspan font-size="17"> </tspan><tspan font-size="17" font-style="italic">g</tspan><tspan font-size="17">(</tspan><tspan font-size="17" font-style="italic">z</tspan><tspan font-size="12.2" dy="-6">(</tspan><tspan font-size="12.2" font-style="italic">k</tspan><tspan font-size="12.2">)</tspan><tspan font-size="17" dy="6">) </tspan><tspan font-size="17">vs</tspan><tspan font-size="17"> </tspan><tspan font-size="17">scene</tspan><tspan font-size="17"> </tspan><tspan font-size="17">predicate</tspan><tspan font-size="17">, </tspan><tspan font-size="17">such</tspan><tspan font-size="17"> </tspan><tspan font-size="17">as</tspan><tspan font-size="17"> </tspan><tspan font-size="17">object</tspan><tspan font-size="17"> </tspan><tspan font-size="17">count</tspan></text>
+<rect x="440" y="426" width="640" height="104" rx="10" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.2"/>
+<text x="466" y="470" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="26">R</tspan><tspan font-size="18.7" dy="7">ans</tspan></text>
+<text x="600" y="468" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="21">Is the final answer right?</tspan></text>
+<text x="600" y="502" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">the</tspan><tspan font-size="17"> </tspan><tspan font-size="17">only</tspan><tspan font-size="17"> </tspan><tspan font-size="17">term</tspan><tspan font-size="17"> </tspan><tspan font-size="17">that</tspan><tspan font-size="17"> </tspan><tspan font-size="17">reads</tspan><tspan font-size="17"> </tspan><tspan font-size="17">the</tspan><tspan font-size="17"> </tspan><tspan font-size="17">label</tspan><tspan font-size="17">; </tspan><tspan font-size="17">last</tspan><tspan font-size="17"> </tspan><tspan font-size="17">state</tspan><tspan font-size="17"> </tspan><tspan font-size="17">only</tspan></text>
+<rect x="440" y="546" width="640" height="104" rx="10" fill="#f3f4f6" stroke="#8c939d" stroke-width="1.2"/>
+<text x="466" y="590" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="26" font-style="italic">c</tspan><tspan font-size="18.7" font-style="italic" dy="7">k</tspan></text>
+<text x="600" y="588" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="21">What did this state cost?</tspan></text>
+<text x="600" y="622" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">1 + </tspan><tspan font-size="17" font-style="italic">T</tspan><tspan font-size="12.2" font-style="italic" dy="5">k</tspan><tspan font-size="17" dy="-5">: </tspan><tspan font-size="17">one</tspan><tspan font-size="17"> </tspan><tspan font-size="17">commit</tspan><tspan font-size="17"> </tspan><tspan font-size="17">plus</tspan><tspan font-size="17"> </tspan><tspan font-size="17">its</tspan><tspan font-size="17"> </tspan><tspan font-size="17">denoising</tspan><tspan font-size="17"> </tspan><tspan font-size="17">steps</tspan></text>
+<path d="M346,300 L436,226" fill="none" stroke="#8c939d" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<path d="M250,548 L436,256" fill="none" stroke="#2f6fae" stroke-width="1.4" marker-end="url(#a-blue)"/>
+<path d="M346,300 L436,346" fill="none" stroke="#8c939d" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<path d="M250,548 L436,376" fill="none" stroke="#2f6fae" stroke-width="1.4" marker-end="url(#a-blue)"/>
+<text x="760" y="700" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="26" font-style="italic">r</tspan><tspan font-size="18.7" font-style="italic" dy="7">k</tspan><tspan font-size="26" dy="-7"> = </tspan><tspan font-size="26" font-style="italic">λ</tspan><tspan font-size="18.7" font-style="italic" dy="7">a</tspan><tspan font-size="26" dy="-7"> </tspan><tspan font-size="26">R</tspan><tspan font-size="18.7" dy="7">ans</tspan><tspan font-size="26" dy="-7"> + </tspan><tspan font-size="26" font-style="italic">λ</tspan><tspan font-size="18.7" font-style="italic" dy="7">g</tspan><tspan font-size="26" dy="-7"> </tspan><tspan font-size="26">R</tspan><tspan font-size="18.7" dy="7">ground</tspan><tspan font-size="26" dy="-7"> + </tspan><tspan font-size="26" font-style="italic">λ</tspan><tspan font-size="18.7" font-style="italic" dy="7">s</tspan><tspan font-size="26" dy="-7"> </tspan><tspan font-size="26">R</tspan><tspan font-size="18.7" dy="7">struct</tspan><tspan font-size="26" dy="-7"> − </tspan><tspan font-size="26" font-style="italic">λ</tspan><tspan font-size="18.7" font-style="italic" dy="7">c</tspan><tspan font-size="26" dy="-7"> </tspan><tspan font-size="26" font-style="italic">c</tspan><tspan font-size="18.7" font-style="italic" dy="7">k</tspan></text>
+<rect x="1120" y="186" width="416" height="520" rx="12" fill="#fdf2e6" stroke="#d4761c" stroke-width="2"/>
+<text x="1146" y="232" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#d4761c" font-weight="700" text-anchor="start"><tspan font-size="24">Answer-only control</tspan></text>
+<text x="1146" y="272" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="20">Same</tspan><tspan font-size="20"> </tspan><tspan font-size="20">TD</tspan><tspan font-size="20"> </tspan><tspan font-size="20">rule</tspan><tspan font-size="20">, </tspan><tspan font-size="20" font-style="italic">λ</tspan><tspan font-size="14.4" font-style="italic" dy="6">g</tspan><tspan font-size="20" dy="-6"> = </tspan><tspan font-size="20" font-style="italic">λ</tspan><tspan font-size="14.4" font-style="italic" dy="6">s</tspan><tspan font-size="20" dy="-6"> = 0.</tspan></text>
+<text x="1146" y="320" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">If this control matches the full</tspan></text>
+<text x="1146" y="346" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">method, the gain came from the extra</tspan></text>
+<text x="1146" y="372" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">scene labels, not from crediting</tspan></text>
+<text x="1146" y="398" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">states. The claim needs both:</tspan></text>
+<text x="1170" y="470" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="21">state-measured &gt; broadcast</tspan></text>
+<text x="1170" y="504" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="21">state-measured &gt; answer-only</tspan></text>
+<rect x="1146" y="448" width="6" height="66" fill="#d4761c"/>
+<text x="1146" y="584" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">Held-out verifiers and task</tspan></text>
+<text x="1146" y="610" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">metrics guard against the policy</tspan></text>
+<text x="1146" y="636" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">gaming the probe.</tspan></text>
+</svg>

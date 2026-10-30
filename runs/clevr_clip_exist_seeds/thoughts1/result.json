@@ -1,0 +1,16 @@
+{
+  "method": "latent_ar",
+  "mode": "compose",
+  "backbone": "clip",
+  "seed": 0,
+  "steps": 2000,
+  "k_max": 2,
+  "thoughts": 1,
+  "accuracy": 0.542,
+  "mean_cost": 1.0,
+  "majority": 0.5275,
+  "n_val": 500,
+  "val_se": 0.022281651644346295,
+  "git_sha": "unknown",
+  "device": "NVIDIA RTX A6000"
+}

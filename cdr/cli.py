@@ -1,0 +1,190 @@
+"""Entry points for training, matched evaluation, and causal tests."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+import torch
+
+from cdr.causal import run_causal
+from cdr.config import Config
+from cdr.evaluate import (
+    evaluate_discrete,
+    evaluate_policy,
+    evaluate_router,
+    probe_trace,
+    train_discrete,
+)
+from cdr.model import CDRModel
+from cdr.tasks import sample_batch
+from cdr.train import train
+
+
+def _device(name: str) -> torch.device:
+    if name == "auto":
+        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    return torch.device(name)
+
+
+def _load(checkpoint: Path, device: torch.device) -> tuple[CDRModel, Config]:
+    payload = torch.load(checkpoint, map_location=device, weights_only=False)
+    cfg = Config(**payload["config"])
+    model = CDRModel(cfg).to(device)
+    model.load_state_dict(payload["model"])
+    model.eval()
+    return model, cfg
+
+
+def _apply_overrides(cfg: Config, args: argparse.Namespace) -> Config:
+    for key in ("steps", "pretrain_steps", "batch_size", "eval_batches", "seed"):
+        value = getattr(args, key, None)
+        if value is not None:
+            setattr(cfg, key, value)
+    if getattr(args, "out_dir", None):
+        cfg.out_dir = args.out_dir
+    if getattr(args, "credit", None):
+        cfg.credit = args.credit
+    if getattr(args, "stop", None):
+        cfg.stop = args.stop
+    return cfg
+
+
+def cmd_train(args: argparse.Namespace) -> None:
+    cfg = _apply_overrides(Config.from_json(args.config), args)
+    path = train(cfg, _device(args.device))
+    print(path / "checkpoint.pt")
+
+
+def cmd_eval(args: argparse.Namespace) -> None:
+    device = _device(args.device)
+    model, cfg = _load(Path(args.checkpoint), device)
+    cfg.eval_batches = args.eval_batches or cfg.eval_batches
+    result = evaluate_policy(model, cfg, device, name=cfg.credit + "/" + cfg.stop)
+    print(json.dumps(result.as_dict(), indent=2))
+
+
+def cmd_causal(args: argparse.Namespace) -> None:
+    device = _device(args.device)
+    model, cfg = _load(Path(args.checkpoint), device)
+    generator = torch.Generator(device="cpu")
+    generator.manual_seed(cfg.seed + 7)
+    batch = sample_batch(cfg.task, args.batch_size, cfg.n_slots, generator).to(device)
+    report = run_causal(model, batch, cfg)
+    print(json.dumps(report.as_dict(), indent=2))
+
+
+def cmd_compare(args: argparse.Namespace) -> None:
+    device = _device(args.device)
+    base = _apply_overrides(Config.from_json(args.config), args)
+    rows = []
+    discrete = train_discrete(base, device)
+    rows.append(evaluate_discrete(discrete, base, device).as_dict())
+    trained: dict[str, tuple[CDRModel, Config]] = {}
+    for credit in ("broadcast", "terminal_critic", "state_measured"):
+        cfg = Config(**asdict(base))
+        cfg.credit = credit
+        cfg.stop = "fixed"
+        cfg.out_dir = str(Path(base.out_dir) / credit)
+        train(cfg, device)
+        model, loaded = _load(Path(cfg.out_dir) / "checkpoint.pt", device)
+        trained[credit] = (model, loaded)
+        rows.append(evaluate_policy(model, loaded, device, name=credit).as_dict())
+    model, loaded = trained["state_measured"]
+    rows.append(evaluate_router(model, loaded, device).as_dict())
+    both = Config(**asdict(base))
+    both.credit = "state_measured"
+    both.stop = "both"
+    both.out_dir = str(Path(base.out_dir) / "state_measured_both_stops")
+    train(both, device)
+    model, loaded = _load(Path(both.out_dir) / "checkpoint.pt", device)
+    rows.append(evaluate_policy(model, loaded, device, name="state_measured/both").as_dict())
+    generator = torch.Generator(device="cpu")
+    generator.manual_seed(base.seed)
+    probe_batch = sample_batch(base.task, min(8, base.batch_size), base.n_slots, generator).to(device)
+    fixed_model, fixed_cfg = trained["state_measured"]
+    traces = probe_trace(fixed_model, probe_batch, fixed_cfg)
+    out = Path(base.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    payload = {"results": rows, "probe_trace": traces}
+    (out / "compare.json").write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2))
+
+
+def cmd_smoke(args: argparse.Namespace) -> None:
+    cfg = Config(
+        task="spatial",
+        steps=1,
+        pretrain_steps=1,
+        batch_size=4,
+        group_size=2,
+        hidden=32,
+        slot_dim=8,
+        k_max=2,
+        t_max=2,
+        eval_batches=1,
+        log_every=1,
+        out_dir=args.out_dir,
+        credit="state_measured",
+        stop="fixed",
+    )
+    device = torch.device("cpu")
+    train(cfg, device)
+    model, loaded = _load(Path(cfg.out_dir) / "checkpoint.pt", device)
+    result = evaluate_policy(model, loaded, device, name="smoke")
+    generator = torch.Generator(device="cpu")
+    generator.manual_seed(0)
+    batch = sample_batch(cfg.task, 4, cfg.n_slots, generator)
+    report = run_causal(model, batch, loaded)
+    print(json.dumps({"eval": result.as_dict(), "causal": report.as_dict()}, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Continuous Diffusion Reasoning experiments")
+    parser.add_argument("--device", default="auto")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    train_p = sub.add_parser("train")
+    train_p.add_argument("--config", required=True)
+    train_p.add_argument("--steps", type=int)
+    train_p.add_argument("--pretrain-steps", type=int, dest="pretrain_steps")
+    train_p.add_argument("--batch-size", type=int, dest="batch_size")
+    train_p.add_argument("--eval-batches", type=int, dest="eval_batches")
+    train_p.add_argument("--seed", type=int)
+    train_p.add_argument("--out-dir", dest="out_dir")
+    train_p.add_argument("--credit")
+    train_p.add_argument("--stop")
+    train_p.set_defaults(func=cmd_train)
+
+    eval_p = sub.add_parser("eval")
+    eval_p.add_argument("--checkpoint", required=True)
+    eval_p.add_argument("--eval-batches", type=int, dest="eval_batches")
+    eval_p.set_defaults(func=cmd_eval)
+
+    causal_p = sub.add_parser("causal")
+    causal_p.add_argument("--checkpoint", required=True)
+    causal_p.add_argument("--batch-size", type=int, default=32)
+    causal_p.set_defaults(func=cmd_causal)
+
+    compare_p = sub.add_parser("compare")
+    compare_p.add_argument("--config", required=True)
+    compare_p.add_argument("--steps", type=int)
+    compare_p.add_argument("--pretrain-steps", type=int, dest="pretrain_steps")
+    compare_p.add_argument("--batch-size", type=int, dest="batch_size")
+    compare_p.add_argument("--eval-batches", type=int, dest="eval_batches")
+    compare_p.add_argument("--seed", type=int)
+    compare_p.add_argument("--out-dir", dest="out_dir")
+    compare_p.set_defaults(func=cmd_compare)
+
+    smoke_p = sub.add_parser("smoke")
+    smoke_p.add_argument("--out-dir", default="runs/smoke")
+    smoke_p.set_defaults(func=cmd_smoke)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

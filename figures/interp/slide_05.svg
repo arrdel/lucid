@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">Why models make this hard: their thoughts are not words</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">A written chain of thought can at least be read. A latent chain cannot.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Causal tests for latent reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">5 / 19</tspan></text>
+<rect x="64" y="180" width="700" height="420" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="90" y="222" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="24">Text chain-of-thought</tspan></text>
+<rect x="90" y="252" width="43.8" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="111.9" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">red</tspan></text>
+<rect x="139.8" y="252" width="35.2" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="157.4" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">at</tspan></text>
+<rect x="181.0" y="252" width="52.4" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="207.2" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">1.2,</tspan></text>
+<rect x="239.4" y="252" width="52.4" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="265.6" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">blue</tspan></text>
+<rect x="297.8" y="252" width="35.2" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="315.40000000000003" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">at</tspan></text>
+<rect x="339.0" y="252" width="52.4" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="365.2" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">3.0,</tspan></text>
+<rect x="397.4" y="252" width="35.2" height="40" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="415.0" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">so</tspan></text>
+<rect x="438.59999999999997" y="252" width="43.8" height="40" rx="6" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.2"/>
+<text x="460.49999999999994" y="278.48" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="18">yes</tspan></text>
+<text x="90" y="352" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Readable, but not always honest: models can</tspan></text>
+<text x="90" y="382" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">write one reason and use another (Turpin et al.,</tspan></text>
+<text x="90" y="412" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">2023), and editing the written steps often does</tspan></text>
+<text x="90" y="442" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">not change the answer (Lanham et al., 2023).</tspan></text>
+<rect x="836" y="180" width="700" height="420" rx="12" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<text x="862" y="222" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#2f6fae" font-weight="700" text-anchor="start"><tspan font-size="24">Latent chain (Coconut, LaDiR, CDR)</tspan></text>
+<rect x="862" y="250" width="76" height="76" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="863.0" y="251.0" width="17.9" height="17.9" fill="rgb(185,207,230)"/>
+<rect x="881.5" y="251.0" width="17.9" height="17.9" fill="rgb(74,130,185)"/>
+<rect x="900.0" y="251.0" width="17.9" height="17.9" fill="rgb(130,169,207)"/>
+<rect x="918.5" y="251.0" width="17.9" height="17.9" fill="rgb(204,220,237)"/>
+<rect x="863.0" y="269.5" width="17.9" height="17.9" fill="rgb(102,149,196)"/>
+<rect x="881.5" y="269.5" width="17.9" height="17.9" fill="rgb(167,194,222)"/>
+<rect x="900.0" y="269.5" width="17.9" height="17.9" fill="rgb(56,117,177)"/>
+<rect x="918.5" y="269.5" width="17.9" height="17.9" fill="rgb(139,175,211)"/>
+<rect x="863.0" y="288.0" width="17.9" height="17.9" fill="rgb(213,227,241)"/>
+<rect x="881.5" y="288.0" width="17.9" height="17.9" fill="rgb(121,162,204)"/>
+<rect x="900.0" y="288.0" width="17.9" height="17.9" fill="rgb(176,201,226)"/>
+<rect x="918.5" y="288.0" width="17.9" height="17.9" fill="rgb(84,136,189)"/>
+<rect x="863.0" y="306.5" width="17.9" height="17.9" fill="rgb(148,181,215)"/>
+<rect x="881.5" y="306.5" width="17.9" height="17.9" fill="rgb(195,214,234)"/>
+<rect x="900.0" y="306.5" width="17.9" height="17.9" fill="rgb(93,143,192)"/>
+<rect x="918.5" y="306.5" width="17.9" height="17.9" fill="rgb(65,123,181)"/>
+<path d="M942,288 L970,288" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a-ink)"/>
+<rect x="974" y="250" width="76" height="76" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="975.0" y="251.0" width="17.9" height="17.9" fill="rgb(185,207,230)"/>
+<rect x="993.5" y="251.0" width="17.9" height="17.9" fill="rgb(74,130,185)"/>
+<rect x="1012.0" y="251.0" width="17.9" height="17.9" fill="rgb(130,169,207)"/>
+<rect x="1030.5" y="251.0" width="17.9" height="17.9" fill="rgb(204,220,237)"/>
+<rect x="975.0" y="269.5" width="17.9" height="17.9" fill="rgb(102,149,196)"/>
+<rect x="993.5" y="269.5" width="17.9" height="17.9" fill="rgb(167,194,222)"/>
+<rect x="1012.0" y="269.5" width="17.9" height="17.9" fill="rgb(56,117,177)"/>
+<rect x="1030.5" y="269.5" width="17.9" height="17.9" fill="rgb(139,175,211)"/>
+<rect x="975.0" y="288.0" width="17.9" height="17.9" fill="rgb(213,227,241)"/>
+<rect x="993.5" y="288.0" width="17.9" height="17.9" fill="rgb(121,162,204)"/>
+<rect x="1012.0" y="288.0" width="17.9" height="17.9" fill="rgb(176,201,226)"/>
+<rect x="1030.5" y="288.0" width="17.9" height="17.9" fill="rgb(84,136,189)"/>
+<rect x="975.0" y="306.5" width="17.9" height="17.9" fill="rgb(148,181,215)"/>
+<rect x="993.5" y="306.5" width="17.9" height="17.9" fill="rgb(195,214,234)"/>
+<rect x="1012.0" y="306.5" width="17.9" height="17.9" fill="rgb(93,143,192)"/>
+<rect x="1030.5" y="306.5" width="17.9" height="17.9" fill="rgb(65,123,181)"/>
+<path d="M1054,288 L1082,288" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a-ink)"/>
+<rect x="1086" y="250" width="76" height="76" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="1087.0" y="251.0" width="17.9" height="17.9" fill="rgb(185,207,230)"/>
+<rect x="1105.5" y="251.0" width="17.9" height="17.9" fill="rgb(74,130,185)"/>
+<rect x="1124.0" y="251.0" width="17.9" height="17.9" fill="rgb(130,169,207)"/>
+<rect x="1142.5" y="251.0" width="17.9" height="17.9" fill="rgb(204,220,237)"/>
+<rect x="1087.0" y="269.5" width="17.9" height="17.9" fill="rgb(102,149,196)"/>
+<rect x="1105.5" y="269.5" width="17.9" height="17.9" fill="rgb(167,194,222)"/>
+<rect x="1124.0" y="269.5" width="17.9" height="17.9" fill="rgb(56,117,177)"/>
+<rect x="1142.5" y="269.5" width="17.9" height="17.9" fill="rgb(139,175,211)"/>
+<rect x="1087.0" y="288.0" width="17.9" height="17.9" fill="rgb(213,227,241)"/>
+<rect x="1105.5" y="288.0" width="17.9" height="17.9" fill="rgb(121,162,204)"/>
+<rect x="1124.0" y="288.0" width="17.9" height="17.9" fill="rgb(176,201,226)"/>
+<rect x="1142.5" y="288.0" width="17.9" height="17.9" fill="rgb(84,136,189)"/>
+<rect x="1087.0" y="306.5" width="17.9" height="17.9" fill="rgb(148,181,215)"/>
+<rect x="1105.5" y="306.5" width="17.9" height="17.9" fill="rgb(195,214,234)"/>
+<rect x="1124.0" y="306.5" width="17.9" height="17.9" fill="rgb(93,143,192)"/>
+<rect x="1142.5" y="306.5" width="17.9" height="17.9" fill="rgb(65,123,181)"/>
+<path d="M1166,288 L1194,288" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#a-ink)"/>
+<rect x="1198" y="250" width="76" height="76" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="1199.0" y="251.0" width="17.9" height="17.9" fill="rgb(185,207,230)"/>
+<rect x="1217.5" y="251.0" width="17.9" height="17.9" fill="rgb(74,130,185)"/>
+<rect x="1236.0" y="251.0" width="17.9" height="17.9" fill="rgb(130,169,207)"/>
+<rect x="1254.5" y="251.0" width="17.9" height="17.9" fill="rgb(204,220,237)"/>
+<rect x="1199.0" y="269.5" width="17.9" height="17.9" fill="rgb(102,149,196)"/>
+<rect x="1217.5" y="269.5" width="17.9" height="17.9" fill="rgb(167,194,222)"/>
+<rect x="1236.0" y="269.5" width="17.9" height="17.9" fill="rgb(56,117,177)"/>
+<rect x="1254.5" y="269.5" width="17.9" height="17.9" fill="rgb(139,175,211)"/>
+<rect x="1199.0" y="288.0" width="17.9" height="17.9" fill="rgb(213,227,241)"/>
+<rect x="1217.5" y="288.0" width="17.9" height="17.9" fill="rgb(121,162,204)"/>
+<rect x="1236.0" y="288.0" width="17.9" height="17.9" fill="rgb(176,201,226)"/>
+<rect x="1254.5" y="288.0" width="17.9" height="17.9" fill="rgb(84,136,189)"/>
+<rect x="1199.0" y="306.5" width="17.9" height="17.9" fill="rgb(148,181,215)"/>
+<rect x="1217.5" y="306.5" width="17.9" height="17.9" fill="rgb(195,214,234)"/>
+<rect x="1236.0" y="306.5" width="17.9" height="17.9" fill="rgb(93,143,192)"/>
+<rect x="1254.5" y="306.5" width="17.9" height="17.9" fill="rgb(65,123,181)"/>
+<rect x="1316" y="258" width="80" height="58" rx="28" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.2"/>
+<text x="1356" y="295" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="19">yes</tspan></text>
+<text x="862" y="382" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Cheaper and can hold geometry, but there is</tspan></text>
+<text x="862" y="412" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">nothing to read. The window that text gave us,</tspan></text>
+<text x="862" y="442" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">imperfect as it was, is gone (Aswal et al.,</tspan></text>
+<text x="862" y="472" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">2026; Engels et al., 2026).</tspan></text>
+<rect x="64" y="640" width="1472" height="110" rx="12" fill="#fdf2e6" stroke="#d4761c" stroke-width="2"/>
+<text x="96" y="684" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#d4761c" font-weight="700" text-anchor="start"><tspan font-size="24">So we cannot read the thought. We can only test it.</tspan></text>
+<text x="96" y="720" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="20">That is why causal tests, not visual inspection, have to be the standard for latent reasoning.</tspan></text>
+</svg>

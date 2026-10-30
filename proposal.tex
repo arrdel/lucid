@@ -1,0 +1,1198 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------
+% Packages
+% ---------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+% ---------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+
+% ---------------------------------------------------------
+% Commands
+% ---------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Ldp}{\mathcal{L}_{\mathrm{LDPG}}}
+\newcommand{\model}{p_\theta}
+\newcommand{\policy}{\pi_\theta}
+
+% ---------------------------------------------------------
+% Hyperref
+% ---------------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% ---------------------------------------------------------
+% Title
+% ---------------------------------------------------------
+\title{
+\textbf{Continuous Diffusion Reasoning}\\
+\vspace{0.2em}
+\large Multimodal Credit Assignment and Learned Compute\\
+for Latent Diffusion Policies
+}
+
+\author{
+Research Proposal for ICML / ICLR / NeurIPS
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% =========================================================
+\begin{abstract}
+% =========================================================
+
+Diffusion already generates continuous latent thoughts for multimodal
+reasoning, and reinforcement learning already optimizes
+diffusion-generated latent trajectories on text tasks. Neither fact
+by itself is a contribution. This proposal studies a narrower
+question: whether a multimodal verifier can assign credit to
+individual \emph{reasoning states} inside a latent diffusion policy,
+and whether that policy can learn when further refinement is worth
+its compute.
+
+We propose \textbf{Continuous Diffusion Reasoning (CDR)}. A reasoning
+trajectory is a sequence of latent states
+\(z^{(1)},\ldots,z^{(K)}\). Diffusion is the stochastic generator of
+each state, not a list of reasoning actions. Credit is assigned
+across these states by temporal-difference advantages whose rewards
+measure answer correctness, visual grounding, and spatial or temporal
+consistency at the state being scored. A separate learned stopping
+decision chooses whether to add another reasoning state and whether
+to halt denoising of the current state. Both decisions are trained
+against an explicit compute cost.
+
+The method is evaluated against Uni-LaDiR, a LaDi-RL-style latent
+diffusion policy that broadcasts one outcome advantage across every
+denoising step, fixed-budget latent diffusion, and a training-free
+trajectory router. The claim is supported only if transition-level
+multimodal rewards beat terminal-only reinforcement learning under
+matched rollout and compute budgets, and if interventions on
+intermediate states change the task-relevant answer or action rather
+than only the final sample.
+\end{abstract}
+% =========================================================
+\section{Introduction}
+% =========================================================
+
+Continuous latent reasoning and latent diffusion are already
+established substrates. Coconut feeds an LLM's hidden state back as
+the next embedding, so a thought need not be a word
+\cite{hao2024coconut}. Uni-LaDiR generates a variable number of
+shared latent thought blocks by diffusion for vision-language and
+vision-language-action tasks, including images, 3D point clouds, and
+robot states \cite{kang2026uniladir}. LaDi-RL treats that kind of
+diffusion generator as a latent policy and optimizes it with
+group-relative policy optimization on math and code
+\cite{ladi2026rl}. A training-free controller can also route a
+diffusion vision-language model among early commitment, baseline
+decoding, and extra reasoning support from trajectory signals
+\cite{liu2026routing}.
+
+What these results do not settle is how to train a multimodal latent
+diffusion policy when the learning signal is not a single outcome
+score copied onto every denoising update. LaDi-RL's latent advantage
+is the standardized average reward of several text completions of one
+latent trajectory, and that same advantage multiplies every denoising
+step of the trajectory. Uni-LaDiR is trained by continuation
+prediction and flow matching, not by reinforcement learning, and its
+variable length is a discrete decision to emit another thought block.
+The routing controller never updates the generative policy.
+
+CDR asks three questions that those designs leave open.
+
+\begin{quote}
+\emph{Which latent states are reasoning states, and which updates
+are only refinements of one sample?}
+\end{quote}
+
+A reverse diffusion path \(\mathbf{z}_T\rightarrow\cdots\rightarrow
+\mathbf{z}_0\) usually refines one draw. Calling each denoising
+update a reasoning action is an interpretation. We therefore separate
+the \emph{reasoning trajectory}
+\(z^{(1)},\ldots,z^{(K)}\) from the \emph{inner denoising process}
+that samples or refines each \(z^{(k)}\). Policy credit is defined on
+reasoning states. Credit on individual denoising transitions is a
+hypothesis we test, not part of the definition.
+
+\begin{quote}
+\emph{Can a multimodal verifier assign a learning signal to a
+reasoning state that is not a copy of the terminal reward?}
+\end{quote}
+
+A critic trained only on a terminal return can redistribute that
+return across time without changing the information in the
+advantage. Intermediate rewards in CDR are measurements taken at
+the state being scored: visual grounding, spatial or temporal
+consistency, and, when a probe decoder is used, a partial answer.
+The comparison that matters is this dense signal against a
+LaDi-RL-style broadcast of one outcome advantage, under the same
+model, rollout count, and denoising budget.
+
+\begin{quote}
+\emph{Can the policy learn both how to refine a reasoning state and
+when further refinement is worth its cost?}
+\end{quote}
+
+Stopping the addition of reasoning states and stopping denoising
+early are different actions. Uni-LaDiR already varies the number of
+thought blocks. The distinct claim is a stopping policy trained
+jointly with the latent policy, with accuracy and wall-clock cost
+reported together, including verifier overhead.
+
+% =========================================================
+\section{Research Hypothesis}
+% =========================================================
+
+We formulate the central hypothesis as follows.
+
+\begin{hypothesis}
+On spatial, temporal, and embodied tasks, advantages computed from
+multimodal measurements at intermediate reasoning states improve a
+latent diffusion policy beyond broadcasting one terminal reward
+across the trajectory, and a stopping policy trained with those
+advantages improves the accuracy--compute frontier beyond a fixed
+denoising budget and beyond varying only the number of thought
+blocks.
+\end{hypothesis}
+
+The hypothesis does not assert that continuous diffusion is a new
+reasoning space, or that it universally outperforms language
+reasoning. It asserts a difference in the learning signal and in
+the compute decision.
+
+We identify four experimentally testable claims:
+
+\begin{enumerate}[leftmargin=*]
+    \item Reasoning-state advantages from grounding and consistency
+    rewards outperform a single outcome advantage copied onto every
+    denoising step, at matched rollout and compute budgets.
+
+    \item A value function trained on those intermediate measurements
+    changes the policy relative to a critic that only bootstraps a
+    terminal return. If the two policies match, the critic is
+    redistributing the terminal reward.
+
+    \item Intervening on a chosen reasoning state changes the
+    task-relevant answer or action in a predictable way. Zeroing,
+    shuffling, or swapping an entire latent chain is not sufficient,
+    because that test is already reported for Uni-LaDiR thought
+    blocks.
+
+    \item Learned early stopping of reasoning-state generation,
+    of inner denoising, or of both, improves accuracy per unit of
+    inference compute relative to fixed budgets and relative to
+    Uni-LaDiR's block-count stopping. The two stopping decisions
+    are ablated separately.
+\end{enumerate}
+
+% =========================================================
+\section{Position Relative to Prior Work}
+% =========================================================
+
+Table~\ref{tab:overlap} states what CDR inherits and what it has to
+show. Names and mechanisms below are the comparison points for the
+experiments, not a claim that those papers are incomplete for their
+own tasks.
+
+\begin{table}[h]
+\centering
+\small
+\caption{What existing methods already provide.}
+\label{tab:overlap}
+\begin{tabular}{p{2.5cm}p{5.4cm}p{5.4cm}}
+\toprule
+\textbf{Method} & \textbf{Already does} & \textbf{Does not provide} \\
+\midrule
+Coconut \cite{hao2024coconut} &
+Continuous thoughts as hidden states on text reasoning; curriculum
+from language CoT. &
+Diffusion, multimodal inputs, or policy optimization. \\
+
+Uni-LaDiR \cite{kang2026uniladir} &
+Diffusion over shared latent thought blocks for images, point
+clouds, and robot states; variable block count via a stop token;
+block-level latent interventions. &
+Reinforcement learning, rewards on intermediate states, or learned
+early exit from denoising. \\
+
+LaDi-RL \cite{ladi2026rl} &
+A stochastic diffusion policy (ODE steps converted to SDE steps) and
+GRPO on latent trajectories for math and code. One
+decoder-marginalized outcome advantage is shared by every denoising
+step. &
+Multimodal grounding rewards, or an advantage that differs across
+states because of measurements at those states. \\
+
+Routing by reasoning need \cite{liu2026routing} &
+Training-free routing of a frozen diffusion VLM among early
+commitment, baseline decoding, and reasoning-supportive decoding. &
+A learned latent policy that chooses both the refinement and the
+stopping time. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The technical requirement inherited from LaDi-RL and FlowGRPO is that
+the optimized transition must be stochastic. A deterministic
+probability-flow ODE does not define a score-function policy
+gradient. CDR uses the same conversion of each denoising step into an
+SDE step with a tractable Gaussian transition density. That
+conversion is a prerequisite, not a contribution. The contribution is
+the state on which the advantage is computed and the reward that
+enters it.
+
+% =========================================================
+\section{Problem Formulation}
+% =========================================================
+
+Let the multimodal input be
+\[
+x=(x_v,x_t,x_s),
+\]
+where \(x_v\) is visual information, \(x_t\) is optional text, and
+\(x_s\) denotes optional robot state or other continuous context.
+A multimodal encoder produces \(h=f_\theta(x)\).
+
+A \emph{reasoning trajectory} is a sequence of clean latent states
+\begin{equation}
+z^{(1)}, z^{(2)}, \ldots, z^{(K)},
+\qquad
+z^{(k)}\in\R^{N\times d},
+\end{equation}
+with \(K\le K_{\max}\) chosen by the policy. Index \(k\) counts
+reasoning states. Each state may correspond to one thought block in
+the sense of Uni-LaDiR: a fixed-width set of latent tokens in a
+shared space, conditioned on \(x\) and on \(z^{(<k)}\).
+
+\emph{Inner denoising} generates or refines state \(k\). For a noise
+schedule indexed by \(t=T,\ldots,1\),
+\begin{equation}
+z^{(k)}_{T}\sim\mathcal{N}(0,I),
+\qquad
+z^{(k)}_{t-1}\sim p_\theta(\,\cdot\mid z^{(k)}_{t}, x, z^{(<k)}, t),
+\end{equation}
+and the committed reasoning state is the endpoint
+\(z^{(k)}\equiv z^{(k)}_{0}\). Index \(t\) counts refinements of one
+sample. It is not identified with \(k\).
+
+An answer or action decoder reads the committed states,
+\[
+y\sim p_\theta(y\mid x, z^{(1:K)}).
+\]
+Partial probes \(\hat y_k\sim p_\theta(y\mid x, z^{(1:k)})\) are used
+only to define intermediate rewards. They are not a second reasoning
+chain.
+
+The object of policy optimization is the distribution over reasoning
+trajectories and their stopping times. The inner transition density
+is the implementation of that distribution, and it must be stochastic
+for the gradient estimator in Section~\ref{sec:mdp}.
+
+% =========================================================
+\section{Diffusion Reasoning Policy}
+% =========================================================
+
+\subsection{Stochastic inner transition}
+\label{sec:sde}
+
+Uni-LaDiR trains a flow-matching velocity on each thought block. A
+velocity field integrated as an ODE yields a deterministic map from
+noise to a latent, which does not by itself supply
+\(\log\pi_\theta(a\mid s)\) for a policy gradient. Following the
+conversion used by LaDi-RL, each denoising update is an SDE step
+whose transition is Gaussian,
+\begin{equation}
+\begin{aligned}
+z^{(k)}_{t-1}
+&=
+\mu_\theta\!\left(z^{(k)}_{t}, t, x, z^{(<k)}\right)
++
+\sigma_t\,\boldsymbol{\epsilon},
+\\
+\boldsymbol{\epsilon}&\sim\mathcal{N}(0,I).
+\end{aligned}
+\label{eq:sde}
+\end{equation}
+The mean \(\mu_\theta\) is the probability-flow update induced by the
+pretrained velocity or noise predictor. The scale \(\sigma_t>0\) is a
+fixed or scheduled exploration noise, set to zero only at evaluation
+if a deterministic sampler is desired. The transition log-density is
+the Gaussian log-density of \eqref{eq:sde}. Gradients flow through
+that log-density. They do not require differentiating through a
+deterministic sampler.
+
+The density of one reasoning state given its prefix is the product of
+these inner transitions. The density of a trajectory of \(K\) states
+is the product over \(k\) of that state density and of the stopping
+decisions defined in Section~\ref{sec:stop}.
+
+% =========================================================
+\section{Two Decision Processes}
+\label{sec:mdp}
+% =========================================================
+
+\subsection{Reasoning-level process}
+
+The decision process that CDR optimizes has state
+\begin{equation}
+s_k=\bigl(x, z^{(1:k)}, k\bigr)
+\end{equation}
+after reasoning state \(k\) has been committed, and \(s_0=(x)\).
+The action at \(s_{k-1}\) is the pair
+\begin{equation}
+a_k=\bigl(b_k,\, z^{(k)}\bigr),
+\end{equation}
+where \(b_k\in\{\mathrm{stop},\mathrm{continue}\}\) and, if the
+action continues, \(z^{(k)}\) is the endpoint of \eqref{eq:sde}
+conditioned on \(z^{(<k)}\). Stopping ends the trajectory and the
+decoder emits \(y\).
+
+The objective is the expected task return minus compute,
+\begin{equation}
+J(\theta)
+=
+\E
+\left[
+\sum_{k=1}^{K}
+\gamma^{k-1} r_k
+-
+\lambda_{\mathrm{comp}} C(\tau)
+\right],
+\label{eq:objective}
+\end{equation}
+with rewards \(r_k\) from Section~\ref{sec:reward}. \(C(\tau)\) counts
+reasoning states and inner denoising steps actually executed.
+
+\subsection{What is not a reasoning action}
+
+The inner index \(t\) is an implementation detail of sampling
+\(z^{(k)}\) unless an experiment shows otherwise. The default
+estimator assigns one advantage to the whole draw of \(z^{(k)}\) and
+shares it across the inner log-densities that produced that draw.
+That is still finer than LaDi-RL, which shares one outcome advantage
+across every denoising step of the whole trajectory, but it does not
+claim that step \(t\) and step \(t-1\) made different semantic
+decisions.
+
+A second estimator, used only in the inner-step ablation, treats
+\((k,t)\) as the time index and gives each SDE transition its own
+advantage. That estimator is reported as supported only when
+intervening on a particular \(t\), while holding the committed
+endpoints of other reasoning states fixed, changes a task factor
+(which object, which spatial relation, which action stage) and not
+only reconstruction error or sample likelihood.
+
+\subsection{Policy gradient}
+
+Let \(\rho_k\) be the product of the Gaussian inner transition
+densities that produce \(z^{(k)}\), and let \(\pi_{\mathrm{stop}}\)
+be the Bernoulli stopping policy. For the reasoning-level estimator,
+\begin{equation}
+\nabla_\theta J
+=
+\E
+\left[
+\sum_{k=1}^{K}
+A_k
+\nabla_\theta
+\log
+\bigl(
+\pi_{\mathrm{stop}}(b_k\mid s_{k-1})\,
+\rho_k
+\bigr)
+\right],
+\label{eq:pg}
+\end{equation}
+where \(A_k\) is the advantage in Section~\ref{sec:credit}. The
+initial noise density does not depend on \(\theta\) and is omitted.
+Clipping and a KL penalty toward the supervised diffusion policy
+follow standard practice for diffusion-policy RL; they are
+stabilizers, not the proposed credit rule.
+
+% =========================================================
+\section{Credit Assignment}
+\label{sec:credit}
+% =========================================================
+
+\subsection{Three advantages, one of which is the baseline}
+
+Let \(\bar R\) be a terminal outcome, the correctness or task success
+of \(y\). LaDi-RL estimates a decoder-marginalized version of
+\(\bar R\) by averaging \(M\) text completions of one latent, then
+standardizes that scalar across a group of latents. The resulting
+advantage \(\hat A\) is identical for every denoising step. CDR
+keeps the option to average several decoder samples so that a bad
+decode is not mistaken for a bad latent. That average is the
+terminal component \(R_{\mathrm{ans}}\). It is not the full reward,
+and it is not copied onto every step by default.
+
+Three estimators are trained and compared.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Broadcast outcome.}
+\(A_k=\hat A\) for every \(k\) and every inner step, with \(\hat A\)
+the group-relative terminal reward. This is the LaDi-RL credit rule
+applied to the multimodal policy. It is a baseline.
+
+\item \textbf{Terminal-return critic.}
+\(r_K=\bar R\), \(r_k=0\) for \(k<K\), and
+\(A_k=G_k-V_\phi(s_k)\) with return-to-go \(G_k\) from the terminal
+reward only. This tests whether a value function helps when it has
+no information beyond \(\bar R\). A gain here is variance reduction.
+It is not evidence for intermediate credit.
+
+\item \textbf{State-measured advantage (CDR).}
+The reward \(r_k\) is the multimodal measurement at state \(k\)
+defined in Section~\ref{sec:reward}. The critic state is
+\(s_k=(x,z^{(1:k)},k)\). The advantage is the temporal difference
+\begin{equation}
+A_k
+=
+r_k
++
+\gamma V_\phi(s_{k+1})
+-
+V_\phi(s_k),
+\label{eq:td}
+\end{equation}
+with \(V_\phi(s_{K+1})=0\) after stopping. The critic regresses to
+the same target, \(r_k+\gamma V_{\phi^-}(s_{k+1})\), using a target
+network or a stopped gradient.
+\end{enumerate}
+
+Estimator~3 is the proposed method. Estimators~1 and~2 are required
+controls. The paper claims a credit-assignment result only when
+estimator~3 beats both under matched model weights at initialization,
+matched group size, matched inner-step budget, and matched decoder
+samples.
+
+\subsection{Why the critic cannot only reshuffle \(\bar R\)}
+
+If every \(r_k\) is a potential difference of a function of the
+terminal reward, the optimal policy is unchanged and a learned
+\(V_\phi\) can fit those differences without new supervision. CDR
+therefore requires \(r_k\) for \(k<K\) to depend on a measurement that
+is not a function of \(y\) and \(y^\star\) alone. Grounding
+similarity and spatial or temporal consistency are computed from
+\((x, z^{(k)})\) before the final decode. The terminal-return critic
+is the control that is allowed to see only \(\bar R\).
+
+The inner-step ablation replaces \(k\) in \eqref{eq:td} by \((k,t)\)
+and scores a reward only when a measurement is defined at that
+noise level. If no measurement is available at noise level \(t\),
+that step's reward is zero and its advantage is a bootstrap. Those
+steps are then refinements, and the write-up says so.
+
+\subsection{Policy loss}
+
+The reasoning-level policy loss is the clipped surrogate of
+\eqref{eq:pg},
+\begin{equation}
+\mathcal{L}_{\mathrm{LDPG}}
+=
+-
+\E
+\left[
+\sum_{k=1}^{K}
+\min\bigl(
+\rho_k^{\mathrm{ratio}} A_k,\;
+\mathrm{clip}(\rho_k^{\mathrm{ratio}}, 1-\epsilon, 1+\epsilon)\, A_k
+\bigr)
+\right]
++
+\beta\,
+\KL\!\left(p_\theta\,\|\,p_{\theta_0}\right),
+\end{equation}
+where \(\rho_k^{\mathrm{ratio}}\) is the importance ratio of
+\(\pi_{\mathrm{stop}}(b_k\mid s_{k-1})\,\rho_k\) against the sampling
+policy. The value loss is the squared temporal-difference error.
+
+% =========================================================
+\section{Cross-Modal Reward}
+\label{sec:reward}
+% =========================================================
+
+The reward at reasoning state \(k\) is a measurement at that state,
+not a label for the idea of a verifier:
+\begin{equation}
+\begin{aligned}
+r_k
+&=
+\lambda_{\mathrm{ans}} R_{\mathrm{ans}}(k)
++
+\lambda_{\mathrm{ground}} R_{\mathrm{ground}}(k)
++
+\lambda_{\mathrm{struct}} R_{\mathrm{struct}}(k).
+\end{aligned}
+\label{eq:reward}
+\end{equation}
+Compute cost is subtracted once in \eqref{eq:objective}, not inside
+\(r_k\), so the advantage and the compute penalty are not double
+counted. Weights are selected on a validation split and frozen
+before test evaluation. A reward term is included in the main method
+only if its ablation moves task success; otherwise it is reported as
+unused.
+
+\subsection{Answer reward}
+
+On tasks with a label or a success checker,
+\begin{equation}
+R_{\mathrm{ans}}(k)
+=
+\begin{cases}
+\mathbb{1}[y=y^\star]
+& \text{if }k=K\text{ or a probe is decoded at }k,\\
+0
+& \text{otherwise.}
+\end{cases}
+\end{equation}
+Probe decodes at \(k<K\) are optional and are counted in the compute
+budget. For embodied tasks, \(R_{\mathrm{ans}}\) is environment
+success of the decoded action, not a learned judge of the final text.
+When several decodes are drawn, \(R_{\mathrm{ans}}(K)\) is their
+mean, matching the decoder-marginalized terminal term in LaDi-RL.
+Intermediate \(k\) still receive their own measurements.
+
+\subsection{Grounding reward}
+
+\begin{equation}
+R_{\mathrm{ground}}(k)
+=
+\operatorname{sim}
+\bigl(
+g_\psi(z^{(k)}),\,
+g_v(x_v)
+\bigr),
+\end{equation}
+where \(g_v\) is a frozen visual encoder and \(g_\psi\) is a learned
+map from the committed reasoning state into the same space.
+Similarity is cosine similarity, shifted to \([0,1]\) if a bounded
+reward is required. This term does not read \(y\) or \(y^\star\).
+
+\subsection{Structural consistency}
+
+For spatial tasks, \(R_{\mathrm{struct}}(k)\) is an executable check
+on a quantity decoded from \(z^{(k)}\): relative position, depth
+order, count, or box IoU against evidence available in \(x\). For
+video, the check is temporal order or action-stage consistency. For
+manipulation, it is a geometric predicate on the decoded waypoint
+(approach versus grasp versus place) against the current scene. If a
+benchmark provides no such predicate, this term is omitted rather
+than replaced by a learned verifier that can be gamed. A learned
+verifier is used only as a held-out diagnostic, never as the sole
+training reward.
+
+% =========================================================
+\section{Adaptive Computation}
+\label{sec:stop}
+% =========================================================
+
+Two stopping decisions are trained. They are not interchangeable, and
+Uni-LaDiR already implements a supervised version of the first.
+
+\paragraph{Reasoning-state stopping.}
+After committing \(z^{(k)}\),
+\begin{equation}
+b_{k+1}\sim
+\pi_{\mathrm{stop}}^{\mathrm{reason}}
+(\,\cdot\mid x, z^{(1:k)}, k)
+\end{equation}
+chooses whether to sample state \(k+1\). Uni-LaDiR makes an analogous
+choice by predicting a begin-of-thought token after each block,
+trained with the supervised continuation objective. CDR's version is
+the same binary choice inside \(J(\theta)\), so the stop probability
+is reinforced when the next state does not pay for its cost. The
+comparison is against Uni-LaDiR's stop rule on the same backbone, not
+against a fixed \(K\) alone.
+
+\paragraph{Denoising stopping.}
+During the inner SDE for state \(k\),
+\begin{equation}
+c_{k,t}\sim
+\pi_{\mathrm{stop}}^{\mathrm{denoise}}
+(\,\cdot\mid x, z^{(k)}_{t}, z^{(<k)}, t)
+\end{equation}
+chooses whether to accept the current latent as \(z^{(k)}\) and skip
+the remaining noise levels. This decision has no counterpart in
+Uni-LaDiR's block-count rule. It is also distinct from the
+training-free router of Liu et al., which selects among decoding
+modes of a frozen diffusion VLM and does not update a latent policy.
+
+The cost is the number of executed inner steps plus a constant per
+reasoning state,
+\begin{equation}
+C(\tau)
+=
+\sum_{k=1}^{K}
+\bigl(1 + T_k\bigr),
+\end{equation}
+where \(T_k\le T\) is the number of SDE steps run for state \(k\).
+Reported compute is wall-clock time and FLOPs of the policy, the
+decoder, and any reward probes, measured at batch size one. Verifier
+overhead during training is excluded from inference cost and stated
+separately.
+
+The accuracy--compute claim is the Pareto curve of the joint policy
+against four controls: fixed \((K,T)\), reasoning-state stopping
+only, denoising stopping only, and the training-free router applied
+to the frozen CDR sampler. A result that shortens trajectories only
+by lowering accuracy is not counted as a gain.
+
+% =========================================================
+\section{Latent Representation and Spatial Structure}
+% =========================================================
+
+A critical design choice is the structure of the continuous reasoning
+state.
+
+Rather than representing reasoning using a single vector,
+we propose a structured latent matrix:
+\begin{equation}
+\mathbf{z}_t
+=
+[
+\mathbf{z}_t^1,
+\mathbf{z}_t^2,
+\ldots,
+\mathbf{z}_t^N
+]
+\in\R^{N\times d}.
+\end{equation}
+
+Each latent position may correspond to a learned spatial or semantic
+slot.
+
+Cross-attention between the latent reasoning state and the visual
+representation is defined as
+\begin{equation}
+\operatorname{Attn}
+(
+Q(\mathbf{z}_t),
+K(h_v),
+V(h_v)
+).
+\end{equation}
+
+This allows the latent trajectory to repeatedly access visual
+evidence during denoising rather than compressing the entire image
+into a single textual sequence.
+
+% =========================================================
+\section{Causal Tests}
+% =========================================================
+
+Uni-LaDiR already shows that zeroing its latent chain, shuffling
+thought blocks, or replacing the chain with another example's latents
+reduces accuracy and manipulation success. Repeating that protocol
+shows that CDR uses its latents. It does not show that a particular
+state or denoising transition carries a particular inference.
+
+The tests that address the remaining claim are:
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{State swap along one factor.}
+On a spatial item, replace \(z^{(k)}\) with the state at the same
+index from an item that differs in one relation (left/right,
+count, depth order) and keep every other state. Record whether the
+decoded answer changes in that relation and not in unrelated
+attributes.
+
+\item \textbf{Deletion of one reasoning state.}
+Remove a single \(k\) and re-decode. A reasoning state is supported
+when deletion changes the answer in a way that matches the content
+attributed to that state by the probe \(\hat y_k\), and when
+deleting a different \(k\) changes a different factor.
+
+\item \textbf{Inner-step intervention.}
+For the inner-step ablation only, replace \(z^{(k)}_{t}\) with the
+latent from a different noise draw at the same \(t\), then continue
+denoising. The intervention supports per-step credit only if the
+downstream factor change is specific to a subset of \(t\) and is
+absent when the same replacement is done at other noise levels that
+the critic marked as low advantage.
+
+\item \textbf{Negative controls.}
+Add isotropic noise of matched norm, and swap states across items
+with the same answer. Both should not produce the factor-specific
+change required above.
+\end{enumerate}
+
+A drop in accuracy after a generic corruption is reported as
+dependence on the latent, following Uni-LaDiR, and is not described
+as evidence of step-level reasoning.
+
+% =========================================================
+\section{Experimental Design}
+% =========================================================
+
+\subsection{Research Questions}
+
+We organize the experiments around five research questions.
+
+\begin{enumerate}[leftmargin=*]
+
+\item \textbf{RQ1:}
+Does the state-measured advantage beat broadcast-outcome RL and a
+terminal-return critic at matched rollout, decode, and denoising
+budgets?
+
+\item \textbf{RQ2:}
+Do grounding and structural rewards change the policy beyond answer
+success alone? If removing them returns the broadcast baseline, they
+were not used.
+
+\item \textbf{RQ3:}
+Does learned reasoning-state stopping, learned denoising stopping, or
+their combination improve the accuracy--compute curve relative to
+fixed budgets, Uni-LaDiR's stop token, and a training-free router?
+
+\item \textbf{RQ4:}
+Do the factor-specific interventions in the causal tests change the
+answer or action in the predicted way? Generic chain corruption is
+reported separately and is not sufficient.
+
+\item \textbf{RQ5:}
+On which task families, if any, does the resulting policy outperform
+Uni-LaDiR's supervised diffusion reasoner and a text chain-of-thought
+baseline? This question is secondary to RQ1--RQ3. A gain that appears
+only when the terminal reward, the verifier, or the sampling budget
+is stronger than the baseline is not attributed to credit assignment.
+
+\end{enumerate}
+
+% =========================================================
+\subsection{Baseline Families}
+% =========================================================
+
+We propose the following controlled baselines.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Comparisons. The first three rows are published methods
+reimplemented or evaluated on the shared task suite. The remaining
+rows are controlled variants of the same CDR initialization.}
+\label{tab:baselines}
+\begin{tabular}{p{3.3cm}p{4.2cm}p{6.2cm}}
+\toprule
+\textbf{Method} & \textbf{Generator} & \textbf{Learning signal} \\
+\midrule
+Coconut &
+Autoregressive continuous thoughts &
+Supervised curriculum from text CoT \\
+
+Uni-LaDiR &
+Diffusion thought blocks, variable \(K\) &
+Continuation loss and flow matching \\
+
+LaDi-RL credit rule &
+Same SDE policy as CDR &
+One outcome advantage on every denoising step \\
+
+Fixed-budget diffusion &
+Same sampler, fixed \((K,T)\) &
+None beyond supervised initialization \\
+
+Terminal-return critic &
+Same SDE policy &
+Critic bootstraps \(\bar R\) only \\
+
+Training-free router &
+Frozen sampler &
+No policy update; commit / preserve / reason \\
+
+\textbf{CDR} &
+\textbf{SDE thought blocks} &
+\textbf{State-measured TD advantages and learned stopping} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All CDR variants start from the same supervised diffusion checkpoint,
+use the same group size and the same maximum inner-step budget, and
+decode the same number of answers per latent when a terminal reward
+is estimated. Wall-clock time includes reward probes that run at
+inference. Text CoT and direct decoding remain reference points for
+task difficulty. They are not the novelty comparison.
+
+% =========================================================
+\section{Benchmarks}
+% =========================================================
+
+We propose evaluating the framework on several complementary
+multimodal reasoning categories.
+
+\subsection{Spatial and Geometric Reasoning}
+
+Potential benchmarks include:
+
+\begin{itemize}[leftmargin=*]
+    \item MathVista,
+    \item CLEVR-style spatial reasoning,
+    \item 3D spatial reasoning datasets,
+    \item Visual ARC-style compositional reasoning.
+\end{itemize}
+
+The primary objective is to test whether continuous representations
+provide an advantage for spatial relationships that are difficult to
+express compactly in language.
+
+\subsection{Fine-Grained Visual Grounding}
+
+We will evaluate grounding using datasets such as RefCOCO and
+RefCOCO+.
+
+Metrics will include:
+
+\begin{itemize}[leftmargin=*]
+    \item bounding-box accuracy,
+    \item grounding IoU,
+    \item referring-expression accuracy,
+    \item multimodal consistency.
+\end{itemize}
+
+\subsection{Video and Temporal Reasoning}
+
+Video benchmarks will test whether iterative continuous reasoning can
+capture temporal dependencies.
+
+Potential evaluations include:
+
+\begin{itemize}[leftmargin=*]
+    \item Ego4D,
+    \item multi-frame temporal reasoning,
+    \item temporal ordering,
+    \item action prediction.
+\end{itemize}
+
+% =========================================================
+\section{Ablation Studies}
+% =========================================================
+
+The proposed ablations isolate each component of the framework.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Ablations. Each row changes one design choice from full CDR.}
+\label{tab:ablations}
+\begin{tabular}{p{6.2cm}p{7.4cm}}
+\toprule
+\textbf{Configuration} & \textbf{What a difference would mean} \\
+\midrule
+Broadcast outcome advantage &
+State-measured rewards were unnecessary. \\
+
+Terminal-return critic &
+The value function only reduced variance of \(\bar R\). \\
+
+Answer reward only &
+Grounding and structural terms were unused or harmful. \\
+
+No decoder marginalization &
+Gains depended on a single noisy decode. \\
+
+Reasoning-state stopping only &
+Block-count adaptivity, comparable to Uni-LaDiR's mechanism. \\
+
+Denoising stopping only &
+Early exit inside a block, the stopping claim Uni-LaDiR does not make. \\
+
+Fixed \((K,T)\) &
+Learned stopping was unnecessary at this budget. \\
+
+Inner-step advantages &
+Per-denoising-step credit, accepted only with the causal test. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================
+\section{Compute--Accuracy Trade-off}
+% =========================================================
+
+A central evaluation will measure performance as a function of
+reasoning computation.
+
+Let $F$ denote the number of denoising forward passes. We evaluate
+\begin{equation}
+\operatorname{Accuracy}(F)
+\end{equation}
+and
+\begin{equation}
+\operatorname{Latency}(F).
+\end{equation}
+
+We expect adaptive reasoning to produce a Pareto frontier between
+accuracy and computational cost.
+
+The key comparison is:
+\begin{equation}
+\text{Accuracy}
+\quad\text{vs.}\quad
+\text{FLOPs},
+\end{equation}
+rather than accuracy alone.
+
+% =========================================================
+\section{Expected Scientific Contributions}
+% =========================================================
+
+If experimentally validated, the contributions are the following.
+They are stated at the granularity the comparisons can support.
+
+\begin{enumerate}[leftmargin=*]
+
+\item \textbf{A separation between reasoning states and inner
+denoising,} with policy credit defined on the former, and a
+pre-registered test for when the latter also carries a distinct
+inference.
+
+\item \textbf{A state-measured advantage for multimodal latent
+diffusion policies.} The reward at state \(k\) uses grounding and
+structural measurements that do not read the terminal label, and the
+estimator is shown against broadcast-outcome RL and against a
+terminal-return critic.
+
+\item \textbf{Learned stopping of reasoning-state generation and of
+inner denoising,} trained in the same objective, and compared with
+Uni-LaDiR's supervised block stopping and with a training-free
+trajectory router on the accuracy--compute curve.
+
+\end{enumerate}
+
+Diffusion as a multimodal thought generator, stochastic diffusion
+policies, and variable thought-block counts are prior art and are
+used as baselines.
+
+% =========================================================
+\section{Potential Theoretical Results}
+% =========================================================
+
+A theoretical component of the work will investigate whether
+continuous reasoning can reduce information loss associated with
+discrete intermediate representations.
+
+Let $h$ denote a continuous multimodal reasoning state and let
+\[
+Q(h)
+\]
+denote its projection into a discrete textual representation.
+
+We investigate conditions under which the task-relevant information
+preserved by $Q(h)$ is insufficient for a downstream decision.
+
+Rather than claiming that continuous representations universally
+contain more information, we study task-dependent information
+preservation:
+\begin{equation}
+I(Y;Z\mid X)
+\end{equation}
+versus
+\begin{equation}
+I(Y;Q(H)\mid X),
+\end{equation}
+where $Y$ is the task target.
+
+A useful theoretical objective is to characterize conditions under
+which the continuous representation provides a larger effective
+capacity for preserving task-relevant multimodal information.
+
+A second theoretical direction concerns the diffusion policy.
+
+The gradient estimator in \eqref{eq:pg} is the standard likelihood-ratio
+gradient for the reasoning-level policy once each inner transition is
+the Gaussian \eqref{eq:sde}. The analysis that would be specific to
+this project is narrower: the variance of estimator~3 relative to the
+broadcast advantage, and a statement of when a potential-based
+rewriting of \(\bar R\) leaves the optimal policy unchanged. The
+second point is the reason intermediate rewards must be measurements
+at \(z^{(k)}\) rather than a reallocation of the terminal bit.
+
+% =========================================================
+\section{Failure Modes and Safeguards}
+% =========================================================
+
+Several failure modes must be explicitly investigated.
+
+\subsection{Latent Collapse}
+
+The model may ignore the diffusion trajectory and encode all useful
+information in a small subset of latent dimensions.
+
+We will monitor latent diversity, effective rank, and sensitivity to
+latent perturbations.
+
+\subsection{Verifier Exploitation}
+
+The model may exploit weaknesses in the reward model instead of
+improving reasoning.
+
+We therefore propose held-out verifiers and independently evaluated
+task metrics.
+
+\subsection{Representation Drift}
+
+RL optimization may move the latent representation away from the
+pretrained model's useful representation manifold.
+
+We will compare KL-regularized optimization:
+\begin{equation}
+\mathcal{L}
+=
+\mathcal{L}_{\mathrm{LDPG}}
++
+\beta
+\KL
+\left(
+p_\theta
+\|
+p_{\theta_0}
+\right).
+\end{equation}
+
+\subsection{Excessive Diffusion Computation}
+
+Diffusion reasoning may improve accuracy at an unacceptable
+computational cost.
+
+This motivates the adaptive stopping objective and explicit
+accuracy--compute evaluation.
+
+% =========================================================
+\section{Expected Results}
+% =========================================================
+
+We do not assume that the proposed approach will outperform textual
+reasoning on every benchmark.
+
+Instead, the primary expected result is a regime-dependent advantage
+on tasks with strong spatial, geometric, temporal, or dense
+multimodal structure.
+
+The result that would support the claim is:
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+&\text{state-measured advantage}
+>
+\text{terminal-return critic}
+\\
+&\qquad
+\ge
+\text{broadcast outcome}
+\end{aligned}
+}
+\end{equation}
+
+at matched compute, together with an accuracy--compute curve in which
+learned stopping dominates fixed \((K,T)\) and is not explained by
+Uni-LaDiR block stopping alone. A higher score than text CoT, without
+the matched credit-assignment comparison, does not establish the
+claim.
+
+% =========================================================
+\section{Broader Impact}
+% =========================================================
+
+Continuous latent reasoning may provide a useful alternative to
+language-centric reasoning for multimodal systems. Potential
+applications include visual question answering, robotics,
+embodied intelligence, scientific image understanding, and
+multimodal agents.
+
+At the same time, latent reasoning introduces interpretability
+challenges. Unlike textual CoT, continuous latent trajectories cannot
+be assumed to provide directly human-readable explanations.
+
+Therefore, interpretability is treated as an empirical research
+question rather than an assumption. The proposed probing,
+visualization, and causal intervention experiments are intended to
+determine what information is represented at different stages of the
+trajectory.
+
+% =========================================================
+\section{Conclusion}
+% =========================================================
+
+This proposal takes latent diffusion reasoning and diffusion-policy
+reinforcement learning as given. Uni-LaDiR already generates
+multimodal thought blocks by diffusion and already varies how many
+blocks it generates. LaDi-RL already optimizes a stochastic latent
+diffusion policy, with one outcome advantage shared by every
+denoising step.
+
+CDR studies the credit rule and the stopping rule those designs do
+not combine. Reasoning states are the objects of credit assignment.
+Inner denoising is how a state is sampled, unless a causal test
+shows that a particular noise level changes a task factor. Rewards
+at intermediate states are grounding and structural measurements,
+and the critic that sees only the terminal return is a baseline. A
+second learned decision halts denoising inside a block, which is a
+different compute mechanism from emitting fewer blocks.
+
+The experiments are matched on initialization, rollouts, and
+denoising budget. The outcome that would make the project a paper is
+a gain of the state-measured advantage over broadcast and
+terminal-return controls, plus an accuracy--compute improvement that
+survives the stopping ablations. Without those comparisons, the
+design is a combination of existing pieces.
+
+\begin{thebibliography}{9}
+
+\bibitem{hao2024coconut}
+Shibo Hao, Sainbayar Sukhbaatar, DiJia Su, Xian Li, Zhiting Hu,
+Jason Weston, and Yuandong Tian.
+Training large language models to reason in a continuous latent space.
+arXiv:2412.06769, 2024.
+
+\bibitem{kang2026uniladir}
+Haoqiang Kang, Yizhe Zhang, Nikki Lijing Kuang, Jiatao Gu, Yi-An Ma,
+and Lianhui Qin.
+Uni-LaDiR: Latent diffusion unifies multimodal reasoning.
+arXiv:2609.19878, 2026.
+
+\bibitem{ladi2026rl}
+Haoqiang Kang, Yizhe Zhang, Nikki Lijing Kuang, Yi-An Ma, and
+Lianhui Qin.
+LaDi-RL: Latent diffusion reasoning prevents entropy collapse in
+reinforcement learning.
+arXiv:2602.01705, 2026.
+
+\bibitem{liu2026routing}
+Yixiang Liu, Zhongxing Xu, Zhonghua Wang, and Xiaoying Tang.
+Routing by reasoning need: Trajectory-aware decoding control for
+diffusion vision-language models.
+arXiv:2609.11315, 2026.
+
+\end{thebibliography}
+
+\end{document}

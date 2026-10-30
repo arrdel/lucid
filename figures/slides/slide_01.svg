@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="800.0" y="270" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="64" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="64">Continuous Diffusion Reasoning</tspan></text>
+<text x="800.0" y="330" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="30" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="30">Credit each thought by what it measured, and learn when to stop thinking</tspan></text>
+<rect x="380" y="440" width="84" height="84" rx="4" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="381.0" y="441.0" width="19.9" height="19.9" fill="rgb(163,163,167)"/>
+<rect x="401.5" y="441.0" width="19.9" height="19.9" fill="rgb(193,193,197)"/>
+<rect x="422.0" y="441.0" width="19.9" height="19.9" fill="rgb(223,223,227)"/>
+<rect x="442.5" y="441.0" width="19.9" height="19.9" fill="rgb(217,217,221)"/>
+<rect x="381.0" y="461.5" width="19.9" height="19.9" fill="rgb(219,219,223)"/>
+<rect x="401.5" y="461.5" width="19.9" height="19.9" fill="rgb(191,191,195)"/>
+<rect x="422.0" y="461.5" width="19.9" height="19.9" fill="rgb(226,226,230)"/>
+<rect x="442.5" y="461.5" width="19.9" height="19.9" fill="rgb(200,200,204)"/>
+<rect x="381.0" y="482.0" width="19.9" height="19.9" fill="rgb(157,157,161)"/>
+<rect x="401.5" y="482.0" width="19.9" height="19.9" fill="rgb(193,193,197)"/>
+<rect x="422.0" y="482.0" width="19.9" height="19.9" fill="rgb(154,154,158)"/>
+<rect x="442.5" y="482.0" width="19.9" height="19.9" fill="rgb(238,238,242)"/>
+<rect x="381.0" y="502.5" width="19.9" height="19.9" fill="rgb(239,239,243)"/>
+<rect x="401.5" y="502.5" width="19.9" height="19.9" fill="rgb(181,181,185)"/>
+<rect x="422.0" y="502.5" width="19.9" height="19.9" fill="rgb(179,179,183)"/>
+<rect x="442.5" y="502.5" width="19.9" height="19.9" fill="rgb(222,222,226)"/>
+<path d="M468,482 L516,482" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#a-ink)"/>
+<rect x="520" y="440" width="84" height="84" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="521.0" y="441.0" width="19.9" height="19.9" fill="rgb(174,199,225)"/>
+<rect x="541.5" y="441.0" width="19.9" height="19.9" fill="rgb(190,211,232)"/>
+<rect x="562.0" y="441.0" width="19.9" height="19.9" fill="rgb(132,170,208)"/>
+<rect x="582.5" y="441.0" width="19.9" height="19.9" fill="rgb(147,181,214)"/>
+<rect x="521.0" y="461.5" width="19.9" height="19.9" fill="rgb(171,197,224)"/>
+<rect x="541.5" y="461.5" width="19.9" height="19.9" fill="rgb(164,192,221)"/>
+<rect x="562.0" y="461.5" width="19.9" height="19.9" fill="rgb(185,207,230)"/>
+<rect x="582.5" y="461.5" width="19.9" height="19.9" fill="rgb(198,216,235)"/>
+<rect x="521.0" y="482.0" width="19.9" height="19.9" fill="rgb(204,220,237)"/>
+<rect x="541.5" y="482.0" width="19.9" height="19.9" fill="rgb(154,186,217)"/>
+<rect x="562.0" y="482.0" width="19.9" height="19.9" fill="rgb(204,221,238)"/>
+<rect x="582.5" y="482.0" width="19.9" height="19.9" fill="rgb(124,165,205)"/>
+<rect x="521.0" y="502.5" width="19.9" height="19.9" fill="rgb(212,226,241)"/>
+<rect x="541.5" y="502.5" width="19.9" height="19.9" fill="rgb(209,224,239)"/>
+<rect x="562.0" y="502.5" width="19.9" height="19.9" fill="rgb(202,219,237)"/>
+<rect x="582.5" y="502.5" width="19.9" height="19.9" fill="rgb(139,175,211)"/>
+<path d="M608,482 L656,482" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#a-ink)"/>
+<rect x="660" y="440" width="84" height="84" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="661.0" y="441.0" width="19.9" height="19.9" fill="rgb(204,220,237)"/>
+<rect x="681.5" y="441.0" width="19.9" height="19.9" fill="rgb(130,169,207)"/>
+<rect x="702.0" y="441.0" width="19.9" height="19.9" fill="rgb(182,205,228)"/>
+<rect x="722.5" y="441.0" width="19.9" height="19.9" fill="rgb(172,198,224)"/>
+<rect x="661.0" y="461.5" width="19.9" height="19.9" fill="rgb(141,176,212)"/>
+<rect x="681.5" y="461.5" width="19.9" height="19.9" fill="rgb(181,204,228)"/>
+<rect x="702.0" y="461.5" width="19.9" height="19.9" fill="rgb(123,164,204)"/>
+<rect x="722.5" y="461.5" width="19.9" height="19.9" fill="rgb(158,188,219)"/>
+<rect x="661.0" y="482.0" width="19.9" height="19.9" fill="rgb(222,233,244)"/>
+<rect x="681.5" y="482.0" width="19.9" height="19.9" fill="rgb(153,185,217)"/>
+<rect x="702.0" y="482.0" width="19.9" height="19.9" fill="rgb(168,195,223)"/>
+<rect x="722.5" y="482.0" width="19.9" height="19.9" fill="rgb(140,176,211)"/>
+<rect x="661.0" y="502.5" width="19.9" height="19.9" fill="rgb(139,175,211)"/>
+<rect x="681.5" y="502.5" width="19.9" height="19.9" fill="rgb(167,194,222)"/>
+<rect x="702.0" y="502.5" width="19.9" height="19.9" fill="rgb(153,185,217)"/>
+<rect x="722.5" y="502.5" width="19.9" height="19.9" fill="rgb(153,185,217)"/>
+<path d="M748,482 L796,482" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#a-ink)"/>
+<rect x="800" y="440" width="84" height="84" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="801.0" y="441.0" width="19.9" height="19.9" fill="rgb(162,191,220)"/>
+<rect x="821.5" y="441.0" width="19.9" height="19.9" fill="rgb(110,155,199)"/>
+<rect x="842.0" y="441.0" width="19.9" height="19.9" fill="rgb(136,173,210)"/>
+<rect x="862.5" y="441.0" width="19.9" height="19.9" fill="rgb(184,206,229)"/>
+<rect x="801.0" y="461.5" width="19.9" height="19.9" fill="rgb(138,174,211)"/>
+<rect x="821.5" y="461.5" width="19.9" height="19.9" fill="rgb(186,208,230)"/>
+<rect x="842.0" y="461.5" width="19.9" height="19.9" fill="rgb(92,142,192)"/>
+<rect x="862.5" y="461.5" width="19.9" height="19.9" fill="rgb(166,194,222)"/>
+<rect x="801.0" y="482.0" width="19.9" height="19.9" fill="rgb(204,220,237)"/>
+<rect x="821.5" y="482.0" width="19.9" height="19.9" fill="rgb(123,164,204)"/>
+<rect x="842.0" y="482.0" width="19.9" height="19.9" fill="rgb(160,189,219)"/>
+<rect x="862.5" y="482.0" width="19.9" height="19.9" fill="rgb(130,168,207)"/>
+<rect x="801.0" y="502.5" width="19.9" height="19.9" fill="rgb(174,199,225)"/>
+<rect x="821.5" y="502.5" width="19.9" height="19.9" fill="rgb(198,216,235)"/>
+<rect x="842.0" y="502.5" width="19.9" height="19.9" fill="rgb(107,153,198)"/>
+<rect x="862.5" y="502.5" width="19.9" height="19.9" fill="rgb(121,163,204)"/>
+<path d="M888,482 L936,482" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#a-ink)"/>
+<rect x="940" y="440" width="84" height="84" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="941.0" y="441.0" width="19.9" height="19.9" fill="rgb(185,207,230)"/>
+<rect x="961.5" y="441.0" width="19.9" height="19.9" fill="rgb(74,130,185)"/>
+<rect x="982.0" y="441.0" width="19.9" height="19.9" fill="rgb(130,169,207)"/>
+<rect x="1002.5" y="441.0" width="19.9" height="19.9" fill="rgb(204,220,237)"/>
+<rect x="941.0" y="461.5" width="19.9" height="19.9" fill="rgb(102,149,196)"/>
+<rect x="961.5" y="461.5" width="19.9" height="19.9" fill="rgb(167,194,222)"/>
+<rect x="982.0" y="461.5" width="19.9" height="19.9" fill="rgb(56,117,177)"/>
+<rect x="1002.5" y="461.5" width="19.9" height="19.9" fill="rgb(139,175,211)"/>
+<rect x="941.0" y="482.0" width="19.9" height="19.9" fill="rgb(213,227,241)"/>
+<rect x="961.5" y="482.0" width="19.9" height="19.9" fill="rgb(121,162,204)"/>
+<rect x="982.0" y="482.0" width="19.9" height="19.9" fill="rgb(176,201,226)"/>
+<rect x="1002.5" y="482.0" width="19.9" height="19.9" fill="rgb(84,136,189)"/>
+<rect x="941.0" y="502.5" width="19.9" height="19.9" fill="rgb(148,181,215)"/>
+<rect x="961.5" y="502.5" width="19.9" height="19.9" fill="rgb(195,214,234)"/>
+<rect x="982.0" y="502.5" width="19.9" height="19.9" fill="rgb(93,143,192)"/>
+<rect x="1002.5" y="502.5" width="19.9" height="19.9" fill="rgb(65,123,181)"/>
+<text x="422" y="560" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="18">noise</tspan></text>
+<text x="982" y="560" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#2f6fae" font-weight="400" text-anchor="middle"><tspan font-size="18">committed thought</tspan></text>
+<path d="M1028,482 L1086,482" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#a-ink)"/>
+<polygon points="1124,446 1160,482 1124,518 1088,482" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.4"/>
+<text x="1124" y="490" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="700" text-anchor="middle"><tspan font-size="18">stop?</tspan></text>
+<path d="M1160,482 L1216,482" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#a-ink)"/>
+<rect x="1220" y="454" width="96" height="56" rx="28" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+<text x="1268" y="492" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="26" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="26" font-style="italic">ŷ</tspan></text>
+<text x="800.0" y="700" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="22">Research proposal and preliminary results  ·  target: ICML 2027</tspan></text>
+<text x="800.0" y="740" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="22">Georgia State University</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">1 / 17</tspan></text>
+</svg>

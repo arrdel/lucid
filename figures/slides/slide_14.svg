@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">Novelty 3: learn when to stop thinking, and when to stop refining</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Two Bernoulli actions inside the same policy, trained by the same per-state advantage.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Continuous Diffusion Reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">14 / 17</tspan></text>
+<rect x="64" y="190" width="640" height="150" rx="12" fill="#fdf2e6" stroke="#d4761c" stroke-width="2"/>
+<polygon points="108,218 130,240 108,262 86,240" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.4"/>
+<text x="146" y="250" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="28" font-style="italic">π</tspan><tspan font-size="20.2" dy="8">stop</tspan></text>
+<text x="250" y="248" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="22">add another state?</tspan></text>
+<text x="96" y="294" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">reads</tspan><tspan font-size="19"> </tspan><tspan font-size="19">the</tspan><tspan font-size="19"> </tspan><tspan font-size="19">question</tspan><tspan font-size="19"> </tspan><tspan font-size="19">and</tspan><tspan font-size="19"> </tspan><tspan font-size="19">the</tspan><tspan font-size="19"> </tspan><tspan font-size="19">states</tspan><tspan font-size="19"> </tspan><tspan font-size="19">so</tspan><tspan font-size="19"> </tspan><tspan font-size="19">far</tspan></text>
+<text x="96" y="320" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">decides</tspan><tspan font-size="19"> </tspan><tspan font-size="19">before</tspan><tspan font-size="19"> </tspan><tspan font-size="19">state</tspan><tspan font-size="19"> </tspan><tspan font-size="19" font-style="italic">k</tspan><tspan font-size="19">+1</tspan></text>
+<rect x="64" y="360" width="640" height="150" rx="12" fill="#fdf2e6" stroke="#d4761c" stroke-width="2"/>
+<polygon points="108,388 130,410 108,432 86,410" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.4"/>
+<text x="146" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="28" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="28" font-style="italic">π</tspan><tspan font-size="20.2" dy="8">den</tspan></text>
+<text x="250" y="418" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="22">keep denoising this state?</tspan></text>
+<text x="96" y="464" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">reads</tspan><tspan font-size="19"> </tspan><tspan font-size="19">the</tspan><tspan font-size="19"> </tspan><tspan font-size="19">current</tspan><tspan font-size="19"> </tspan><tspan font-size="19">noisy</tspan><tspan font-size="19"> </tspan><tspan font-size="19">latent</tspan><tspan font-size="19"> </tspan><tspan font-size="19">and</tspan><tspan font-size="19"> </tspan><tspan font-size="19" font-style="italic">t</tspan></text>
+<text x="96" y="490" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="19">decides</tspan><tspan font-size="19"> </tspan><tspan font-size="19">after</tspan><tspan font-size="19"> </tspan><tspan font-size="19">at</tspan><tspan font-size="19"> </tspan><tspan font-size="19">least</tspan><tspan font-size="19"> </tspan><tspan font-size="19">one</tspan><tspan font-size="19"> </tspan><tspan font-size="19">step</tspan></text>
+<text x="64" y="560" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="22">Compute per question</tspan></text>
+<rect x="64" y="584" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="98" y="584" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="132" y="584" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="166" y="584" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="64" y="618" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="98" y="618" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="132" y="618" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="166" y="618" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="64" y="652" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="98" y="652" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="132" y="652" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="166" y="652" width="30" height="30" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<text x="64" y="712" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="18">fixed: C = 12</tspan></text>
+<rect x="284" y="584" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="318" y="584" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="352" y="584" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="386" y="584" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="284" y="618" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="318" y="618" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="352" y="618" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="386" y="618" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="284" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="318" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="352" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="386" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="284" y="712" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="18">one state: C = 4</tspan></text>
+<rect x="504" y="584" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="538" y="584" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="572" y="584" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="606" y="584" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="504" y="618" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="538" y="618" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="572" y="618" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="606" y="618" width="30" height="30" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<rect x="504" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="538" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="572" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<rect x="606" y="652" width="30" height="30" rx="3" fill="#ffffff" stroke="#c9ced6" stroke-width="1.2"/>
+<text x="504" y="712" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="18">early halt: C = 6</tspan></text>
+<text x="64" y="770" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="22">C</tspan><tspan font-size="22">(</tspan><tspan font-size="22" font-style="italic">τ</tspan><tspan font-size="22">) = Σ</tspan><tspan font-size="15.8" font-style="italic" dy="6">k</tspan><tspan font-size="22" dy="-6"> </tspan><tspan font-size="22">(</tspan><tspan font-size="22">1 + </tspan><tspan font-size="22" font-style="italic">T</tspan><tspan font-size="15.8" font-style="italic" dy="6">k</tspan><tspan font-size="22" dy="-6">),  </tspan><tspan font-size="22">and</tspan><tspan font-size="22">  −</tspan><tspan font-size="22" font-style="italic">λ</tspan><tspan font-size="15.8" font-style="italic" dy="6">c</tspan><tspan font-size="22" dy="-6">(</tspan><tspan font-size="22">1 + </tspan><tspan font-size="22" font-style="italic">T</tspan><tspan font-size="15.8" font-style="italic" dy="6">k</tspan><tspan font-size="22" dy="-6">)  </tspan><tspan font-size="22">sits</tspan><tspan font-size="22"> </tspan><tspan font-size="22">inside</tspan><tspan font-size="22"> </tspan><tspan font-size="22" font-style="italic">r</tspan><tspan font-size="15.8" font-style="italic" dy="6">k</tspan><tspan font-size="22" dy="-6">.</tspan></text>
+<path d="M860,690 L1480,690" fill="none" stroke="#1f2328" stroke-width="1.4"/>
+<path d="M860,210 L860,690" fill="none" stroke="#1f2328" stroke-width="1.4"/>
+<text x="1170.0" y="734" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="19">inference compute per question</tspan></text>
+<text x="836" y="450.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" text-anchor="middle" transform="rotate(-90 836 450.0)">accuracy</text>
+<path d="M934.4,546.0 L1046.0,459.6 L1182.4,411.6 L1343.6,387.6 L1449.0,378.0" fill="none" stroke="#8c939d" stroke-width="1.6" stroke-dasharray="6,4"/>
+<circle cx="934.4" cy="546.0" r="7" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="1046.0" cy="459.6" r="7" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="1182.4" cy="411.6" r="7" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="1343.6" cy="387.6" r="7" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<circle cx="1449.0" cy="378.0" r="7" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<path d="M922.0,488.4 L996.4,411.6 L1083.2,373.2 L1201.0,354.0 L1343.6,344.40000000000003" fill="none" stroke="#d4761c" stroke-width="2.4"/>
+<circle cx="922.0" cy="488.4" r="7" fill="#f0b67a" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="996.4" cy="411.6" r="7" fill="#f0b67a" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="1083.2" cy="373.2" r="7" fill="#f0b67a" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="1201.0" cy="354.0" r="7" fill="#f0b67a" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="1343.6" cy="344.40000000000003" r="7" fill="#f0b67a" stroke="#d4761c" stroke-width="1.4"/>
+<text x="1439.0" y="412.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="17">fixed (K, T) budgets</tspan></text>
+<text x="932.0" y="432.4" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="700" text-anchor="start"><tspan font-size="18">learned stopping</tspan></text>
+<rect x="880" y="220" width="340" height="34" rx="6" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="894" y="244" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">illustrative hypothesis, not data</tspan></text>
+</svg>

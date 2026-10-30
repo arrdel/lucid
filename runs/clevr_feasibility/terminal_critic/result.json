@@ -1,0 +1,7 @@
+{
+  "method": "terminal_critic",
+  "accuracy": 0.584,
+  "mean_cost": 8.0,
+  "majority": 0.5205,
+  "device": "NVIDIA RTX A6000"
+}

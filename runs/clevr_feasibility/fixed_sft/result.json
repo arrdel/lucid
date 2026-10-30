@@ -1,0 +1,7 @@
+{
+  "method": "fixed_sft",
+  "accuracy": 0.578,
+  "mean_cost": 8.0,
+  "majority": 0.5205,
+  "device": "NVIDIA RTX A6000"
+}

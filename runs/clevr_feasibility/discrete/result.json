@@ -1,0 +1,7 @@
+{
+  "method": "discrete",
+  "accuracy": 0.576,
+  "mean_cost": 1.0,
+  "majority": 0.5205,
+  "device": "NVIDIA RTX A6000"
+}

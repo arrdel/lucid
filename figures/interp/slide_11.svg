@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">Concept 6: in diffusion, there are two places to intervene</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">A committed thought z(k), or the noisy latent at step t on the way to it. Only diffusion has the second.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Causal tests for latent reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">11 / 19</tspan></text>
+<rect x="120" y="200" width="70" height="70" rx="4" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="121.0" y="201.0" width="16.4" height="16.4" fill="rgb(165,165,169)"/>
+<rect x="138.0" y="201.0" width="16.4" height="16.4" fill="rgb(168,168,172)"/>
+<rect x="155.0" y="201.0" width="16.4" height="16.4" fill="rgb(216,216,220)"/>
+<rect x="172.0" y="201.0" width="16.4" height="16.4" fill="rgb(229,229,233)"/>
+<rect x="121.0" y="218.0" width="16.4" height="16.4" fill="rgb(208,208,212)"/>
+<rect x="138.0" y="218.0" width="16.4" height="16.4" fill="rgb(180,180,184)"/>
+<rect x="155.0" y="218.0" width="16.4" height="16.4" fill="rgb(150,150,154)"/>
+<rect x="172.0" y="218.0" width="16.4" height="16.4" fill="rgb(229,229,233)"/>
+<rect x="121.0" y="235.0" width="16.4" height="16.4" fill="rgb(158,158,162)"/>
+<rect x="138.0" y="235.0" width="16.4" height="16.4" fill="rgb(165,165,169)"/>
+<rect x="155.0" y="235.0" width="16.4" height="16.4" fill="rgb(172,172,176)"/>
+<rect x="172.0" y="235.0" width="16.4" height="16.4" fill="rgb(181,181,185)"/>
+<rect x="121.0" y="252.0" width="16.4" height="16.4" fill="rgb(228,228,232)"/>
+<rect x="138.0" y="252.0" width="16.4" height="16.4" fill="rgb(177,177,181)"/>
+<rect x="155.0" y="252.0" width="16.4" height="16.4" fill="rgb(209,209,213)"/>
+<rect x="172.0" y="252.0" width="16.4" height="16.4" fill="rgb(208,208,212)"/>
+<path d="M155.0,272 L155.0,290" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="120" y="292" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="121.0" y="293.0" width="16.4" height="16.4" fill="rgb(160,190,219)"/>
+<rect x="138.0" y="293.0" width="16.4" height="16.4" fill="rgb(155,186,217)"/>
+<rect x="155.0" y="293.0" width="16.4" height="16.4" fill="rgb(199,217,235)"/>
+<rect x="172.0" y="293.0" width="16.4" height="16.4" fill="rgb(180,204,228)"/>
+<rect x="121.0" y="310.0" width="16.4" height="16.4" fill="rgb(182,205,229)"/>
+<rect x="138.0" y="310.0" width="16.4" height="16.4" fill="rgb(173,199,225)"/>
+<rect x="155.0" y="310.0" width="16.4" height="16.4" fill="rgb(110,155,199)"/>
+<rect x="172.0" y="310.0" width="16.4" height="16.4" fill="rgb(166,194,222)"/>
+<rect x="121.0" y="327.0" width="16.4" height="16.4" fill="rgb(224,234,245)"/>
+<rect x="138.0" y="327.0" width="16.4" height="16.4" fill="rgb(192,212,232)"/>
+<rect x="155.0" y="327.0" width="16.4" height="16.4" fill="rgb(145,179,214)"/>
+<rect x="172.0" y="327.0" width="16.4" height="16.4" fill="rgb(185,207,230)"/>
+<rect x="121.0" y="344.0" width="16.4" height="16.4" fill="rgb(182,205,228)"/>
+<rect x="138.0" y="344.0" width="16.4" height="16.4" fill="rgb(219,231,244)"/>
+<rect x="155.0" y="344.0" width="16.4" height="16.4" fill="rgb(173,199,225)"/>
+<rect x="172.0" y="344.0" width="16.4" height="16.4" fill="rgb(164,192,221)"/>
+<path d="M155.0,364 L155.0,382" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="120" y="384" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="121.0" y="385.0" width="16.4" height="16.4" fill="rgb(167,194,222)"/>
+<rect x="138.0" y="385.0" width="16.4" height="16.4" fill="rgb(103,150,196)"/>
+<rect x="155.0" y="385.0" width="16.4" height="16.4" fill="rgb(168,195,223)"/>
+<rect x="172.0" y="385.0" width="16.4" height="16.4" fill="rgb(170,197,224)"/>
+<rect x="121.0" y="402.0" width="16.4" height="16.4" fill="rgb(117,159,202)"/>
+<rect x="138.0" y="402.0" width="16.4" height="16.4" fill="rgb(153,185,217)"/>
+<rect x="155.0" y="402.0" width="16.4" height="16.4" fill="rgb(97,146,194)"/>
+<rect x="172.0" y="402.0" width="16.4" height="16.4" fill="rgb(130,169,208)"/>
+<rect x="121.0" y="419.0" width="16.4" height="16.4" fill="rgb(179,203,227)"/>
+<rect x="138.0" y="419.0" width="16.4" height="16.4" fill="rgb(123,164,205)"/>
+<rect x="155.0" y="419.0" width="16.4" height="16.4" fill="rgb(179,203,227)"/>
+<rect x="172.0" y="419.0" width="16.4" height="16.4" fill="rgb(145,179,213)"/>
+<rect x="121.0" y="436.0" width="16.4" height="16.4" fill="rgb(134,172,209)"/>
+<rect x="138.0" y="436.0" width="16.4" height="16.4" fill="rgb(173,199,225)"/>
+<rect x="155.0" y="436.0" width="16.4" height="16.4" fill="rgb(104,151,197)"/>
+<rect x="172.0" y="436.0" width="16.4" height="16.4" fill="rgb(96,145,194)"/>
+<path d="M155.0,456 L155.0,474" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="120" y="476" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="121.0" y="477.0" width="16.4" height="16.4" fill="rgb(185,207,230)"/>
+<rect x="138.0" y="477.0" width="16.4" height="16.4" fill="rgb(74,130,185)"/>
+<rect x="155.0" y="477.0" width="16.4" height="16.4" fill="rgb(130,169,207)"/>
+<rect x="172.0" y="477.0" width="16.4" height="16.4" fill="rgb(204,220,237)"/>
+<rect x="121.0" y="494.0" width="16.4" height="16.4" fill="rgb(102,149,196)"/>
+<rect x="138.0" y="494.0" width="16.4" height="16.4" fill="rgb(167,194,222)"/>
+<rect x="155.0" y="494.0" width="16.4" height="16.4" fill="rgb(56,117,177)"/>
+<rect x="172.0" y="494.0" width="16.4" height="16.4" fill="rgb(139,175,211)"/>
+<rect x="121.0" y="511.0" width="16.4" height="16.4" fill="rgb(213,227,241)"/>
+<rect x="138.0" y="511.0" width="16.4" height="16.4" fill="rgb(121,162,204)"/>
+<rect x="155.0" y="511.0" width="16.4" height="16.4" fill="rgb(176,201,226)"/>
+<rect x="172.0" y="511.0" width="16.4" height="16.4" fill="rgb(84,136,189)"/>
+<rect x="121.0" y="528.0" width="16.4" height="16.4" fill="rgb(148,181,215)"/>
+<rect x="138.0" y="528.0" width="16.4" height="16.4" fill="rgb(195,214,234)"/>
+<rect x="155.0" y="528.0" width="16.4" height="16.4" fill="rgb(93,143,192)"/>
+<rect x="172.0" y="528.0" width="16.4" height="16.4" fill="rgb(65,123,181)"/>
+<text x="155.0" y="578" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="20" font-style="italic">z</tspan><tspan font-size="14.4" dy="-8">(</tspan><tspan font-size="14.4">1)</tspan></text>
+<rect x="260" y="200" width="70" height="70" rx="4" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="261.0" y="201.0" width="16.4" height="16.4" fill="rgb(229,229,233)"/>
+<rect x="278.0" y="201.0" width="16.4" height="16.4" fill="rgb(185,185,189)"/>
+<rect x="295.0" y="201.0" width="16.4" height="16.4" fill="rgb(220,220,224)"/>
+<rect x="312.0" y="201.0" width="16.4" height="16.4" fill="rgb(178,178,182)"/>
+<rect x="261.0" y="218.0" width="16.4" height="16.4" fill="rgb(186,186,190)"/>
+<rect x="278.0" y="218.0" width="16.4" height="16.4" fill="rgb(234,234,238)"/>
+<rect x="295.0" y="218.0" width="16.4" height="16.4" fill="rgb(180,180,184)"/>
+<rect x="312.0" y="218.0" width="16.4" height="16.4" fill="rgb(235,235,239)"/>
+<rect x="261.0" y="235.0" width="16.4" height="16.4" fill="rgb(166,166,170)"/>
+<rect x="278.0" y="235.0" width="16.4" height="16.4" fill="rgb(184,184,188)"/>
+<rect x="295.0" y="235.0" width="16.4" height="16.4" fill="rgb(158,158,162)"/>
+<rect x="312.0" y="235.0" width="16.4" height="16.4" fill="rgb(168,168,172)"/>
+<rect x="261.0" y="252.0" width="16.4" height="16.4" fill="rgb(212,212,216)"/>
+<rect x="278.0" y="252.0" width="16.4" height="16.4" fill="rgb(210,210,214)"/>
+<rect x="295.0" y="252.0" width="16.4" height="16.4" fill="rgb(184,184,188)"/>
+<rect x="312.0" y="252.0" width="16.4" height="16.4" fill="rgb(169,169,173)"/>
+<path d="M295.0,272 L295.0,290" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="260" y="292" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="261.0" y="293.0" width="16.4" height="16.4" fill="rgb(157,188,218)"/>
+<rect x="278.0" y="293.0" width="16.4" height="16.4" fill="rgb(195,214,234)"/>
+<rect x="295.0" y="293.0" width="16.4" height="16.4" fill="rgb(183,206,229)"/>
+<rect x="312.0" y="293.0" width="16.4" height="16.4" fill="rgb(190,210,232)"/>
+<rect x="261.0" y="310.0" width="16.4" height="16.4" fill="rgb(177,202,227)"/>
+<rect x="278.0" y="310.0" width="16.4" height="16.4" fill="rgb(137,174,210)"/>
+<rect x="295.0" y="310.0" width="16.4" height="16.4" fill="rgb(133,171,208)"/>
+<rect x="312.0" y="310.0" width="16.4" height="16.4" fill="rgb(146,180,214)"/>
+<rect x="261.0" y="327.0" width="16.4" height="16.4" fill="rgb(159,189,219)"/>
+<rect x="278.0" y="327.0" width="16.4" height="16.4" fill="rgb(173,199,225)"/>
+<rect x="295.0" y="327.0" width="16.4" height="16.4" fill="rgb(210,225,240)"/>
+<rect x="312.0" y="327.0" width="16.4" height="16.4" fill="rgb(125,165,205)"/>
+<rect x="261.0" y="344.0" width="16.4" height="16.4" fill="rgb(175,200,226)"/>
+<rect x="278.0" y="344.0" width="16.4" height="16.4" fill="rgb(198,216,235)"/>
+<rect x="295.0" y="344.0" width="16.4" height="16.4" fill="rgb(185,207,230)"/>
+<rect x="312.0" y="344.0" width="16.4" height="16.4" fill="rgb(121,162,204)"/>
+<path d="M295.0,364 L295.0,382" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="260" y="384" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="261.0" y="385.0" width="16.4" height="16.4" fill="rgb(174,199,225)"/>
+<rect x="278.0" y="385.0" width="16.4" height="16.4" fill="rgb(98,147,195)"/>
+<rect x="295.0" y="385.0" width="16.4" height="16.4" fill="rgb(161,190,220)"/>
+<rect x="312.0" y="385.0" width="16.4" height="16.4" fill="rgb(182,205,228)"/>
+<rect x="261.0" y="402.0" width="16.4" height="16.4" fill="rgb(133,171,209)"/>
+<rect x="278.0" y="402.0" width="16.4" height="16.4" fill="rgb(167,195,222)"/>
+<rect x="295.0" y="402.0" width="16.4" height="16.4" fill="rgb(127,167,206)"/>
+<rect x="312.0" y="402.0" width="16.4" height="16.4" fill="rgb(152,184,216)"/>
+<rect x="261.0" y="419.0" width="16.4" height="16.4" fill="rgb(200,217,236)"/>
+<rect x="278.0" y="419.0" width="16.4" height="16.4" fill="rgb(156,187,218)"/>
+<rect x="295.0" y="419.0" width="16.4" height="16.4" fill="rgb(182,205,228)"/>
+<rect x="312.0" y="419.0" width="16.4" height="16.4" fill="rgb(132,170,208)"/>
+<rect x="261.0" y="436.0" width="16.4" height="16.4" fill="rgb(177,202,226)"/>
+<rect x="278.0" y="436.0" width="16.4" height="16.4" fill="rgb(164,193,221)"/>
+<rect x="295.0" y="436.0" width="16.4" height="16.4" fill="rgb(152,184,216)"/>
+<rect x="312.0" y="436.0" width="16.4" height="16.4" fill="rgb(125,165,205)"/>
+<path d="M295.0,456 L295.0,474" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="260" y="476" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="261.0" y="477.0" width="16.4" height="16.4" fill="rgb(185,207,230)"/>
+<rect x="278.0" y="477.0" width="16.4" height="16.4" fill="rgb(74,130,185)"/>
+<rect x="295.0" y="477.0" width="16.4" height="16.4" fill="rgb(130,169,207)"/>
+<rect x="312.0" y="477.0" width="16.4" height="16.4" fill="rgb(204,220,237)"/>
+<rect x="261.0" y="494.0" width="16.4" height="16.4" fill="rgb(102,149,196)"/>
+<rect x="278.0" y="494.0" width="16.4" height="16.4" fill="rgb(167,194,222)"/>
+<rect x="295.0" y="494.0" width="16.4" height="16.4" fill="rgb(56,117,177)"/>
+<rect x="312.0" y="494.0" width="16.4" height="16.4" fill="rgb(139,175,211)"/>
+<rect x="261.0" y="511.0" width="16.4" height="16.4" fill="rgb(213,227,241)"/>
+<rect x="278.0" y="511.0" width="16.4" height="16.4" fill="rgb(121,162,204)"/>
+<rect x="295.0" y="511.0" width="16.4" height="16.4" fill="rgb(176,201,226)"/>
+<rect x="312.0" y="511.0" width="16.4" height="16.4" fill="rgb(84,136,189)"/>
+<rect x="261.0" y="528.0" width="16.4" height="16.4" fill="rgb(148,181,215)"/>
+<rect x="278.0" y="528.0" width="16.4" height="16.4" fill="rgb(195,214,234)"/>
+<rect x="295.0" y="528.0" width="16.4" height="16.4" fill="rgb(93,143,192)"/>
+<rect x="312.0" y="528.0" width="16.4" height="16.4" fill="rgb(65,123,181)"/>
+<text x="295.0" y="578" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="20" font-style="italic">z</tspan><tspan font-size="14.4" dy="-8">(</tspan><tspan font-size="14.4">2)</tspan></text>
+<rect x="400" y="200" width="70" height="70" rx="4" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<rect x="401.0" y="201.0" width="16.4" height="16.4" fill="rgb(161,161,165)"/>
+<rect x="418.0" y="201.0" width="16.4" height="16.4" fill="rgb(230,230,234)"/>
+<rect x="435.0" y="201.0" width="16.4" height="16.4" fill="rgb(229,229,233)"/>
+<rect x="452.0" y="201.0" width="16.4" height="16.4" fill="rgb(211,211,215)"/>
+<rect x="401.0" y="218.0" width="16.4" height="16.4" fill="rgb(177,177,181)"/>
+<rect x="418.0" y="218.0" width="16.4" height="16.4" fill="rgb(183,183,187)"/>
+<rect x="435.0" y="218.0" width="16.4" height="16.4" fill="rgb(237,237,241)"/>
+<rect x="452.0" y="218.0" width="16.4" height="16.4" fill="rgb(206,206,210)"/>
+<rect x="401.0" y="235.0" width="16.4" height="16.4" fill="rgb(186,186,190)"/>
+<rect x="418.0" y="235.0" width="16.4" height="16.4" fill="rgb(206,206,210)"/>
+<rect x="435.0" y="235.0" width="16.4" height="16.4" fill="rgb(179,179,183)"/>
+<rect x="452.0" y="235.0" width="16.4" height="16.4" fill="rgb(173,173,177)"/>
+<rect x="401.0" y="252.0" width="16.4" height="16.4" fill="rgb(153,153,157)"/>
+<rect x="418.0" y="252.0" width="16.4" height="16.4" fill="rgb(238,238,242)"/>
+<rect x="435.0" y="252.0" width="16.4" height="16.4" fill="rgb(168,168,172)"/>
+<rect x="452.0" y="252.0" width="16.4" height="16.4" fill="rgb(193,193,197)"/>
+<path d="M435.0,272 L435.0,290" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="400" y="292" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="401.0" y="293.0" width="16.4" height="16.4" fill="rgb(177,202,227)"/>
+<rect x="418.0" y="293.0" width="16.4" height="16.4" fill="rgb(174,199,225)"/>
+<rect x="435.0" y="293.0" width="16.4" height="16.4" fill="rgb(188,209,231)"/>
+<rect x="452.0" y="293.0" width="16.4" height="16.4" fill="rgb(211,225,240)"/>
+<rect x="401.0" y="310.0" width="16.4" height="16.4" fill="rgb(161,191,220)"/>
+<rect x="418.0" y="310.0" width="16.4" height="16.4" fill="rgb(152,184,216)"/>
+<rect x="435.0" y="310.0" width="16.4" height="16.4" fill="rgb(191,211,232)"/>
+<rect x="452.0" y="310.0" width="16.4" height="16.4" fill="rgb(149,182,215)"/>
+<rect x="401.0" y="327.0" width="16.4" height="16.4" fill="rgb(183,206,229)"/>
+<rect x="418.0" y="327.0" width="16.4" height="16.4" fill="rgb(127,167,206)"/>
+<rect x="435.0" y="327.0" width="16.4" height="16.4" fill="rgb(213,227,241)"/>
+<rect x="452.0" y="327.0" width="16.4" height="16.4" fill="rgb(117,160,202)"/>
+<rect x="401.0" y="344.0" width="16.4" height="16.4" fill="rgb(139,175,211)"/>
+<rect x="418.0" y="344.0" width="16.4" height="16.4" fill="rgb(217,230,243)"/>
+<rect x="435.0" y="344.0" width="16.4" height="16.4" fill="rgb(123,164,205)"/>
+<rect x="452.0" y="344.0" width="16.4" height="16.4" fill="rgb(164,193,221)"/>
+<path d="M435.0,364 L435.0,382" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="400" y="384" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="401.0" y="385.0" width="16.4" height="16.4" fill="rgb(186,208,230)"/>
+<rect x="418.0" y="385.0" width="16.4" height="16.4" fill="rgb(115,158,201)"/>
+<rect x="435.0" y="385.0" width="16.4" height="16.4" fill="rgb(139,175,211)"/>
+<rect x="452.0" y="385.0" width="16.4" height="16.4" fill="rgb(194,213,233)"/>
+<rect x="401.0" y="402.0" width="16.4" height="16.4" fill="rgb(132,170,208)"/>
+<rect x="418.0" y="402.0" width="16.4" height="16.4" fill="rgb(178,203,227)"/>
+<rect x="435.0" y="402.0" width="16.4" height="16.4" fill="rgb(101,148,195)"/>
+<rect x="452.0" y="402.0" width="16.4" height="16.4" fill="rgb(158,188,219)"/>
+<rect x="401.0" y="419.0" width="16.4" height="16.4" fill="rgb(221,232,244)"/>
+<rect x="418.0" y="419.0" width="16.4" height="16.4" fill="rgb(145,179,213)"/>
+<rect x="435.0" y="419.0" width="16.4" height="16.4" fill="rgb(173,199,225)"/>
+<rect x="452.0" y="419.0" width="16.4" height="16.4" fill="rgb(106,152,198)"/>
+<rect x="401.0" y="436.0" width="16.4" height="16.4" fill="rgb(145,180,214)"/>
+<rect x="418.0" y="436.0" width="16.4" height="16.4" fill="rgb(174,199,225)"/>
+<rect x="435.0" y="436.0" width="16.4" height="16.4" fill="rgb(123,164,205)"/>
+<rect x="452.0" y="436.0" width="16.4" height="16.4" fill="rgb(102,149,196)"/>
+<path d="M435.0,456 L435.0,474" fill="none" stroke="#1f2328" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<rect x="400" y="476" width="70" height="70" rx="4" fill="#ffffff" stroke="#2f6fae" stroke-width="1.2"/>
+<rect x="401.0" y="477.0" width="16.4" height="16.4" fill="rgb(185,207,230)"/>
+<rect x="418.0" y="477.0" width="16.4" height="16.4" fill="rgb(74,130,185)"/>
+<rect x="435.0" y="477.0" width="16.4" height="16.4" fill="rgb(130,169,207)"/>
+<rect x="452.0" y="477.0" width="16.4" height="16.4" fill="rgb(204,220,237)"/>
+<rect x="401.0" y="494.0" width="16.4" height="16.4" fill="rgb(102,149,196)"/>
+<rect x="418.0" y="494.0" width="16.4" height="16.4" fill="rgb(167,194,222)"/>
+<rect x="435.0" y="494.0" width="16.4" height="16.4" fill="rgb(56,117,177)"/>
+<rect x="452.0" y="494.0" width="16.4" height="16.4" fill="rgb(139,175,211)"/>
+<rect x="401.0" y="511.0" width="16.4" height="16.4" fill="rgb(213,227,241)"/>
+<rect x="418.0" y="511.0" width="16.4" height="16.4" fill="rgb(121,162,204)"/>
+<rect x="435.0" y="511.0" width="16.4" height="16.4" fill="rgb(176,201,226)"/>
+<rect x="452.0" y="511.0" width="16.4" height="16.4" fill="rgb(84,136,189)"/>
+<rect x="401.0" y="528.0" width="16.4" height="16.4" fill="rgb(148,181,215)"/>
+<rect x="418.0" y="528.0" width="16.4" height="16.4" fill="rgb(195,214,234)"/>
+<rect x="435.0" y="528.0" width="16.4" height="16.4" fill="rgb(93,143,192)"/>
+<rect x="452.0" y="528.0" width="16.4" height="16.4" fill="rgb(65,123,181)"/>
+<text x="435.0" y="578" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="20" font-style="italic">z</tspan><tspan font-size="14.4" dy="-8">(</tspan><tspan font-size="14.4">3)</tspan></text>
+<rect x="254" y="470" width="82" height="82" rx="8" fill="none" stroke="#d4761c" stroke-width="2.6"/>
+<rect x="254" y="286" width="82" height="82" rx="8" fill="none" stroke="#2f6fae" stroke-width="2.6" stroke-dasharray="6,4"/>
+<text x="100" y="240" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="17" font-style="italic">t</tspan><tspan font-size="17"> = </tspan><tspan font-size="17" font-style="italic">T</tspan></text>
+<text x="100" y="516" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="17" font-style="italic">t</tspan><tspan font-size="17"> = 0</tspan></text>
+<text x="570" y="500" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="400" text-anchor="start"><tspan font-size="18">orange: swap the committed state</tspan></text>
+<text x="570" y="320" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#2f6fae" font-weight="400" text-anchor="start"><tspan font-size="18">blue: swap at noise level t,</tspan></text>
+<text x="570" y="344" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#2f6fae" font-weight="400" text-anchor="start"><tspan font-size="18">then keep denoising</tspan></text>
+<path d="M1020,540 L1500,540" fill="none" stroke="#1f2328" stroke-width="1.4"/>
+<path d="M1020,210 L1020,540" fill="none" stroke="#1f2328" stroke-width="1.4"/>
+<text x="1260.0" y="580" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="17">step t where the twin's latent is swapped in</tspan></text>
+<text x="1028" y="562" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="15">T (noise)</tspan></text>
+<text x="1492" y="562" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0 (committed)</tspan></text>
+<text x="1000" y="375.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" transform="rotate(-90 1000 375.0)">IIA</text>
+<path d="M1020.0,513.2323845014139 L1032.0,513.1040067221614 L1044.0,512.9309081738146 L1056.0,512.697601142614 L1068.0,512.3833084826493 L1080.0,511.9602177163773 L1092.0,511.39120824595494 L1104.0,510.6269333241615 L1116.0,509.6021470238003 L1128.0,508.23121326835866 L1140.0,506.4028535381001 L1152.0,503.97443618282466 L1164.0,500.76655871815046 L1176.0,496.55940985097675 L1188.0,491.0934683287446 L1200.0,484.07840018446717 L1212.0,475.21510183792805 L1224.0,464.235653258 L1236.0,450.9628064148342 L1248.0,435.3829354103261 L1260.0,417.71459646470026 L1272.0,398.444145049235 L1284.0,378.3 L1296.0,358.15585495076516 L1308.0,338.8854035352998 L1320.0,321.217064589674 L1332.0,305.63719358516585 L1344.0,292.36434674200007 L1356.0,281.38489816207203 L1368.0,272.52159981553297 L1380.0,265.5065316712554 L1392.0,260.0405901490233 L1404.0,255.83344128184956 L1416.0,252.62556381717536 L1428.0,250.19714646189993 L1440.0,248.36878673164136 L1452.0,246.99785297619968 L1464.0,245.97306667583854 L1476.0,245.20879175404508 L1488.0,244.6397822836227 L1500.0,244.21669151735074" fill="none" stroke="#d4761c" stroke-width="2.4"/>
+<path d="M1284.0,230 L1284.0,540" fill="none" stroke="#8c939d" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="1274.0" y="270" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#d4761c" font-weight="400" text-anchor="end"><tspan font-size="17" font-style="italic">t</tspan><tspan font-size="12.2" dy="-6">*</tspan><tspan font-size="17" dy="6">: </tspan><tspan font-size="17" font-style="italic">c</tspan><tspan font-size="17"> </tspan><tspan font-size="17">is</tspan><tspan font-size="17"> </tspan><tspan font-size="17">decided</tspan><tspan font-size="17"> </tspan><tspan font-size="17">here</tspan></text>
+<rect x="1030" y="204" width="250" height="30" rx="6" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="1042" y="225" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="15">hypothetical curve, not data</tspan></text>
+<rect x="64" y="660" width="1472" height="120" rx="12" fill="#fdf2e6" stroke="#d4761c" stroke-width="2"/>
+<text x="96" y="704" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#d4761c" font-weight="700" text-anchor="start"><tspan font-size="24">A new quantity: the commitment step t* at which the thought fixes c.</tspan></text>
+<text x="96" y="740" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="20" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="20">Hypothesis: early swaps are overwritten by the input, late swaps stick. Where the curve rises says when reasoning happens.</tspan></text>
+</svg>

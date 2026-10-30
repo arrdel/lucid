@@ -1,0 +1,9 @@
+{
+  "method": "fixed_sft",
+  "mode": "exist",
+  "backbone": "clip",
+  "accuracy": 0.592,
+  "mean_cost": 8.0,
+  "majority": 0.55825,
+  "device": "NVIDIA RTX A6000"
+}

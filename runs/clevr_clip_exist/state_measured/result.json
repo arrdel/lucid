@@ -1,0 +1,9 @@
+{
+  "method": "state_measured",
+  "mode": "exist",
+  "backbone": "clip",
+  "accuracy": 0.61,
+  "mean_cost": 8.0,
+  "majority": 0.55825,
+  "device": "NVIDIA RTX A6000"
+}

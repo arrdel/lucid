@@ -1,0 +1,74 @@
+[
+  {
+    "method": "answer_only",
+    "mode": "exist",
+    "accuracy": 0.536,
+    "mean_cost": 8.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "both_stops",
+    "mode": "exist",
+    "accuracy": 0.536,
+    "mean_cost": 6.756,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "broadcast",
+    "mode": "exist",
+    "accuracy": 0.536,
+    "mean_cost": 8.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "direct",
+    "mode": "exist",
+    "accuracy": 0.564,
+    "mean_cost": 1.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "discrete",
+    "mode": "exist",
+    "accuracy": 0.554,
+    "mean_cost": 1.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "fixed_sft",
+    "mode": "exist",
+    "accuracy": 0.536,
+    "mean_cost": 8.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "latent_ar",
+    "mode": "exist",
+    "accuracy": 0.562,
+    "mean_cost": 2.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "state_measured",
+    "mode": "exist",
+    "accuracy": 0.536,
+    "mean_cost": 8.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  },
+  {
+    "method": "terminal_critic",
+    "mode": "exist",
+    "accuracy": 0.536,
+    "mean_cost": 8.0,
+    "majority": 0.55825,
+    "device": "NVIDIA RTX A6000"
+  }
+]

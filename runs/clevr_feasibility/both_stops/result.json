@@ -1,0 +1,7 @@
+{
+  "method": "both_stops",
+  "accuracy": 0.578,
+  "mean_cost": 6.982,
+  "majority": 0.5205,
+  "device": "NVIDIA RTX A6000"
+}

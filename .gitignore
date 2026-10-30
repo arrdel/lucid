@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+runs/*/*.pt
+runs/*/*/*.pt
+runs/*/logs/
+runs/*/*.log
+baselines/
+third_party/
+data/
+.cache/
+*.aux
+*.log
+*.out
+*.toc
+image.png

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">The first experiment, on code we already have</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Binding task on scene-graph slots: twins are exact edits of one coordinate, no rendering needed.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Causal tests for latent reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">18 / 19</tspan></text>
+<rect x="64" y="170" width="640" height="650" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="90" y="212" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="24">Twin pairs</tspan></text>
+<rect x="90" y="240" width="200" height="110" rx="10" fill="#f3f4f6" stroke="#8c939d" stroke-width="1.4"/>
+<circle cx="150.0" cy="303.8" r="17.6" fill="#d0574a" stroke="#8c939d"/>
+<rect x="213.5" y="287.3" width="33.0" height="33.0" fill="#4a7fc1" stroke="#8c939d"/>
+<path d="M298,295 L338,295" fill="none" stroke="#d4761c" stroke-width="2" marker-end="url(#a-orange)"/>
+<rect x="344" y="240" width="200" height="110" rx="10" fill="#f3f4f6" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="520.0" cy="303.8" r="17.6" fill="#d0574a" stroke="#8c939d"/>
+<rect x="467.5" y="287.3" width="33.0" height="33.0" fill="#4a7fc1" stroke="#8c939d"/>
+<text x="90" y="380" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">move A across B</tspan></text>
+<text x="344" y="380" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">c changes, answer flips</tspan></text>
+<rect x="90" y="426" width="200" height="110" rx="10" fill="#f3f4f6" stroke="#8c939d" stroke-width="1.4"/>
+<circle cx="150.0" cy="489.8" r="17.6" fill="#d0574a" stroke="#8c939d"/>
+<rect x="213.5" y="473.3" width="33.0" height="33.0" fill="#4a7fc1" stroke="#8c939d"/>
+<path d="M298,481 L338,481" fill="none" stroke="#d4761c" stroke-width="2" marker-end="url(#a-orange)"/>
+<rect x="344" y="426" width="200" height="110" rx="10" fill="#f3f4f6" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="404.0" cy="489.8" r="17.6" fill="#d0574a" stroke="#8c939d"/>
+<rect x="347.5" y="473.3" width="33.0" height="33.0" fill="#4a7fc1" stroke="#8c939d"/>
+<text x="90" y="566" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">move B across A</tspan></text>
+<text x="344" y="566" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">c changes, answer flips</tspan></text>
+<rect x="90" y="612" width="200" height="110" rx="10" fill="#f3f4f6" stroke="#8c939d" stroke-width="1.4"/>
+<circle cx="150.0" cy="675.8" r="17.6" fill="#d0574a" stroke="#8c939d"/>
+<rect x="213.5" y="659.3" width="33.0" height="33.0" fill="#4a7fc1" stroke="#8c939d"/>
+<path d="M298,667 L338,667" fill="none" stroke="#d4761c" stroke-width="2" marker-end="url(#a-orange)"/>
+<rect x="344" y="612" width="200" height="110" rx="10" fill="#f3f4f6" stroke="#d4761c" stroke-width="1.4"/>
+<circle cx="404.0" cy="675.8" r="17.6" fill="#d0574a" stroke="#8c939d"/>
+<rect x="503.5" y="659.3" width="33.0" height="33.0" fill="#4a7fc1" stroke="#8c939d"/>
+<text x="90" y="752" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">move B, same side</tspan></text>
+<text x="344" y="752" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">c same, answer stays</tspan></text>
+<rect x="730" y="170" width="806" height="470" rx="12" fill="#fdf2e6" stroke="#d4761c" stroke-width="2"/>
+<text x="756" y="212" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#d4761c" font-weight="700" text-anchor="start"><tspan font-size="22">Predictions, before running (hypotheses)</tspan></text>
+<text x="756" y="256" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">model</tspan></text>
+<text x="990" y="256" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">accuracy</tspan></text>
+<text x="1160" y="256" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">IIA, move A</tspan></text>
+<text x="1350" y="256" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">IIA, move B</tspan></text>
+<path d="M750,272 L1516,272" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="756" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">one state (shortcut)</tspan></text>
+<text x="990" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="18">0.745 measured</tspan></text>
+<text x="1160" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="400" text-anchor="start"><tspan font-size="18">high</tspan></text>
+<text x="1350" y="306" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="400" text-anchor="start"><tspan font-size="18">≈ 0</tspan></text>
+<path d="M750,346 L1516,346" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="756" y="380" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">two states, today</tspan></text>
+<text x="990" y="380" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="18">0.478 measured</tspan></text>
+<text x="1160" y="380" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="18">low</tspan></text>
+<text x="1350" y="380" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="18">low</tspan></text>
+<path d="M750,420 L1516,420" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="756" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="18">two states that compare</tspan></text>
+<text x="990" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="18">goal</tspan></text>
+<text x="1160" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="400" text-anchor="start"><tspan font-size="18">high, at z(1)</tspan></text>
+<text x="1350" y="454" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#d4761c" font-weight="400" text-anchor="start"><tspan font-size="18">high, at z(2)</tspan></text>
+<text x="756" y="548" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="18">The one-state model should be blind to B: swapping its</tspan></text>
+<text x="756" y="573" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="18">state for a B-twin cannot change anything. Accuracy hides</tspan></text>
+<text x="756" y="598" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="18" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="18">that; the B-column exposes it.</tspan></text>
+<rect x="730" y="660" width="806" height="160" rx="12" fill="#f3f4f6" stroke="#8c939d" stroke-width="1.2"/>
+<text x="756" y="700" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="21">Code changes</tspan></text>
+<text x="756" y="736" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="17">Build twin pairs in cdr/bind_data.py by editing one x coordinate.</tspan></text>
+<text x="756" y="762" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="17">Split cdr/causal.py swaps on the left-of factor, not on object count.</tspan></text>
+<text x="756" y="788" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="17">Report IIA, Stay, Noise and Off per state, with binomial error bars.</tspan></text>
+</svg>

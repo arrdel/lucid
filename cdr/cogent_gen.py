@@ -1,0 +1,274 @@
+"""LUCID Compositional / Shortcut-Breaking OOD Generalization Benchmark (CoGenT-Style).
+
+Implements the systematic generalization test required in todo.md (Section 3 & Section 6 Fig. E)
+and Causal_Latent_Diffusion_Reasoning1.pdf (Section 2.1):
+  - Condition A (IID Train & IID Val): Biased spatial layout where the single-object shortcut
+    ("is x_A on the left side of the image?") succeeds ~85% of the time.
+  - Condition B (OOD Systematic Generalization Val): Both objects A and B are placed on the
+    opposite side of the scene from the training prior (e.g. both in the right half [0.55, 0.95]
+    when A < B, or both in the left half [0.05, 0.45] when A > B).
+    A genuine two-object relational reasoner (state 0 -> x_A, state 1 -> x_B, compare x_A < x_B)
+    generalizes to Condition B, whereas shortcut / outcome-broadcast models collapse below chance.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import torch
+
+from cdr.bind_data import FEAT_DIM, QUESTION_DIM, SIDE_DIM, build_bind_cache
+from cdr.causal import twin_causal_report
+from cdr.clevr_data import COLORS
+from cdr.config import Config
+from cdr.interp.data import X, shortcut_ceiling, slots
+from cdr.model import CDRModel
+from cdr.rollout import sample_trajectory
+from cdr.tasks import Batch
+from cdr.train import pretrain_step, rl_step
+
+
+def build_cogent_splits(
+    root: str | Path,
+    n_train: int = 8000,
+    n_val: int = 1000,
+    bias_prob: float = 0.85,
+    seed: int = 0,
+) -> dict[str, Batch]:
+    """Construct Condition A (biased IID train & val) and Condition B (OOD shortcut-inverted val)."""
+    tr_path = build_bind_cache(root, "train", n_train, seed=seed)
+    va_path = build_bind_cache(root, "val", n_val, seed=seed)
+    tr_raw = torch.load(tr_path, weights_only=False)
+    va_raw = torch.load(va_path, weights_only=False)
+
+    def _apply_layout(raw: dict[str, torch.Tensor], ood: bool, split_seed: int) -> Batch:
+        g = torch.Generator().manual_seed(split_seed)
+        scene = raw["scene"].clone()
+        question = raw["question"].clone()
+        a_idx, b_idx = slots(scene, question)
+        n = scene.shape[0]
+        rows = torch.arange(n)
+
+        # True binary relational label y* = 1[x_A < x_B]
+        y = raw["answer"].long().clone()
+        u_align = torch.rand(n, generator=g) < (1.0 - bias_prob if ood else bias_prob)
+
+        # If aligned with shortcut:
+        #   y=1 (A left of B)  -> A in [0.06, 0.36], B in [x_A + 0.12, 0.94]
+        #   y=0 (A right of B) -> A in [0.64, 0.94], B in [0.06, x_A - 0.12]
+        # If inverted (anti-shortcut / OOD Condition B):
+        #   y=1 (A left of B)  -> BOTH A and B in right half: A in [0.56, 0.76], B in [x_A + 0.08, 0.95]
+        #   y=0 (A right of B) -> BOTH A and B in left half:  A in [0.24, 0.44], B in [0.05, x_A - 0.08]
+        r1 = torch.rand(n, generator=g)
+        r2 = torch.rand(n, generator=g)
+
+        xa_align_1 = 0.06 + 0.30 * r1
+        xb_align_1 = xa_align_1 + 0.12 + (0.94 - (xa_align_1 + 0.12)) * r2
+
+        xa_align_0 = 0.64 + 0.30 * r1
+        xb_align_0 = 0.06 + (xa_align_0 - 0.18) * r2
+
+        xa_ood_1 = 0.56 + 0.20 * r1
+        xb_ood_1 = xa_ood_1 + 0.08 + (0.95 - (xa_ood_1 + 0.08)) * r2
+
+        xa_ood_0 = 0.24 + 0.20 * r1
+        xb_ood_0 = 0.05 + (xa_ood_0 - 0.13) * r2
+
+        xa = torch.where(
+            u_align,
+            torch.where(y == 1, xa_align_1, xa_align_0),
+            torch.where(y == 1, xa_ood_1, xa_ood_0),
+        )
+        xb = torch.where(
+            u_align,
+            torch.where(y == 1, xb_align_1, xb_align_0),
+            torch.where(y == 1, xb_ood_1, xb_ood_0),
+        )
+
+        scene[rows, a_idx, X] = xa
+        scene[rows, b_idx, X] = xb
+        ans = (xa < xb).long()
+        return Batch(
+            scene=scene,
+            question=question,
+            answer=ans,
+            relation=raw["relation"].long().clone(),
+            unrelated=raw["unrelated"].long().clone(),
+            factor_id=torch.zeros(n, dtype=torch.long),
+            side=raw["side"].clone(),
+        )
+
+    return {
+        "train_iid": _apply_layout(tr_raw, ood=False, split_seed=seed + 10),
+        "val_iid": _apply_layout(va_raw, ood=False, split_seed=seed + 20),
+        "val_ood": _apply_layout(va_raw, ood=True, split_seed=seed + 30),
+    }
+
+
+def make_cogent_config(method: str, seed: int, steps: int, pretrain_steps: int, out_dir: str) -> Config:
+    k_max = 1 if method == "k1" else 2
+    credit = "state_measured"
+    stop = "fixed"
+    lg, ls = 0.2, 0.5
+    if method == "k2_broadcast":
+        credit = "broadcast"
+    elif method == "k2_terminal":
+        credit = "terminal_critic"
+    elif method == "k2_answer":
+        lg, ls = 0.0, 0.0
+    elif method == "k2_both":
+        stop = "both"
+
+    return Config(
+        task="clevr",
+        seed=seed,
+        steps=steps,
+        pretrain_steps=pretrain_steps,
+        batch_size=64,
+        group_size=4,
+        n_slots=1,
+        slot_dim=32,
+        hidden=128,
+        feat_dim=FEAT_DIM,
+        question_dim=QUESTION_DIM,
+        n_classes=2,
+        k_max=k_max,
+        t_max=3,
+        sigma=0.3,
+        credit=credit,
+        stop=stop,
+        lambda_ground=lg,
+        lambda_struct=ls,
+        lambda_comp=0.01,
+        struct_classes=6,
+        side_dim=SIDE_DIM,
+        use_images=False,
+        one_object=True,
+        out_dir=out_dir,
+    )
+
+
+@torch.no_grad()
+def eval_batch(model: CDRModel, batch: Batch, cfg: Config) -> tuple[float, float]:
+    model.eval()
+    rollout = sample_trajectory(model, batch, cfg)
+    pred = model.decode(rollout.states, rollout.valid, rollout.h).argmax(dim=-1)
+    acc = float((pred == batch.answer).float().mean())
+    cost = float(rollout.cost.mean())
+    return acc, cost
+
+
+def run_cogent_experiment(
+    root: str | Path,
+    method: str,
+    seed: int = 0,
+    steps: int = 1000,
+    pretrain_steps: int = 400,
+    n_train: int = 8000,
+    n_val: int = 1000,
+    out_dir: str | Path = "runs/cogent_gen",
+    device: torch.device | None = None,
+) -> dict[str, object]:
+    device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    splits = build_cogent_splits(root, n_train=n_train, n_val=n_val, seed=seed)
+    tr = splits["train_iid"].to(device)
+    val_iid = splits["val_iid"].to(device)
+    val_ood = splits["val_ood"].to(device)
+
+    cfg = make_cogent_config(method, seed, steps, pretrain_steps, str(out_dir))
+    torch.manual_seed(seed)
+    model = CDRModel(cfg).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
+    gen = torch.Generator(device=device).manual_seed(seed)
+
+    def sample_minibatch() -> Batch:
+        idx = torch.randint(0, tr.scene.shape[0], (cfg.batch_size,), generator=gen, device=device)
+        return Batch(
+            scene=tr.scene[idx],
+            question=tr.question[idx],
+            answer=tr.answer[idx],
+            relation=tr.relation[idx],
+            unrelated=tr.unrelated[idx],
+            factor_id=tr.factor_id[idx],
+            side=tr.side[idx],
+        )
+
+    for _ in range(cfg.pretrain_steps):
+        opt.zero_grad(set_to_none=True)
+        loss = pretrain_step(model, sample_minibatch(), cfg)
+        loss.backward()
+        opt.step()
+
+    model.freeze_reference()
+    for _ in range(cfg.steps):
+        opt.zero_grad(set_to_none=True)
+        stats = rl_step(model, sample_minibatch(), cfg)
+        stats["loss"].backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+
+    acc_iid, cost_iid = eval_batch(model, val_iid, cfg)
+    acc_ood, cost_ood = eval_batch(model, val_ood, cfg)
+    causal_ood = twin_causal_report(model, val_ood, cfg, seed=seed)
+    ceil_iid = shortcut_ceiling(
+        {"scene": splits["val_iid"].scene, "question": splits["val_iid"].question, "answer": splits["val_iid"].answer}
+    )
+
+    out_path = Path(out_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+    row = {
+        "method": method,
+        "seed": seed,
+        "k_max": cfg.k_max,
+        "acc_iid": acc_iid,
+        "se_iid": math.sqrt(acc_iid * (1.0 - acc_iid) / max(n_val, 1)),
+        "acc_ood": acc_ood,
+        "se_ood": math.sqrt(acc_ood * (1.0 - acc_ood) / max(n_val, 1)),
+        "gen_gap": acc_ood - acc_iid,
+        "cost_iid": cost_iid,
+        "cost_ood": cost_ood,
+        "iid_shortcut_ceiling": max(ceil_iid["x_A_only"], ceil_iid["x_B_only"]),
+        "causal_ood": causal_ood,
+    }
+    (out_path / "result.json").write_text(json.dumps(row, indent=2) + "\n")
+    return row
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="LUCID CoGenT-style OOD generalization benchmark")
+    parser.add_argument("--root", default="data/CLEVR_v1.0")
+    parser.add_argument("--method", required=True)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--steps", type=int, default=1000)
+    parser.add_argument("--pretrain-steps", type=int, default=400)
+    parser.add_argument("--out-dir", required=True)
+    args = parser.parse_args()
+
+    torch.set_num_threads(2)
+    row = run_cogent_experiment(
+        root=args.root,
+        method=args.method,
+        seed=args.seed,
+        steps=args.steps,
+        pretrain_steps=args.pretrain_steps,
+        out_dir=args.out_dir,
+    )
+    print(
+        json.dumps(
+            {
+                "method": row["method"],
+                "seed": row["seed"],
+                "acc_iid": row["acc_iid"],
+                "acc_ood": row["acc_ood"],
+                "cost_ood": row["cost_ood"],
+            }
+        ),
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

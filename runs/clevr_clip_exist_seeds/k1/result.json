@@ -1,0 +1,16 @@
+{
+  "method": "state_measured",
+  "mode": "compose",
+  "backbone": "clip",
+  "seed": 0,
+  "steps": 2000,
+  "k_max": 1,
+  "thoughts": 2,
+  "accuracy": 0.526,
+  "mean_cost": 4.0,
+  "majority": 0.5275,
+  "n_val": 500,
+  "val_se": 0.022330427671677047,
+  "git_sha": "unknown",
+  "device": "NVIDIA RTX A6000"
+}

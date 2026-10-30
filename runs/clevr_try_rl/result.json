@@ -1,0 +1,7 @@
+{
+  "method": "state_measured",
+  "accuracy": 0.25,
+  "mean_cost": 8.0,
+  "majority": 0.59375,
+  "device": "NVIDIA RTX A6000"
+}

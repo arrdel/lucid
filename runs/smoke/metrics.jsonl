@@ -1,0 +1,2 @@
+{"phase": "pretrain", "step": 0, "loss": 3.732546329498291}
+{"phase": "rl", "step": 0, "loss": 3.8395655155181885, "policy": -0.6368207931518555, "kl": 0.0, "accuracy": 0.5, "cost": 6.0, "terminal": 0.5, "ground": 0.44123750925064087}

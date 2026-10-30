@@ -1,0 +1,9 @@
+{
+  "method": "latent_ar",
+  "mode": "exist",
+  "backbone": "clip",
+  "accuracy": 0.618,
+  "mean_cost": 2.0,
+  "majority": 0.55825,
+  "device": "NVIDIA RTX A6000"
+}

@@ -1,0 +1,7 @@
+{
+  "method": "latent_ar",
+  "accuracy": 0.572,
+  "mean_cost": 2.0,
+  "majority": 0.5205,
+  "device": "NVIDIA RTX A6000"
+}

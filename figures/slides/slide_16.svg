@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">Evidence so far</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Frozen CLIP ViT-B/32 front-end on CLEVR; every method shares it. Validation accuracy; dashed line = majority class.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Continuous Diffusion Reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">16 / 17</tspan></text>
+<rect x="64" y="170" width="720" height="640" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="90" y="212" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Color existence, mean of 3 seeds</tspan></text>
+<text x="90" y="242" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">n = 500 validation questions per seed</tspan></text>
+<path d="M140,620 L680,620" fill="none" stroke="#1f2328" stroke-width="1.2"/>
+<path d="M140,290 L140,620" fill="none" stroke="#1f2328" stroke-width="1.2"/>
+<path d="M134,620.0 L140,620.0" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="130" y="626.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.50</tspan></text>
+<path d="M134,537.5 L140,537.5" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="130" y="543.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.55</tspan></text>
+<path d="M134,455.0 L140,455.0" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="130" y="461.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.60</tspan></text>
+<path d="M134,372.5 L140,372.5" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="130" y="378.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.65</tspan></text>
+<path d="M134,290.0 L140,290.0" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="130" y="296.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.70</tspan></text>
+<rect x="169.7" y="433.54999999999995" width="75.60000000000001" height="186.45000000000005" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<text x="207.5" y="423.54999999999995" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.613</tspan></text>
+<text x="207.5" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">both stops</tspan></text>
+<text x="207.5" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">cost 4</tspan></text>
+<rect x="304.7" y="445.09999999999997" width="75.60000000000001" height="174.90000000000003" rx="3" fill="#8fb3dc" stroke="#2f6fae" stroke-width="1.2"/>
+<text x="342.5" y="435.09999999999997" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.606</tspan></text>
+<text x="342.5" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">state-meas.</tspan></text>
+<text x="342.5" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">cost 8</tspan></text>
+<rect x="439.7" y="471.5" width="75.60000000000001" height="148.49999999999997" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<text x="477.5" y="461.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.590</tspan></text>
+<text x="477.5" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">direct</tspan></text>
+<text x="477.5" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">cost 1</tspan></text>
+<rect x="574.7" y="484.70000000000005" width="75.60000000000001" height="135.29999999999998" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<text x="612.5" y="474.70000000000005" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.582</tspan></text>
+<text x="612.5" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">broadcast</tspan></text>
+<text x="612.5" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">cost 8</tspan></text>
+<path d="M140,524.2999999999998 L680,524.2999999999998" fill="none" stroke="#8c939d" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="688" y="522.2999999999998" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="15">majority</tspan></text>
+<text x="688" y="540.2999999999998" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="15">0.558</tspan></text>
+<text x="90" y="730" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Learned stopping halves compute (8 → 4) at the same</tspan></text>
+<text x="90" y="756" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">accuracy, on every seed. The credit gap is inside noise.</tspan></text>
+<rect x="816" y="170" width="720" height="640" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="842" y="212" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Binding: “is color A left of color B?”</tspan></text>
+<text x="842" y="242" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="17">scene-graph slots, one object per state, n = 1000, 1 seed</tspan></text>
+<path d="M892,620 L1432,620" fill="none" stroke="#1f2328" stroke-width="1.2"/>
+<path d="M892,290 L892,620" fill="none" stroke="#1f2328" stroke-width="1.2"/>
+<path d="M886,620.0 L892,620.0" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="882" y="626.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.40</tspan></text>
+<path d="M886,537.5 L892,537.5" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="882" y="543.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.50</tspan></text>
+<path d="M886,455.0 L892,455.0" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="882" y="461.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.60</tspan></text>
+<path d="M886,372.5 L892,372.5" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="882" y="378.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.70</tspan></text>
+<path d="M886,290.0 L892,290.0" fill="none" stroke="#1f2328" stroke-width="1"/>
+<text x="882" y="296.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="end"><tspan font-size="15">0.80</tspan></text>
+<rect x="931.6" y="335.37500000000006" width="100.80000000000001" height="284.62499999999994" rx="3" fill="#8fb3dc" stroke="#2f6fae" stroke-width="1.2"/>
+<text x="982.0" y="325.37500000000006" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.745</tspan></text>
+<text x="982.0" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">one state</tspan></text>
+<text x="982.0" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">K = 1</tspan></text>
+<rect x="1111.6" y="555.6500000000001" width="100.80000000000001" height="64.34999999999997" rx="3" fill="#f0b67a" stroke="#d4761c" stroke-width="1.2"/>
+<text x="1162.0" y="545.6500000000001" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.478</tspan></text>
+<text x="1162.0" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">two states</tspan></text>
+<text x="1162.0" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">K = 2</tspan></text>
+<rect x="1291.6" y="522.65" width="100.80000000000001" height="97.35" rx="3" fill="#c9ced6" stroke="#8c939d" stroke-width="1.2"/>
+<text x="1342.0" y="512.65" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="17">0.518</tspan></text>
+<text x="1342.0" y="646" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="16" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="16">flat probe</tspan></text>
+<text x="1342.0" y="666" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="14">all objects</tspan></text>
+<path d="M892,530.075 L1432,530.075" fill="none" stroke="#8c939d" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="1440" y="528.075" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="15">majority</tspan></text>
+<text x="1440" y="546.075" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="15">0.509</tspan></text>
+<text x="842" y="730" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">One state wins with a one-coordinate shortcut. Two</tspan></text>
+<text x="842" y="756" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">states have not learned to compare: gate not passed.</tspan></text>
+</svg>

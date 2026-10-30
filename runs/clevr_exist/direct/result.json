@@ -1,0 +1,8 @@
+{
+  "method": "direct",
+  "mode": "exist",
+  "accuracy": 0.564,
+  "mean_cost": 1.0,
+  "majority": 0.55825,
+  "device": "NVIDIA RTX A6000"
+}

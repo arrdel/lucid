@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">Why it is hard</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">Each difficulty, and how the design answers it.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Causal tests for latent reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">16 / 19</tspan></text>
+<rect x="64" y="180" width="470" height="304" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="86" y="224" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Distributed meaning</tspan></text>
+<text x="86" y="270" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">No single dimension means “blue's</tspan></text>
+<text x="86" y="299" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">position”.</tspan></text>
+<rect x="78" y="370" width="442" height="98" rx="8" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.2"/>
+<text x="94" y="408" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Swap whole states between twins, not</tspan></text>
+<text x="94" y="434" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">dimensions.</tspan></text>
+<rect x="562" y="180" width="470" height="304" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="584" y="224" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Readable is not used</tspan></text>
+<text x="584" y="270" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">Probes find information the model</tspan></text>
+<text x="584" y="299" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">ignores.</tspan></text>
+<rect x="576" y="370" width="442" height="98" rx="8" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.2"/>
+<text x="592" y="408" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Score by intervention; probes only as</tspan></text>
+<text x="592" y="434" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">a guide.</tspan></text>
+<rect x="1060" y="180" width="470" height="304" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="1082" y="224" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Off-manifold edits</tspan></text>
+<text x="1082" y="270" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">Noise or mean vectors create states</tspan></text>
+<text x="1082" y="299" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">the model never sees.</tspan></text>
+<rect x="1074" y="370" width="442" height="98" rx="8" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.2"/>
+<text x="1090" y="408" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Swap in real states from real twins.</tspan></text>
+<rect x="64" y="506" width="470" height="304" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="86" y="550" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Exact twins are scarce</tspan></text>
+<text x="86" y="596" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">Real photos cannot be edited one</tspan></text>
+<text x="86" y="625" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">fact at a time.</tspan></text>
+<rect x="78" y="696" width="442" height="98" rx="8" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.2"/>
+<text x="94" y="734" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Scene graphs and rendered CLEVR</tspan></text>
+<text x="94" y="760" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">scenes: move one object.</tspan></text>
+<rect x="562" y="506" width="470" height="304" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="584" y="550" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Randomness</tspan></text>
+<text x="584" y="596" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">Diffusion states are sampled;</tspan></text>
+<text x="584" y="625" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">answers vary without any swap.</tspan></text>
+<rect x="576" y="696" width="442" height="98" rx="8" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.2"/>
+<text x="592" y="734" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Fix noise seeds; average over draws;</tspan></text>
+<text x="592" y="760" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">report spread.</tspan></text>
+<rect x="1060" y="506" width="470" height="304" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="1082" y="550" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="23" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="23">Redundancy and bypass</tspan></text>
+<text x="1082" y="596" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">c may be stored twice, or the</tspan></text>
+<text x="1082" y="625" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="21">decoder may read the input directly.</tspan></text>
+<rect x="1074" y="696" width="442" height="98" rx="8" fill="#fdf2e6" stroke="#d4761c" stroke-width="1.2"/>
+<text x="1090" y="734" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">Swap each state and both; block the</tspan></text>
+<text x="1090" y="760" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="start"><tspan font-size="19">input path in the decoder.</tspan></text>
+</svg>

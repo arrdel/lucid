@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c939d"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4761c"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fae"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+<text x="64" y="82" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="40" fill="#1f2328" font-weight="700" text-anchor="start"><tspan font-size="40">What solving it unlocks</tspan></text>
+<text x="64" y="124" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#57606a" font-weight="400" text-anchor="start"><tspan font-size="22">The causal score is a measuring instrument. Once it exists, other problems can use it.</tspan></text>
+<path d="M64,146 L1536,146" fill="none" stroke="#c9ced6" stroke-width="1"/>
+<text x="64" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="start"><tspan font-size="14">Causal tests for latent reasoning</tspan></text>
+<text x="1536" y="874" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="14" fill="#8c939d" font-weight="400" text-anchor="end"><tspan font-size="14">17 / 19</tspan></text>
+<rect x="630" y="430" width="340" height="120" rx="60" fill="#fdf2e6" stroke="#d4761c" stroke-width="2.4"/>
+<text x="800" y="484" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#d4761c" font-weight="700" text-anchor="middle"><tspan font-size="24">twin-swap causal score</tspan></text>
+<text x="800" y="518" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="19" fill="#1f2328" font-weight="400" text-anchor="middle"><tspan font-size="19">IIA</tspan><tspan font-size="13.7" font-style="italic" dy="5">k</tspan><tspan font-size="19" dy="-5"> </tspan><tspan font-size="19">and</tspan><tspan font-size="19"> </tspan><tspan font-size="19">IIA</tspan><tspan font-size="13.7" font-style="italic" dy="5">k</tspan><tspan font-size="13.7">, </tspan><tspan font-size="13.7" font-style="italic">t</tspan></text>
+<rect x="100" y="200" width="400" height="124" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="300" y="236" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="21">Credit assignment (CDR)</tspan></text>
+<text x="300" y="272" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">does per-state credit raise</tspan></text>
+<text x="300" y="296" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">causal use? a target metric</tspan></text>
+<path d="M675.0,430 L375.0,326" fill="none" stroke="#d4761c" stroke-width="1.8" marker-end="url(#a-orange)"/>
+<rect x="600" y="200" width="400" height="124" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="800" y="236" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="21">Learned stopping</tspan></text>
+<text x="800" y="272" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">a state with no causal effect</tspan></text>
+<text x="800" y="296" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">is a signal to stop thinking</tspan></text>
+<path d="M800.0,430 L800.0,326" fill="none" stroke="#d4761c" stroke-width="1.8" marker-end="url(#a-orange)"/>
+<rect x="1100" y="200" width="400" height="124" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="1300" y="236" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="21">Training signal</tspan></text>
+<text x="1300" y="272" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">reward intervention consistency</tspan></text>
+<text x="1300" y="296" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">directly (paper 3)</tspan></text>
+<path d="M925.0,430 L1225.0,326" fill="none" stroke="#d4761c" stroke-width="1.8" marker-end="url(#a-orange)"/>
+<rect x="100" y="666" width="400" height="124" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="300" y="702" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="21">Shortcut audits</tspan></text>
+<text x="300" y="738" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">find datasets and models that</tspan></text>
+<text x="300" y="762" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">pass on accuracy alone</tspan></text>
+<path d="M675.0,550 L375.0,664" fill="none" stroke="#d4761c" stroke-width="1.8" marker-end="url(#a-orange)"/>
+<rect x="600" y="666" width="400" height="124" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="800" y="702" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="21">Model editing</tspan></text>
+<text x="800" y="738" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">write the right c into a state</tspan></text>
+<text x="800" y="762" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">to fix a wrong answer</tspan></text>
+<path d="M800.0,550 L800.0,664" fill="none" stroke="#d4761c" stroke-width="1.8" marker-end="url(#a-orange)"/>
+<rect x="1100" y="666" width="400" height="124" rx="12" fill="#ffffff" stroke="#8c939d" stroke-width="1.2"/>
+<text x="1300" y="702" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#1f2328" font-weight="700" text-anchor="middle"><tspan font-size="21">Monitoring</tspan></text>
+<text x="1300" y="738" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">know which state to watch when</tspan></text>
+<text x="1300" y="762" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="17" fill="#57606a" font-weight="400" text-anchor="middle"><tspan font-size="17">text is no longer available</tspan></text>
+<path d="M925.0,550 L1225.0,664" fill="none" stroke="#d4761c" stroke-width="1.8" marker-end="url(#a-orange)"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "method": "answer_only",
+  "accuracy": 0.576,
+  "mean_cost": 8.0,
+  "majority": 0.5205,
+  "device": "NVIDIA RTX A6000"
+}
