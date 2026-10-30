@@ -54,8 +54,11 @@
 | **`k2_both` (LUCID `both_stops`)** | 2 | **$0.763 \pm 0.022$** | **$7.66 \pm 0.07$** | **$0.84 / 0.73$** | **$0.96 / 0.03$** | **$0.02 / 0.97$** | **$+0.936$** |
 
 ### 3. CoGenT OOD Generalization & 3-Hop Relational Chain (`runs/cogent_gen/summary.json`, `runs/lucid_3hop/summary.json` — PR #8)
-- **CoGenT OOD Generalization:** `k2` (`state_measured`) achieves **0.998 ± 0.002 IID** and **0.997 ± 0.000 OOD** ($\Delta = -0.0005$), and `k2_both` achieves **0.976 ± 0.008 IID** / **0.894 ± 0.001 OOD** at cost **6.44**, whereas `k1` (**0.843 IID → 0.154 OOD**), `k2_broadcast` (**0.833 IID → 0.158 OOD**), `k2_terminal` (**0.821 IID → 0.174 OOD**), and `k2_answer` (**0.785 IID → 0.213 OOD**) collapse below chance when the single-object shortcut is inverted.
-- **3-Hop Relational Chain ($K=3$):** `k3_state_measured` reaches **0.857 ± 0.011** on 3-hop relational shape binding (vs. **0.348** for `k1` and **0.414** for `k3_broadcast`).
+- **CoGenT OOD Generalization (13 runs across 6 methods):** `k2` (`state_measured`) achieves **0.998 ± 0.002 IID** and **0.997 ± 0.000 OOD** ($\Delta = -0.0005$), and `k2_both` achieves **0.976 ± 0.008 IID** / **0.894 ± 0.001 OOD** at cost **6.44**, whereas `k1` (**0.843 IID → 0.154 OOD**), `k2_broadcast` (**0.833 IID → 0.158 OOD**), `k2_terminal` (**0.821 IID → 0.174 OOD**), and `k2_answer` (**0.785 IID → 0.213 OOD**) collapse below chance when the single-object shortcut is inverted (split majority `0.506`, 1-object IID shortcut `0.841` → fixed-sign OOD transfer `0.151`, oracle best-sign OOD `0.858`).
+- **3-Hop Relational Chain ($K=3$, 11 runs across all 7 methods, all at matched `400 + 1000` budget):**
+  - Multi-hop $K$ headroom: `k1_state_measured` = **0.344 ± 0.011** (chance = 0.333) $\to$ `k2_state_measured` = **0.810 ± 0.012** (`+46.6` pts over $K=1$) $\to$ `k3_state_measured` = **0.844 ± 0.009** (`+3.4` pts over $K=2$, `+50.0` pts over $K=1$).
+  - Credit rules at $K=3$: `k3_state_measured` (**0.844 ± 0.009**, `IIA0(anchor)=0.954`) and `k3_both_stops` (**0.838** at reduced cost **13.68**) beat `k3_terminal` (**0.430**), `k3_broadcast` / LaDi-RL (**0.417**), and `k3_answer_only` (**0.392**) by over **40 points**.
 
-### 4. GPU Queue Status
-- All active GPU jobs are paused until the reserved GPU window begins (`2026-11-01 00:00`), with `scripts/queue_ctl.sh` and `cdr/gpu_queue.py` ready to auto-dispatch remaining jobs across GPUs `0–7`.
+### 4. GPU Queue & Scheduled Nov 1 00:00 Watcher
+- All active GPU jobs and daemons are stopped prior to the reservation window.
+- `scripts/queue_ctl.sh` and `cdr/gpu_queue.py` enforce `RESERVATION_START="2026-11-01 00:00:00"` (refusing to start GPU jobs before Nov 1 12:00 AM unless `FORCE_NOW=1` / `--force-now` is passed), and `crontab` is scheduled with `* * 1-15 11 * GPUS=0,1,2,3,4,5,6,7 .../scripts/queue_ctl.sh watchdog` to automatically hook up all 8 GPUs (`0–7`) at exactly **November 1, 12:00 AM**.
