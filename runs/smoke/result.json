@@ -1,0 +1,31 @@
+{
+  "method": "state_measured",
+  "mode": "spatial",
+  "backbone": "slots",
+  "seed": 0,
+  "steps": 1,
+  "pretrain_steps": 1,
+  "k_max": 2,
+  "accuracy": 0.25,
+  "mean_cost": 6.0,
+  "majority": 0.2,
+  "n_val": 4,
+  "val_se": 0.21650635094610965,
+  "git_sha": "ab8f0ad",
+  "device": "cpu",
+  "eval": {
+    "name": "smoke",
+    "accuracy": 0.25,
+    "mean_cost": 6.0,
+    "mean_inner_steps": 4.0,
+    "seconds_per_example": 0.0006759744137525558
+  },
+  "causal": {
+    "answer_change_when_factor_differs": 0.0,
+    "attribute_change_when_factor_differs": 0.0,
+    "answer_change_when_factor_matches": 1.0,
+    "answer_change_under_matched_noise": 0.25,
+    "deletion_answer_change": 0.0,
+    "inner_step_answer_change": 0.5
+  }
+}

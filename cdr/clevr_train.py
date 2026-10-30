@@ -24,7 +24,7 @@ from cdr.config import Config
 from cdr.model import CDRModel, local_color_mask
 from cdr.rollout import sample_trajectory
 from cdr.tasks import Batch
-from cdr.train import pretrain_step, rl_step
+from cdr.train import current_git_sha, device_label, pretrain_step, rl_step, save_checkpoint, seed_everything
 
 
 class FrozenProbe(nn.Module):
@@ -357,10 +357,7 @@ def main() -> None:
     parser.add_argument("--k-max", type=int, default=2)
     parser.add_argument("--thoughts", type=int, default=2)
     args = parser.parse_args()
-    random.seed(args.seed)
-    torch.manual_seed(args.seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(args.seed)
+    seed_everything(args.seed, deterministic=True)
     torch.set_num_threads(2)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     out = Path(args.out_dir)
@@ -399,7 +396,7 @@ def main() -> None:
         cfg = clevr_config(args, args.method)
         model = train_policy(cfg, train_loader, device)
         accuracy, cost = eval_policy(model, val_loader, cfg, device)
-        torch.save({"model": model.state_dict(), "config": cfg.__dict__}, out / "checkpoint.pt")
+        save_checkpoint(out / "checkpoint.pt", model, None, cfg, step=cfg.steps, phase="rl")
         if args.mode == "bind":
             from cdr.causal import twin_causal_report
 
@@ -441,12 +438,7 @@ def main() -> None:
                 causal_metrics["router_curve"] = router
     n_val = len(val_loader.dataset)
     se = math.sqrt(accuracy * (1.0 - accuracy) / max(n_val, 1))
-    try:
-        sha = subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL
-        ).strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        sha = "unknown"
+    sha = current_git_sha()
     row = {
         "method": args.method,
         "mode": args.mode,
@@ -461,7 +453,7 @@ def main() -> None:
         "n_val": n_val,
         "val_se": se,
         "git_sha": sha,
-        "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
+        "device": device_label(device),
     }
     if causal_metrics is not None:
         row["causal"] = causal_metrics

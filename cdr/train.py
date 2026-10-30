@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import json
+import math
+import random
+import subprocess
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 
@@ -14,6 +19,114 @@ from cdr.model import CDRModel
 from cdr.optimize import advantages, policy_loss, state_measurements, supervised_losses
 from cdr.rollout import sample_trajectory, transition_log_prob
 from cdr.tasks import Batch, sample_batch
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def seed_everything(seed: int, deterministic: bool = True) -> None:
+    """Set random, NumPy, PyTorch, and CUDA deterministic flags."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+    if hasattr(torch.backends, "cudnn"):
+        torch.backends.cudnn.deterministic = deterministic
+        torch.backends.cudnn.benchmark = not deterministic
+    torch.use_deterministic_algorithms(deterministic, warn_only=True)
+
+
+def current_git_sha() -> str:
+    """Return the short git commit SHA of the repository."""
+    try:
+        sha = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=REPO_ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        return sha or "unknown"
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return "unknown"
+
+
+def device_label(device: torch.device) -> str:
+    if device.type == "cuda" and torch.cuda.is_available():
+        idx = device.index if device.index is not None else 0
+        return torch.cuda.get_device_name(idx)
+    return device.type
+
+
+def save_checkpoint(
+    path: str | Path,
+    model: CDRModel,
+    opt: torch.optim.Optimizer | None,
+    cfg: Config,
+    generator: torch.Generator | None = None,
+    step: int = 0,
+    phase: str = "rl",
+) -> None:
+    """Save model, frozen reference model, optimizer, config, and RNG states."""
+    payload: dict[str, Any] = {
+        "model": model.state_dict(),
+        "reference": model.reference.state_dict() if model.reference is not None else None,
+        "optimizer": opt.state_dict() if opt is not None else None,
+        "config": asdict(cfg),
+        "step": int(step),
+        "phase": str(phase),
+        "git_sha": current_git_sha(),
+        "rng": {
+            "torch": torch.get_rng_state(),
+            "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+            "numpy": np.random.get_state(),
+            "python": random.getstate(),
+            "generator": generator.get_state() if generator is not None else None,
+        },
+    }
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    torch.save(payload, path)
+
+
+def load_checkpoint(
+    path: str | Path,
+    device: torch.device,
+    resume_rng: bool = False,
+) -> tuple[CDRModel, torch.optim.Optimizer, Config, dict[str, Any], torch.Generator]:
+    """Reload model, reference model, optimizer, config, and (optionally) RNG states."""
+    payload = torch.load(path, map_location=device, weights_only=False)
+    cfg = Config(**payload["config"])
+    model = CDRModel(cfg).to(device)
+    model.load_state_dict(payload["model"])
+    if payload.get("reference") is not None:
+        model.freeze_reference()
+        assert model.reference is not None
+        model.reference.load_state_dict(payload["reference"])
+    opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
+    if payload.get("optimizer") is not None:
+        opt.load_state_dict(payload["optimizer"])
+    generator = torch.Generator(device="cpu")
+    generator.manual_seed(cfg.seed)
+    rng = payload.get("rng")
+    if resume_rng and isinstance(rng, dict):
+        if rng.get("torch") is not None:
+            torch.set_rng_state(rng["torch"].cpu())
+        if torch.cuda.is_available() and rng.get("cuda"):
+            cuda_states = [s.cpu() for s in rng["cuda"]]
+            if len(cuda_states) == torch.cuda.device_count():
+                torch.cuda.set_rng_state_all(cuda_states)
+        if rng.get("numpy") is not None:
+            np.random.set_state(rng["numpy"])
+        if rng.get("python") is not None:
+            random.setstate(rng["python"])
+        if rng.get("generator") is not None:
+            generator.set_state(rng["generator"].cpu())
+    meta = {
+        "step": int(payload.get("step", 0)),
+        "phase": str(payload.get("phase", "rl")),
+        "git_sha": str(payload.get("git_sha", current_git_sha())),
+    }
+    return model, opt, cfg, meta, generator
 
 
 def expand_group(batch: Batch, group_size: int) -> Batch:
@@ -142,42 +255,69 @@ def rl_step(model: CDRModel, batch: Batch, cfg: Config) -> dict[str, float]:
     }
 
 
-def train(cfg: Config, device: torch.device | None = None) -> Path:
+def train(
+    cfg: Config,
+    device: torch.device | None = None,
+    resume_from: str | Path | None = None,
+    stop_after_rl_step: int | None = None,
+) -> Path:
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    torch.manual_seed(cfg.seed)
-    generator = torch.Generator(device="cpu")
-    generator.manual_seed(cfg.seed)
-    model = CDRModel(cfg).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     out = Path(cfg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     cfg.to_json(out / "config.json")
     metrics_path = out / "metrics.jsonl"
 
+    if resume_from is not None:
+        model, opt, _, meta, generator = load_checkpoint(resume_from, device, resume_rng=True)
+        start_rl_step = int(meta["step"])
+        mode = "a" if metrics_path.exists() else "w"
+    else:
+        seed_everything(cfg.seed, deterministic=True)
+        generator = torch.Generator(device="cpu")
+        generator.manual_seed(cfg.seed)
+        model = CDRModel(cfg).to(device)
+        opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
+        start_rl_step = 0
+        mode = "w"
+
     def batch() -> Batch:
         return sample_batch(cfg.task, cfg.batch_size, cfg.n_slots, generator).to(device)
 
-    with metrics_path.open("w") as handle:
-        for step in range(cfg.pretrain_steps):
-            opt.zero_grad(set_to_none=True)
-            loss = pretrain_step(model, batch(), cfg)
-            loss.backward()
-            opt.step()
-            if step % cfg.log_every == 0 or step + 1 == cfg.pretrain_steps:
-                row = {"phase": "pretrain", "step": step, "loss": float(loss.detach())}
-                handle.write(json.dumps(row) + "\n")
-        model.freeze_reference()
-        for step in range(cfg.steps):
+    with metrics_path.open(mode) as handle:
+        if resume_from is None:
+            for step in range(cfg.pretrain_steps):
+                opt.zero_grad(set_to_none=True)
+                loss = pretrain_step(model, batch(), cfg)
+                loss.backward()
+                opt.step()
+                if step % cfg.log_every == 0 or step + 1 == cfg.pretrain_steps:
+                    row = {"phase": "pretrain", "step": step, "loss": float(loss.detach())}
+                    handle.write(json.dumps(row) + "\n")
+            model.freeze_reference()
+        elif model.reference is None:
+            model.freeze_reference()
+
+        final_step = cfg.steps if stop_after_rl_step is None else min(cfg.steps, stop_after_rl_step)
+        for step in range(start_rl_step, final_step):
             opt.zero_grad(set_to_none=True)
             stats = rl_step(model, batch(), cfg)
             stats["loss"].backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            if step % cfg.log_every == 0 or step + 1 == cfg.steps:
+            if step % cfg.log_every == 0 or step + 1 == final_step:
                 row = {"phase": "rl", "step": step}
                 for key, value in stats.items():
                     row[key] = float(value.detach())
                 handle.write(json.dumps(row) + "\n")
                 handle.flush()
-    torch.save({"model": model.state_dict(), "config": asdict(cfg)}, out / "checkpoint.pt")
+
+    save_checkpoint(
+        out / "checkpoint.pt",
+        model,
+        opt,
+        cfg,
+        generator=generator,
+        step=final_step,
+        phase="rl",
+    )
     return out
