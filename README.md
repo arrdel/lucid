@@ -35,7 +35,7 @@ LUCID combines **verifier-guided state-level temporal-difference credit assignme
 Use the `cdr-gpu` conda environment (`torch 2.5.1+cu121`) on the 8× RTX A6000 / 4× RTX 4090 nodes:
 
 ```bash
-export PATH="/home/achinda1/miniconda3/envs/cdr-gpu/bin:$PATH"
+export PATH="${CONDA_PREFIX:-$HOME/miniconda3/envs/cdr-gpu}/bin:$PATH"
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 pip install -e ".[plot]"
 ```

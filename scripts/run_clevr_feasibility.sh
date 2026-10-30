@@ -2,7 +2,7 @@
 # One method per A6000. answer_only starts after direct, on the same GPU.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PY="${PY:-/home/achinda1/miniconda3/envs/cdr-gpu/bin/python}"
+PY="${PY:-${CONDA_PREFIX:-$HOME/miniconda3/envs/cdr-gpu}/bin/python}"
 DATA="${DATA:-$ROOT/data/CLEVR_v1.0}"
 OUT="${OUT:-$ROOT/runs/clevr_feasibility}"
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2

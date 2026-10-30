@@ -2,7 +2,7 @@
 # K=1,2,3 headroom on multi-hop CLEVR, frozen CLIP, one job per A6000.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PY="${PY:-/home/achinda1/miniconda3/envs/cdr-gpu/bin/python}"
+PY="${PY:-${CONDA_PREFIX:-$HOME/miniconda3/envs/cdr-gpu}/bin/python}"
 DATA="${DATA:-$ROOT/data/CLEVR_v1.0}"
 OUT="${OUT:-$ROOT/runs/k_headroom}"
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
