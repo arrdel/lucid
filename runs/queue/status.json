@@ -1,41 +1,69 @@
 {
-  "updated_at": "2026-10-30 00:55:18 EDT",
-  "daemon_pid": 1364752,
+  "updated_at": "2026-10-30 01:01:34 EDT",
+  "daemon_pid": 1385098,
   "allowed_gpus": [
+    0,
+    1,
+    2,
+    3,
     4,
     5,
     6,
     7
   ],
   "total_jobs": 99,
-  "done_count": 12,
-  "running_count": 4,
-  "external_running_count": 12,
-  "pending_count": 75,
+  "done_count": 5,
+  "running_count": 8,
+  "external_running_count": 0,
+  "pending_count": 86,
   "running": [
     {
+      "id": "lucid_3hop/s0_k1_state_measured",
+      "gpu": 0,
+      "pid": 1385105,
+      "elapsed_sec": 0.0
+    },
+    {
+      "id": "lucid_3hop/s0_k2_state_measured",
+      "gpu": 1,
+      "pid": 1385106,
+      "elapsed_sec": 0.0
+    },
+    {
+      "id": "lucid_3hop/s0_k3_state_measured",
+      "gpu": 2,
+      "pid": 1385107,
+      "elapsed_sec": 0.0
+    },
+    {
       "id": "lucid_3hop/s0_k3_both_stops",
+      "gpu": 3,
+      "pid": 1385108,
+      "elapsed_sec": 0.0
+    },
+    {
+      "id": "lucid_3hop/s0_k3_broadcast",
       "gpu": 4,
-      "pid": 1364763,
-      "elapsed_sec": 51.2
+      "pid": 1385109,
+      "elapsed_sec": 0.0
     },
     {
       "id": "lucid_3hop/s0_k3_terminal",
       "gpu": 5,
-      "pid": 1364764,
-      "elapsed_sec": 51.2
+      "pid": 1385110,
+      "elapsed_sec": 0.0
     },
     {
       "id": "lucid_3hop/s0_k3_answer_only",
       "gpu": 6,
-      "pid": 1364765,
-      "elapsed_sec": 51.2
+      "pid": 1385111,
+      "elapsed_sec": 0.0
     },
     {
       "id": "lucid_3hop/s1_k1_state_measured",
       "gpu": 7,
-      "pid": 1364766,
-      "elapsed_sec": 51.2
+      "pid": 1385112,
+      "elapsed_sec": 0.0
     }
   ],
   "next_up": [
