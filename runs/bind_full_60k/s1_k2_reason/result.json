@@ -1,0 +1,60 @@
+{
+  "method": "reason_stop",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 1,
+  "steps": 2500,
+  "k_max": 2,
+  "thoughts": 2,
+  "accuracy": 0.9755,
+  "mean_cost": 7.736,
+  "majority": 0.5015666666666667,
+  "n_val": 4000,
+  "val_se": 0.0024443685278615402,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000",
+  "causal": {
+    "read_A_state0": 1.0,
+    "read_B_state0": 0.0,
+    "read_A_state1": 0.0,
+    "read_B_state1": 1.0,
+    "iia_state0_flip_A": 1.0,
+    "clock_state0_flip_A": [
+      0.0,
+      0.29829907417297363,
+      0.8286367654800415,
+      1.0
+    ],
+    "iia_state1_flip_A": 0.0,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.0,
+    "clock_state0_flip_B": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "iia_state1_flip_B": 1.0,
+    "clock_state1_flip_B": [
+      0.0,
+      0.2972285747528076,
+      0.8202390074729919,
+      1.0
+    ],
+    "swap_all_flip_B": 1.0,
+    "ctrl_noise_state0": 1.0,
+    "ctrl_noise_state1": 0.9628782272338867,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 1.0,
+    "ctrl_move_other_state1": 1.0,
+    "swap_all_move_other": 1.0
+  }
+}

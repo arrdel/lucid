@@ -1,0 +1,16 @@
+{
+  "method": "direct",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 4,
+  "steps": 2500,
+  "k_max": 1,
+  "thoughts": 2,
+  "accuracy": 0.49525,
+  "mean_cost": 1.0,
+  "majority": 0.5015666666666667,
+  "n_val": 4000,
+  "val_se": 0.007905337397923002,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000"
+}

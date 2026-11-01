@@ -1,0 +1,77 @@
+{
+  "method": "k2_both",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 4,
+  "k_max": 2,
+  "accuracy": 0.906531572341919,
+  "val_se": 0.004884132722017881,
+  "mean_cost": 7.426239013671875,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.7429617047309875,
+    "read_B_state0": 0.028153153136372566,
+    "col_within1_A_state0": 0.9284909963607788,
+    "col_within1_B_state0": 0.4614301919937134,
+    "read_A_state1": 0.04025901108980179,
+    "read_B_state1": 0.7153716683387756,
+    "col_within1_A_state1": 0.4732545018196106,
+    "col_within1_B_state1": 0.9135698676109314,
+    "iia_state0_flip_A": 0.9956784844398499,
+    "clock_state0_flip_A": [
+      0.0,
+      0.06957649439573288,
+      0.7467588782310486,
+      0.9930855631828308
+    ],
+    "iia_state1_flip_A": 0.0025929128751158714,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0,
+      0.0012964564375579357,
+      0.0025929128751158714
+    ],
+    "iia_state0_flip_B": 0.011142061091959476,
+    "clock_state0_flip_B": [
+      0.0,
+      0.0,
+      0.0023212628439068794,
+      0.008356546051800251
+    ],
+    "iia_state1_flip_B": 0.9865366816520691,
+    "clock_state1_flip_B": [
+      0.0,
+      0.0533890426158905,
+      0.630454957485199,
+      0.9865366816520691
+    ],
+    "ctrl_noise_state0": 0.9972144961357117,
+    "ctrl_noise_state1": 0.9800371527671814,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "ctrl_move_other_state0": 0.995837390422821,
+    "ctrl_move_other_state1": 0.9996798038482666
+  },
+  "config": {
+    "method": "k2_both",
+    "seed": 4,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "both"
+  }
+}

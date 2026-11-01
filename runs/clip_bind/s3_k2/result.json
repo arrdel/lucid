@@ -1,0 +1,77 @@
+{
+  "method": "k2",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 3,
+  "k_max": 2,
+  "accuracy": 0.8013986349105835,
+  "val_se": 0.010549876971212416,
+  "mean_cost": 8.0,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.5748251676559448,
+    "read_B_state0": 0.08531469106674194,
+    "col_within1_A_state0": 0.8342657685279846,
+    "col_within1_B_state0": 0.503496527671814,
+    "read_A_state1": 0.10979021340608597,
+    "read_B_state1": 0.47832170128822327,
+    "col_within1_A_state1": 0.5181818604469299,
+    "col_within1_B_state1": 0.7755244970321655,
+    "iia_state0_flip_A": 0.9230769276618958,
+    "clock_state0_flip_A": [
+      0.0,
+      0.2825745642185211,
+      0.8838304877281189,
+      0.9795918464660645
+    ],
+    "iia_state1_flip_A": 0.04395604506134987,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0094191525131464,
+      0.0282574575394392,
+      0.04395604506134987
+    ],
+    "iia_state0_flip_B": 0.017681729048490524,
+    "clock_state0_flip_B": [
+      0.0,
+      0.007858546450734138,
+      0.015717092901468277,
+      0.021611003205180168
+    ],
+    "iia_state1_flip_B": 0.9803536534309387,
+    "clock_state1_flip_B": [
+      0.0,
+      0.2043222039937973,
+      0.8290766477584839,
+      0.9803536534309387
+    ],
+    "ctrl_noise_state0": 0.9921414852142334,
+    "ctrl_noise_state1": 0.9508841037750244,
+    "ctrl_stay_B_state0": 0.9991031289100647,
+    "ctrl_stay_B_state1": 0.9955156445503235,
+    "ctrl_move_other_state0": 0.9964189529418945,
+    "ctrl_move_other_state1": 0.9973142147064209
+  },
+  "config": {
+    "method": "k2",
+    "seed": 3,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "fixed"
+  }
+}

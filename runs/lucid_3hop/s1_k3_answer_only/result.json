@@ -1,0 +1,148 @@
+{
+  "accuracy": 0.44300001859664917,
+  "val_se": 0.015708309970204233,
+  "mean_cost": 15.000000953674316,
+  "n_val": 1000,
+  "causal": {
+    "read_A_state0": 0.9140000343322754,
+    "read_B_state0": 0.017000000923871994,
+    "read_A_state1": 0.6170000433921814,
+    "read_B_state1": 0.07100000232458115,
+    "read_A_state2": 0.21000000834465027,
+    "read_B_state2": 0.1600000113248825,
+    "probe_trace": {
+      "probe_color_a": [
+        0.13500000536441803,
+        0.9240000247955322,
+        0.9740000367164612,
+        0.9780000448226929,
+        0.9820000529289246
+      ],
+      "probe_rel": [
+        0.5010000467300415,
+        0.5860000252723694,
+        0.659000039100647,
+        0.6720000505447388,
+        0.6800000071525574
+      ],
+      "probe_shape_b": [
+        0.34700000286102295,
+        0.4010000228881836,
+        0.4230000078678131,
+        0.4280000329017639,
+        0.4300000071525574
+      ]
+    },
+    "sample_interpretation": [
+      "z^(1) [State 1]: Anchor is a gray sphere at x=0.67",
+      "z^(2) [State 2]: The red object (x=0.60) is positioned to the left of the gray sphere",
+      "z^(3) [State 3]: The requested target object is the red cube"
+    ],
+    "iia_state0_flip_anchor": 0.1818181872367859,
+    "clock_state0_flip_anchor": [
+      0.0,
+      0.04545454680919647,
+      0.09090909361839294,
+      0.13636364042758942,
+      0.1818181872367859
+    ],
+    "iia_state1_flip_anchor": 0.3636363744735718,
+    "clock_state1_flip_anchor": [
+      0.0,
+      0.09090909361839294,
+      0.22727273404598236,
+      0.3636363744735718,
+      0.3636363744735718
+    ],
+    "iia_state2_flip_anchor": 0.7272727489471436,
+    "clock_state2_flip_anchor": [
+      0.0,
+      0.22727273404598236,
+      0.5,
+      0.6818181872367859,
+      0.7272727489471436
+    ],
+    "swap_all_flip_anchor": 1.0,
+    "iia_state0_flip_neighbor": 0.1111111119389534,
+    "clock_state0_flip_neighbor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1111111119389534
+    ],
+    "iia_state1_flip_neighbor": 0.0,
+    "clock_state1_flip_neighbor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "iia_state2_flip_neighbor": 0.8888888955116272,
+    "clock_state2_flip_neighbor": [
+      0.0,
+      0.1111111119389534,
+      0.2222222238779068,
+      0.4444444477558136,
+      0.8888888955116272
+    ],
+    "swap_all_flip_neighbor": 1.0,
+    "iia_state0_flip_shape": 0.0,
+    "clock_state0_flip_shape": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "iia_state1_flip_shape": 0.07999999821186066,
+    "clock_state1_flip_shape": [
+      0.0,
+      0.019999999552965164,
+      0.03999999910593033,
+      0.04999999701976776,
+      0.07999999821186066
+    ],
+    "iia_state2_flip_shape": 0.9199999570846558,
+    "clock_state2_flip_shape": [
+      0.0,
+      0.12999999523162842,
+      0.47999998927116394,
+      0.8499999642372131,
+      0.9199999570846558
+    ],
+    "swap_all_flip_shape": 1.0,
+    "ctrl_stay_state0": 1.0,
+    "ctrl_stay_state1": 1.0,
+    "ctrl_stay_state2": 1.0,
+    "swap_all_stay": 1.0,
+    "ctrl_move_other_state0": 1.0,
+    "ctrl_move_other_state1": 1.0,
+    "ctrl_move_other_state2": 1.0,
+    "swap_all_move_other": 1.0
+  },
+  "config": {
+    "seed": 1,
+    "k_max": 3,
+    "t_max": 4,
+    "slot_dim": 32,
+    "hidden": 128,
+    "sigma": 0.25,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lr": 0.001,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1000,
+    "credit": "state_measured",
+    "stop": "fixed",
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.0,
+    "lambda_struct": 0.0,
+    "lambda_comp": 0.01
+  },
+  "method": "k3_answer_only"
+}

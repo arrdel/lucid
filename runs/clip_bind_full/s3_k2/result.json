@@ -1,0 +1,77 @@
+{
+  "method": "k2",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 3,
+  "k_max": 2,
+  "accuracy": 0.8902027010917664,
+  "val_se": 0.005245704271627818,
+  "mean_cost": 8.0,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.724662184715271,
+    "read_B_state0": 0.028153153136372566,
+    "col_within1_A_state0": 0.9118806719779968,
+    "col_within1_B_state0": 0.4634009003639221,
+    "read_A_state1": 0.030686937272548676,
+    "read_B_state1": 0.7074887752532959,
+    "col_within1_A_state1": 0.4693130850791931,
+    "col_within1_B_state1": 0.9048423767089844,
+    "iia_state0_flip_A": 0.9909543395042419,
+    "clock_state0_flip_A": [
+      0.0,
+      0.08412483334541321,
+      0.7209407687187195,
+      0.9900497198104858
+    ],
+    "iia_state1_flip_A": 0.004975124262273312,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0009045680635608733,
+      0.0027137042488902807,
+      0.004975124262273312
+    ],
+    "iia_state0_flip_B": 0.006989748682826757,
+    "clock_state0_flip_B": [
+      0.0,
+      0.001397949643433094,
+      0.0018639329355210066,
+      0.005125815514475107
+    ],
+    "iia_state1_flip_B": 0.9892824292182922,
+    "clock_state1_flip_B": [
+      0.0,
+      0.08574091643095016,
+      0.750232994556427,
+      0.9892824292182922
+    ],
+    "ctrl_noise_state0": 0.9962721467018127,
+    "ctrl_noise_state1": 0.9715750217437744,
+    "ctrl_stay_B_state0": 0.9990485310554504,
+    "ctrl_stay_B_state1": 0.9987313747406006,
+    "ctrl_move_other_state0": 0.9987030029296875,
+    "ctrl_move_other_state1": 1.0
+  },
+  "config": {
+    "method": "k2",
+    "seed": 3,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "fixed"
+  }
+}

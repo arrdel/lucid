@@ -1,0 +1,78 @@
+{
+  "method": "state_measured",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 2,
+  "steps": 1200,
+  "k_max": 2,
+  "thoughts": 2,
+  "accuracy": 0.746,
+  "mean_cost": 8.0,
+  "majority": 0.509,
+  "n_val": 1000,
+  "val_se": 0.013765318739498916,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000",
+  "causal": {
+    "read_A_state0": 1.0,
+    "read_B_state0": 0.0,
+    "read_A_state1": 0.9730000495910645,
+    "read_B_state1": 0.0,
+    "iia_state0_flip_A": 0.7567185163497925,
+    "clock_state0_flip_A": [
+      0.0,
+      0.21074965596199036,
+      0.5586987137794495,
+      0.7567185163497925
+    ],
+    "iia_state1_flip_A": 0.6181046962738037,
+    "clock_state1_flip_A": [
+      0.0,
+      0.1782178282737732,
+      0.4441301226615906,
+      0.6181046962738037
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.25977933406829834,
+    "clock_state0_flip_B": [
+      0.25977933406829834,
+      0.25977933406829834,
+      0.25977933406829834,
+      0.25977933406829834
+    ],
+    "iia_state1_flip_B": 0.25977933406829834,
+    "clock_state1_flip_B": [
+      0.25977933406829834,
+      0.25977933406829834,
+      0.25977933406829834,
+      0.25977933406829834
+    ],
+    "swap_all_flip_B": 0.25977933406829834,
+    "ctrl_noise_state0": 1.0,
+    "ctrl_noise_state1": 1.0,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552,
+    "swap_all_move_other": 0.9999999403953552,
+    "router_curve": {
+      "0.75": {
+        "accuracy": 0.7590000629425049,
+        "mean_cost": 6.848000526428223
+      },
+      "0.80": {
+        "accuracy": 0.7520000338554382,
+        "mean_cost": 7.288000583648682
+      },
+      "0.85": {
+        "accuracy": 0.7440000176429749,
+        "mean_cost": 7.728000164031982
+      },
+      "0.90": {
+        "accuracy": 0.7470000386238098,
+        "mean_cost": 7.928000450134277
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "method": "k2_answer",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 0,
+  "k_max": 2,
+  "accuracy": 0.7243806719779968,
+  "val_se": 0.0074972463796908724,
+  "mean_cost": 8.0,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.6407657861709595,
+    "read_B_state0": 0.023085586726665497,
+    "col_within1_A_state0": 0.8913288712501526,
+    "col_within1_B_state0": 0.4636824429035187,
+    "read_A_state1": 0.6351351737976074,
+    "read_B_state1": 0.02224099077284336,
+    "col_within1_A_state1": 0.8961148858070374,
+    "col_within1_B_state1": 0.4605855941772461,
+    "iia_state0_flip_A": 0.510688841342926,
+    "clock_state0_flip_A": [
+      0.0,
+      0.17102138698101044,
+      0.34441807866096497,
+      0.4952494204044342
+    ],
+    "iia_state1_flip_A": 0.644299328327179,
+    "clock_state1_flip_A": [
+      0.0,
+      0.25593826174736023,
+      0.4596199691295624,
+      0.644299328327179
+    ],
+    "iia_state0_flip_B": 0.3829787075519562,
+    "clock_state0_flip_B": [
+      0.0,
+      0.21276594698429108,
+      0.3191489279270172,
+      0.3617021143436432
+    ],
+    "iia_state1_flip_B": 0.5106382966041565,
+    "clock_state1_flip_B": [
+      0.0,
+      0.27659574151039124,
+      0.3829787075519562,
+      0.5106382966041565
+    ],
+    "ctrl_noise_state0": 0.9999999403953552,
+    "ctrl_noise_state1": 0.9787233471870422,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552
+  },
+  "config": {
+    "method": "k2_answer",
+    "seed": 0,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.0,
+    "lambda_struct": 0.0,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "fixed"
+  }
+}

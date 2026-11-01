@@ -1,0 +1,90 @@
+{
+  "method": "state_measured",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 0,
+  "steps": 1200,
+  "k_max": 2,
+  "thoughts": 2,
+  "accuracy": 0.972,
+  "mean_cost": 14.0,
+  "majority": 0.509,
+  "n_val": 1000,
+  "val_se": 0.005216895628628201,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000",
+  "causal": {
+    "read_A_state0": 1.0,
+    "read_B_state0": 0.0,
+    "read_A_state1": 0.0,
+    "read_B_state1": 1.0,
+    "iia_state0_flip_A": 1.0,
+    "clock_state0_flip_A": [
+      0.0,
+      0.03933747485280037,
+      0.18840579688549042,
+      0.4648033082485199,
+      0.7660455703735352,
+      0.9637681245803833,
+      1.0
+    ],
+    "iia_state1_flip_A": 0.0,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.0,
+    "clock_state0_flip_B": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "iia_state1_flip_B": 1.0,
+    "clock_state1_flip_B": [
+      0.0,
+      0.04334365576505661,
+      0.18575851619243622,
+      0.4623323082923889,
+      0.7801858186721802,
+      0.9484004378318787,
+      1.0
+    ],
+    "swap_all_flip_B": 1.0,
+    "ctrl_noise_state0": 1.0,
+    "ctrl_noise_state1": 0.9700722694396973,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 1.0,
+    "ctrl_move_other_state1": 1.0,
+    "swap_all_move_other": 1.0,
+    "router_curve": {
+      "0.75": {
+        "accuracy": 0.8030000329017639,
+        "mean_cost": 7.441000461578369
+      },
+      "0.80": {
+        "accuracy": 0.7970000505447388,
+        "mean_cost": 7.51800012588501
+      },
+      "0.85": {
+        "accuracy": 0.8110000491142273,
+        "mean_cost": 7.749000549316406
+      },
+      "0.90": {
+        "accuracy": 0.8340000510215759,
+        "mean_cost": 7.994000434875488
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "method": "k1",
+  "seed": 2,
+  "k_max": 1,
+  "acc_iid": 0.8550000190734863,
+  "se_iid": 0.00556720276390721,
+  "acc_ood": 0.15200001001358032,
+  "se_ood": 0.005676618865342551,
+  "gen_gap": -0.703000009059906,
+  "cost_iid": 4.0,
+  "cost_ood": 4.0,
+  "majority_iid": 0.5009999871253967,
+  "majority_ood": 0.5009999871253967,
+  "iid_shortcut_ceiling": 0.8554999828338623,
+  "ood_shortcut_ceiling": 0.15199999511241913,
+  "iid_fixed_sign_ood_shortcut": 0.15199999511241913,
+  "best_sign_ood_shortcut": 0.8479999899864197,
+  "causal_ood": {
+    "read_A_state0": 1.0,
+    "read_B_state0": 0.0,
+    "iia_state0_flip_A": 1.0,
+    "clock_state0_flip_A": [
+      0.0,
+      0.4655737578868866,
+      0.9918032884597778,
+      1.0
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.8475000262260437,
+    "clock_state0_flip_B": [
+      0.8475000262260437,
+      0.8475000262260437,
+      0.8475000262260437,
+      0.8475000262260437
+    ],
+    "swap_all_flip_B": 0.8475000262260437,
+    "ctrl_noise_state0": 1.0,
+    "ctrl_stay_B_state0": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 1.0,
+    "swap_all_move_other": 1.0
+  }
+}

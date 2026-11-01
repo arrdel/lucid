@@ -1,0 +1,77 @@
+{
+  "method": "k2_answer",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 1,
+  "k_max": 2,
+  "accuracy": 0.7364864945411682,
+  "val_se": 0.007391751434778126,
+  "mean_cost": 8.0,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.6967905759811401,
+    "read_B_state0": 0.018018018454313278,
+    "col_within1_A_state0": 0.9144144654273987,
+    "col_within1_B_state0": 0.4484797418117523,
+    "read_A_state1": 0.6936936974525452,
+    "read_B_state1": 0.016610361635684967,
+    "col_within1_A_state1": 0.9158220887184143,
+    "col_within1_B_state1": 0.45270270109176636,
+    "iia_state0_flip_A": 0.6659291982650757,
+    "clock_state0_flip_A": [
+      0.0,
+      0.15818583965301514,
+      0.4175885021686554,
+      0.5951327681541443
+    ],
+    "iia_state1_flip_A": 0.5143805146217346,
+    "clock_state1_flip_A": [
+      0.0,
+      0.14435841143131256,
+      0.3495575189590454,
+      0.5143805146217346
+    ],
+    "iia_state0_flip_B": 0.46666666865348816,
+    "clock_state0_flip_B": [
+      0.0,
+      0.15555556118488312,
+      0.3333333432674408,
+      0.42222222685813904
+    ],
+    "iia_state1_flip_B": 0.3777777850627899,
+    "clock_state1_flip_B": [
+      0.0,
+      0.1111111119389534,
+      0.3333333432674408,
+      0.3777777850627899
+    ],
+    "ctrl_noise_state0": 1.0,
+    "ctrl_noise_state1": 0.9333333373069763,
+    "ctrl_stay_B_state0": 0.9981003403663635,
+    "ctrl_stay_B_state1": 0.9992401599884033,
+    "ctrl_move_other_state0": 1.0,
+    "ctrl_move_other_state1": 0.9995917081832886
+  },
+  "config": {
+    "method": "k2_answer",
+    "seed": 1,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.0,
+    "lambda_struct": 0.0,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "fixed"
+  }
+}
