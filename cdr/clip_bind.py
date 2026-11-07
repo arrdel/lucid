@@ -26,6 +26,7 @@ from cdr.clevr_data import COLORS
 from cdr.credit import broadcast_advantage, state_measured_advantage, terminal_critic_advantage
 from cdr.model import bernoulli_log_prob, gaussian_log_prob, sigma_at
 from cdr.rewards import compose_reward, grounding_reward, structural_reward
+from cdr.train import current_git_sha, device_label, seed_everything
 
 CLIP_ID = "openai/clip-vit-base-patch32"
 GRID = 7
@@ -590,7 +591,7 @@ def evaluate_clip_causal(model: CLIPBindPolicy, data: CLIPBindData, seed: int = 
 
 
 def train_and_eval_clip_bind(cfg: CLIPBindCfg, train_data: CLIPBindData, val_data: CLIPBindData, device: torch.device):
-    torch.manual_seed(cfg.seed)
+    seed_everything(cfg.seed, deterministic=True)
     model = CLIPBindPolicy(cfg).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     gen = torch.Generator(device=device).manual_seed(cfg.seed)
@@ -800,13 +801,17 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     res = {
         "method": args.method,
+        "mode": "clip_bind",
         "backbone": "clip_vit_b32_patches",
         "seed": args.seed,
+        "steps": args.steps,
         "k_max": k_max,
         "accuracy": acc,
         "val_se": se,
         "mean_cost": cost,
         "n_val": n_val,
+        "git_sha": current_git_sha(),
+        "device": device_label(device),
         "causal": causal,
         "config": asdict(cfg),
     }

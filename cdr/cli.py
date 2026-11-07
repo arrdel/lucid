@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from dataclasses import asdict
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from cdr.evaluate import (
 )
 from cdr.model import CDRModel
 from cdr.tasks import sample_batch
-from cdr.train import train
+from cdr.train import current_git_sha, device_label, load_checkpoint, seed_everything, train
 
 
 def _device(name: str) -> torch.device:
@@ -30,10 +31,7 @@ def _device(name: str) -> torch.device:
 
 
 def _load(checkpoint: Path, device: torch.device) -> tuple[CDRModel, Config]:
-    payload = torch.load(checkpoint, map_location=device, weights_only=False)
-    cfg = Config(**payload["config"])
-    model = CDRModel(cfg).to(device)
-    model.load_state_dict(payload["model"])
+    model, _, cfg, _, _ = load_checkpoint(checkpoint, device, resume_rng=False)
     model.eval()
     return model, cfg
 
@@ -54,7 +52,29 @@ def _apply_overrides(cfg: Config, args: argparse.Namespace) -> Config:
 
 def cmd_train(args: argparse.Namespace) -> None:
     cfg = _apply_overrides(Config.from_json(args.config), args)
-    path = train(cfg, _device(args.device))
+    device = _device(args.device)
+    path = train(cfg, device)
+    model, loaded = _load(path / "checkpoint.pt", device)
+    ev = evaluate_policy(model, loaded, device, name=loaded.credit + "/" + loaded.stop)
+    n_val = max(loaded.eval_batches * loaded.batch_size, 1)
+    se = math.sqrt(ev.accuracy * (1.0 - ev.accuracy) / n_val)
+    row = {
+        "method": loaded.credit if loaded.stop == "fixed" else f"{loaded.credit}_{loaded.stop}",
+        "mode": loaded.task,
+        "backbone": "slots",
+        "seed": loaded.seed,
+        "steps": loaded.steps,
+        "pretrain_steps": loaded.pretrain_steps,
+        "k_max": loaded.k_max,
+        "accuracy": ev.accuracy,
+        "mean_cost": ev.mean_cost,
+        "majority": 1.0 / max(loaded.n_classes, 1),
+        "n_val": n_val,
+        "val_se": se,
+        "git_sha": current_git_sha(),
+        "device": device_label(device),
+    }
+    (path / "result.json").write_text(json.dumps(row, indent=2) + "\n")
     print(path / "checkpoint.pt")
 
 
@@ -108,7 +128,7 @@ def cmd_compare(args: argparse.Namespace) -> None:
     traces = probe_trace(fixed_model, probe_batch, fixed_cfg)
     out = Path(base.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    payload = {"results": rows, "probe_trace": traces}
+    payload = {"results": rows, "probe_trace": traces, "git_sha": current_git_sha()}
     (out / "compare.json").write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
 
@@ -116,6 +136,7 @@ def cmd_compare(args: argparse.Namespace) -> None:
 def cmd_smoke(args: argparse.Namespace) -> None:
     cfg = Config(
         task="spatial",
+        seed=0,
         steps=1,
         pretrain_steps=1,
         batch_size=4,
@@ -131,18 +152,41 @@ def cmd_smoke(args: argparse.Namespace) -> None:
         stop="fixed",
     )
     device = torch.device("cpu")
-    train(cfg, device)
-    model, loaded = _load(Path(cfg.out_dir) / "checkpoint.pt", device)
+    seed_everything(cfg.seed, deterministic=True)
+    out_path = train(cfg, device)
+    model, loaded = _load(out_path / "checkpoint.pt", device)
+    seed_everything(cfg.seed + 100, deterministic=True)
     result = evaluate_policy(model, loaded, device, name="smoke")
     generator = torch.Generator(device="cpu")
     generator.manual_seed(0)
     batch = sample_batch(cfg.task, 4, cfg.n_slots, generator)
     report = run_causal(model, batch, loaded)
-    print(json.dumps({"eval": result.as_dict(), "causal": report.as_dict()}, indent=2))
+    n_val = max(cfg.eval_batches * cfg.batch_size, 1)
+    se = math.sqrt(result.accuracy * (1.0 - result.accuracy) / n_val)
+    payload = {
+        "method": "state_measured",
+        "mode": cfg.task,
+        "backbone": "slots",
+        "seed": cfg.seed,
+        "steps": cfg.steps,
+        "pretrain_steps": cfg.pretrain_steps,
+        "k_max": cfg.k_max,
+        "accuracy": result.accuracy,
+        "mean_cost": result.mean_cost,
+        "majority": 1.0 / max(cfg.n_classes, 1),
+        "n_val": n_val,
+        "val_se": se,
+        "git_sha": current_git_sha(),
+        "device": device_label(device),
+        "eval": result.as_dict(),
+        "causal": report.as_dict(),
+    }
+    (out_path / "result.json").write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2))
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Continuous Diffusion Reasoning experiments")
+    parser = argparse.ArgumentParser(description="LUCID / Continuous Diffusion Reasoning experiments")
     parser.add_argument("--device", default="auto")
     sub = parser.add_subparsers(dest="command", required=True)
 
