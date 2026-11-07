@@ -1,0 +1,41 @@
+{
+  "method": "state_measured",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 3,
+  "steps": 2500,
+  "k_max": 1,
+  "thoughts": 2,
+  "accuracy": 0.776,
+  "mean_cost": 4.0,
+  "majority": 0.5015666666666667,
+  "n_val": 4000,
+  "val_se": 0.006592116503824852,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000",
+  "causal": {
+    "read_A_state0": 1.0,
+    "read_B_state0": 0.0,
+    "iia_state0_flip_A": 1.0,
+    "clock_state0_flip_A": [
+      0.0,
+      0.5732588768005371,
+      0.9563074707984924,
+      1.0
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.21946947276592255,
+    "clock_state0_flip_B": [
+      0.21946947276592255,
+      0.21946947276592255,
+      0.21946947276592255,
+      0.21946947276592255
+    ],
+    "swap_all_flip_B": 0.21946947276592255,
+    "ctrl_noise_state0": 1.0,
+    "ctrl_stay_B_state0": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 1.0,
+    "swap_all_move_other": 1.0
+  }
+}

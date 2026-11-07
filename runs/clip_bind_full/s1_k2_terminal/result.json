@@ -1,0 +1,77 @@
+{
+  "method": "k2_terminal",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 1,
+  "k_max": 2,
+  "accuracy": 0.7401463985443115,
+  "val_se": 0.007358456159118126,
+  "mean_cost": 8.0,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.6841216087341309,
+    "read_B_state0": 0.016047297045588493,
+    "col_within1_A_state0": 0.9070945978164673,
+    "col_within1_B_state0": 0.4487612843513489,
+    "read_A_state1": 0.7035472989082336,
+    "read_B_state1": 0.01576576568186283,
+    "col_within1_A_state1": 0.9124436974525452,
+    "col_within1_B_state1": 0.4470720887184143,
+    "iia_state0_flip_A": 0.3601575493812561,
+    "clock_state0_flip_A": [
+      0.0,
+      0.14969049394130707,
+      0.29206526279449463,
+      0.4231851398944855
+    ],
+    "iia_state1_flip_A": 0.7535171508789062,
+    "clock_state1_flip_A": [
+      0.0,
+      0.30050647258758545,
+      0.5891952514648438,
+      0.7535171508789062
+    ],
+    "iia_state0_flip_B": 0.2926829159259796,
+    "clock_state0_flip_B": [
+      0.0,
+      0.2195121943950653,
+      0.2926829159259796,
+      0.31707316637039185
+    ],
+    "iia_state1_flip_B": 0.6097560524940491,
+    "clock_state1_flip_B": [
+      0.0,
+      0.24390242993831635,
+      0.3658536374568939,
+      0.6097560524940491
+    ],
+    "ctrl_noise_state0": 0.9756097197532654,
+    "ctrl_noise_state1": 0.9756097197532654,
+    "ctrl_stay_B_state0": 0.9992268681526184,
+    "ctrl_stay_B_state1": 0.9984537959098816,
+    "ctrl_move_other_state0": 0.9995889663696289,
+    "ctrl_move_other_state1": 1.0
+  },
+  "config": {
+    "method": "k2_terminal",
+    "seed": 1,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "terminal_critic",
+    "stop": "fixed"
+  }
+}

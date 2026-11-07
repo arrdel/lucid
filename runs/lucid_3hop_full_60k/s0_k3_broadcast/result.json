@@ -1,0 +1,148 @@
+{
+  "accuracy": 0.42225003242492676,
+  "val_se": 0.007809528515571139,
+  "mean_cost": 15.000000953674316,
+  "n_val": 4000,
+  "causal": {
+    "read_A_state0": 0.18000000715255737,
+    "read_B_state0": 0.15725000202655792,
+    "read_A_state1": 0.17250001430511475,
+    "read_B_state1": 0.16350001096725464,
+    "read_A_state2": 0.14300000667572021,
+    "read_B_state2": 0.16200000047683716,
+    "probe_trace": {
+      "probe_color_a": [
+        0.12575000524520874,
+        0.9252500534057617,
+        0.968250036239624,
+        0.9960000514984131,
+        0.9962500333786011
+      ],
+      "probe_rel": [
+        0.49250003695487976,
+        0.5612500309944153,
+        0.5802500247955322,
+        0.5865000486373901,
+        0.6190000176429749
+      ],
+      "probe_shape_b": [
+        0.3282500207424164,
+        0.38225001096725464,
+        0.4130000174045563,
+        0.4230000078678131,
+        0.4280000329017639
+      ]
+    },
+    "sample_interpretation": [
+      "z^(1) [State 1]: Anchor is a brown cylinder at x=0.41",
+      "z^(2) [State 2]: The gray object (x=0.47) is positioned to the right of the brown cylinder",
+      "z^(3) [State 3]: The requested target object is the gray cylinder"
+    ],
+    "iia_state0_flip_anchor": 0.08695652335882187,
+    "clock_state0_flip_anchor": [
+      0.0,
+      0.021739130839705467,
+      0.06521739065647125,
+      0.06521739065647125,
+      0.08695652335882187
+    ],
+    "iia_state1_flip_anchor": 0.32608696818351746,
+    "clock_state1_flip_anchor": [
+      0.0,
+      0.06521739065647125,
+      0.17391304671764374,
+      0.28260868787765503,
+      0.32608696818351746
+    ],
+    "iia_state2_flip_anchor": 0.45652174949645996,
+    "clock_state2_flip_anchor": [
+      0.0,
+      0.08695652335882187,
+      0.15217392146587372,
+      0.3913043439388275,
+      0.45652174949645996
+    ],
+    "swap_all_flip_anchor": 1.0,
+    "iia_state0_flip_neighbor": 0.1428571492433548,
+    "clock_state0_flip_neighbor": [
+      0.0,
+      0.0357142873108387,
+      0.1071428656578064,
+      0.1428571492433548,
+      0.1428571492433548
+    ],
+    "iia_state1_flip_neighbor": 0.3214285969734192,
+    "clock_state1_flip_neighbor": [
+      0.0,
+      0.0357142873108387,
+      0.1428571492433548,
+      0.2857142984867096,
+      0.3214285969734192
+    ],
+    "iia_state2_flip_neighbor": 0.6071428656578064,
+    "clock_state2_flip_neighbor": [
+      0.0,
+      0.1428571492433548,
+      0.4285714626312256,
+      0.6071428656578064,
+      0.6071428656578064
+    ],
+    "swap_all_flip_neighbor": 1.0,
+    "iia_state0_flip_shape": 0.1259080022573471,
+    "clock_state0_flip_shape": [
+      0.0,
+      0.021791769191622734,
+      0.048426151275634766,
+      0.09927361458539963,
+      0.1259080022573471
+    ],
+    "iia_state1_flip_shape": 0.319612592458725,
+    "clock_state1_flip_shape": [
+      0.0,
+      0.06295400112867355,
+      0.16222761571407318,
+      0.2711864411830902,
+      0.319612592458725
+    ],
+    "iia_state2_flip_shape": 0.5641646981239319,
+    "clock_state2_flip_shape": [
+      0.0,
+      0.10169491916894913,
+      0.2615012228488922,
+      0.49878937005996704,
+      0.5641646981239319
+    ],
+    "swap_all_flip_shape": 1.0,
+    "ctrl_stay_state0": 1.0,
+    "ctrl_stay_state1": 0.9994043707847595,
+    "ctrl_stay_state2": 1.0,
+    "swap_all_stay": 1.0,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552,
+    "ctrl_move_other_state2": 0.999335527420044,
+    "swap_all_move_other": 0.9999999403953552
+  },
+  "config": {
+    "seed": 0,
+    "k_max": 3,
+    "t_max": 4,
+    "slot_dim": 32,
+    "hidden": 128,
+    "sigma": 0.25,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lr": 0.001,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 600,
+    "steps": 2000,
+    "credit": "broadcast",
+    "stop": "fixed",
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.4,
+    "lambda_struct": 0.4,
+    "lambda_comp": 0.01
+  },
+  "method": "k3_broadcast"
+}

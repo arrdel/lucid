@@ -22,7 +22,11 @@ QUEUE_DIR = ROOT / "runs" / "queue"
 JOBS_FILE = QUEUE_DIR / "jobs.json"
 STATUS_FILE = QUEUE_DIR / "status.json"
 PID_FILE = QUEUE_DIR / "daemon.pid"
-PY_BIN = os.environ.get("PY", sys.executable or shutil.which("python") or "python")
+_DEFAULT_CDR_PY = Path.home() / "miniconda3" / "envs" / "cdr-gpu" / "bin" / "python"
+PY_BIN = os.environ.get(
+    "PY",
+    str(_DEFAULT_CDR_PY) if _DEFAULT_CDR_PY.exists() else (sys.executable or shutil.which("python") or "python"),
+)
 DEFAULT_RESERVATION_START = "2026-11-01 00:00:00"
 
 
@@ -32,11 +36,20 @@ def reservation_start_epoch(not_before: str = DEFAULT_RESERVATION_START) -> floa
     return dt.timestamp()
 
 
-def default_jobs() -> list[dict]:
-    """Build the ordered queue of LUCID experiments (3-seed completion first, then 5-seed expansion)."""
+def default_jobs(tier: str = "all") -> list[dict]:
+    """Build the ordered queue of LUCID experiments:
+    - Priority 1: Complete all 5-seed baseline & headline suites (bind_seeds, cogent_gen, lucid_3hop, clip_bind).
+    - Priority 2: Full-scale 60k train / 4k val & 2400-image CLIP-patch suites across 5 seeds (todo.md Section 8).
+    - Priority 3: Systematic horizon, group-size, and reward-weight ablations across 3 seeds (todo.md Section 6).
+    - Priority 4 (Deep Multi-Epoch Scaling across titan3 & ai-lab2):
+      - titan3 (8x A6000): clip_bind_vitl14_deep (CLIP-ViT-L/14 second VLM backbone), clip_bind_b32_deep (6000 images), bind_deep_150k (150k pairs, H=512, D=128, T=6, G=8, 20000 RL steps).
+      - lab2 (4x RTX 4090): lucid_3hop_deep_150k (150k pairs, K=3, H=512, D=128, T=6, G=8, 20000 RL steps), cogent_deep_150k (150k pairs, H=512, D=128, T=6, G=8, 20000 RL steps), pareto_frontier_deep (45-run compute-vs-accuracy Pareto sweep).
+    """
     jobs: list[dict] = []
 
-    def add(suite: str, name: str, out_dir: Path, args: list[str], priority: int = 1) -> None:
+    def add(suite: str, name: str, out_dir: Path, args: list[str], priority: int = 1, job_tier: str = "all") -> None:
+        if tier not in ("all", job_tier) and job_tier != "all":
+            return
         jobs.append(
             {
                 "id": f"{suite}/{name}",
@@ -45,10 +58,10 @@ def default_jobs() -> list[dict]:
                 "out_dir": str(out_dir),
                 "args": args,
                 "priority": priority,
+                "tier": job_tier,
             }
         )
 
-    # Priority 1: Complete all 3-seed (seeds 0, 1, 2) runs for LUCID 3-Hop (K=3) and CoGenT OOD
     hop3_methods = [
         "k1_state_measured",
         "k2_state_measured",
@@ -58,30 +71,7 @@ def default_jobs() -> list[dict]:
         "k3_terminal",
         "k3_answer_only",
     ]
-    for s in (0, 1, 2):
-        for m in hop3_methods:
-            out = ROOT / "runs" / "lucid_3hop" / f"s{s}_{m}"
-            add(
-                "lucid_3hop",
-                f"s{s}_{m}",
-                out,
-                ["-m", "cdr.lucid_3hop", "--method", m, "--seed", str(s), "--steps", "1000", "--pretrain-steps", "400", "--out-dir", str(out)],
-                priority=1,
-            )
-
     cogent_methods = ["k1", "k2", "k2_both", "k2_broadcast", "k2_terminal", "k2_answer"]
-    for s in (0, 1, 2):
-        for m in cogent_methods:
-            out = ROOT / "runs" / "cogent_gen" / f"s{s}_{m}"
-            add(
-                "cogent_gen",
-                f"s{s}_{m}",
-                out,
-                ["-m", "cdr.cogent_gen", "--method", m, "--seed", str(s), "--steps", "1000", "--pretrain-steps", "400", "--out-dir", str(out)],
-                priority=1,
-            )
-
-    # Priority 2: Expand all four headline suites to 5 seeds (seeds 3, 4) per todo.md Section 6 & 7
     bind_specs = [
         ("direct", "direct", 1),
         ("k2_sft", "fixed_sft", 2),
@@ -95,7 +85,10 @@ def default_jobs() -> list[dict]:
         ("k2_both", "both_stops", 2),
         ("k2", "state_measured", 2),
     ]
-    for s in (3, 4):
+    clip_methods = ["k1", "k2", "k2_both", "k2_broadcast", "k2_terminal", "k2_answer"]
+
+    # Priority 1: Ensure all 5 seeds (0..4) exist for all four core suites (150 runs)
+    for s in range(5):
         for name, meth, kmax in bind_specs:
             out = ROOT / "runs" / "bind_seeds" / f"s{s}_{name}"
             add(
@@ -117,10 +110,10 @@ def default_jobs() -> list[dict]:
                     "--k-max", str(kmax),
                     "--out-dir", str(out),
                 ],
-                priority=2,
+                priority=1,
             )
 
-    for s in (3, 4):
+    for s in range(5):
         for m in cogent_methods:
             out = ROOT / "runs" / "cogent_gen" / f"s{s}_{m}"
             add(
@@ -128,10 +121,10 @@ def default_jobs() -> list[dict]:
                 f"s{s}_{m}",
                 out,
                 ["-m", "cdr.cogent_gen", "--method", m, "--seed", str(s), "--steps", "1000", "--pretrain-steps", "400", "--out-dir", str(out)],
-                priority=2,
+                priority=1,
             )
 
-    for s in (3, 4):
+    for s in range(5):
         for m in hop3_methods:
             out = ROOT / "runs" / "lucid_3hop" / f"s{s}_{m}"
             add(
@@ -139,11 +132,10 @@ def default_jobs() -> list[dict]:
                 f"s{s}_{m}",
                 out,
                 ["-m", "cdr.lucid_3hop", "--method", m, "--seed", str(s), "--steps", "1000", "--pretrain-steps", "400", "--out-dir", str(out)],
-                priority=2,
+                priority=1,
             )
 
-    clip_methods = ["k1", "k2", "k2_both", "k2_broadcast", "k2_terminal", "k2_answer"]
-    for s in (3, 4):
+    for s in range(5):
         for m in clip_methods:
             out = ROOT / "runs" / "clip_bind" / f"s{s}_{m}"
             add(
@@ -161,8 +153,308 @@ def default_jobs() -> list[dict]:
                     "--method", m,
                     "--out-dir", str(out),
                 ],
+                priority=1,
+            )
+
+    # Priority 2: Full-Scale Trainings on 60,000 train / 4,000 val & 2,400 rendered images (5 seeds each)
+    for s in range(5):
+        for name, meth, kmax in bind_specs:
+            out = ROOT / "runs" / "bind_full_60k" / f"s{s}_{name}"
+            add(
+                "bind_full_60k",
+                f"s{s}_{name}",
+                out,
+                [
+                    "-m", "cdr.clevr_train",
+                    "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                    "--mode", "bind",
+                    "--backbone", "pixels",
+                    "--train-limit", "60000",
+                    "--val-limit", "4000",
+                    "--steps", "2500",
+                    "--pretrain-steps", "800",
+                    "--batch-size", "128",
+                    "--seed", str(s),
+                    "--method", meth,
+                    "--k-max", str(kmax),
+                    "--out-dir", str(out),
+                ],
                 priority=2,
             )
+
+    for s in range(5):
+        for m in hop3_methods:
+            out = ROOT / "runs" / "lucid_3hop_full_60k" / f"s{s}_{m}"
+            add(
+                "lucid_3hop_full_60k",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.lucid_3hop",
+                    "--method", m,
+                    "--seed", str(s),
+                    "--train-limit", "60000",
+                    "--val-limit", "4000",
+                    "--steps", "2000",
+                    "--pretrain-steps", "600",
+                    "--out-dir", str(out),
+                ],
+                priority=2,
+            )
+
+    for s in range(5):
+        for m in cogent_methods:
+            out = ROOT / "runs" / "cogent_full_60k" / f"s{s}_{m}"
+            add(
+                "cogent_full_60k",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.cogent_gen",
+                    "--method", m,
+                    "--seed", str(s),
+                    "--n-train", "60000",
+                    "--n-val", "4000",
+                    "--steps", "2000",
+                    "--pretrain-steps", "600",
+                    "--out-dir", str(out),
+                ],
+                priority=2,
+            )
+
+    for s in range(5):
+        for m in clip_methods:
+            out = ROOT / "runs" / "clip_bind_full" / f"s{s}_{m}"
+            add(
+                "clip_bind_full",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.clip_bind",
+                    "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                    "--train-images", "2400",
+                    "--val-images", "500",
+                    "--steps", "1200",
+                    "--pretrain-steps", "400",
+                    "--seed", str(s),
+                    "--method", m,
+                    "--out-dir", str(out),
+                ],
+                priority=2,
+            )
+
+    # Priority 3: Systematic Ablations (Denoising Horizon T, Group Size G, Verifier Weights) across 3 seeds
+    ablation_specs = [
+        ("t2", ["--t-max", "2"]),
+        ("t4", ["--t-max", "4"]),
+        ("t6", ["--t-max", "6"]),
+        ("g2", ["--group-size", "2"]),
+        ("g8", ["--group-size", "8"]),
+        ("ground_only", ["--lambda-ground", "0.4", "--lambda-struct", "0.0"]),
+        ("struct_only", ["--lambda-ground", "0.0", "--lambda-struct", "0.5"]),
+        ("high_verifier", ["--lambda-ground", "0.5", "--lambda-struct", "0.5"]),
+    ]
+    for s in range(3):
+        for ab_name, extra_flags in ablation_specs:
+            out = ROOT / "runs" / "bind_ablations" / f"s{s}_{ab_name}"
+            add(
+                "bind_ablations",
+                f"s{s}_{ab_name}",
+                out,
+                [
+                    "-m", "cdr.clevr_train",
+                    "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                    "--mode", "bind",
+                    "--backbone", "pixels",
+                    "--train-limit", "8000",
+                    "--val-limit", "1000",
+                    "--steps", "1200",
+                    "--pretrain-steps", "400",
+                    "--batch-size", "64",
+                    "--seed", str(s),
+                    "--method", "state_measured",
+                    "--k-max", "2",
+                    *extra_flags,
+                    "--out-dir", str(out),
+                ],
+                priority=3,
+            )
+
+    # Priority 4A (titan3 tier): Deep Multi-Epoch Visual VLM-Patch & 150k 2-Hop Scaling (115 long-horizon runs)
+    for s in range(5):
+        for m in clip_methods:
+            out = ROOT / "runs" / "clip_bind_vitl14_deep" / f"s{s}_{m}"
+            add(
+                "clip_bind_vitl14_deep",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.clip_bind",
+                    "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                    "--backbone", "clip_l14",
+                    "--train-images", "4000",
+                    "--val-images", "800",
+                    "--max-pairs", "40000",
+                    "--hidden", "384",
+                    "--slot-dim", "64",
+                    "--t-max", "6",
+                    "--batch-size", "128",
+                    "--group-size", "8",
+                    "--pretrain-steps", "3000",
+                    "--steps", "15000",
+                    "--seed", str(s),
+                    "--method", m,
+                    "--out-dir", str(out),
+                ],
+                priority=4,
+                job_tier="titan3",
+            )
+
+    for s in range(5):
+        for m in clip_methods:
+            out = ROOT / "runs" / "clip_bind_b32_deep" / f"s{s}_{m}"
+            add(
+                "clip_bind_b32_deep",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.clip_bind",
+                    "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                    "--backbone", "clip_b32",
+                    "--train-images", "6000",
+                    "--val-images", "1000",
+                    "--max-pairs", "60000",
+                    "--hidden", "384",
+                    "--slot-dim", "64",
+                    "--t-max", "6",
+                    "--batch-size", "128",
+                    "--group-size", "8",
+                    "--pretrain-steps", "3000",
+                    "--steps", "15000",
+                    "--seed", str(s),
+                    "--method", m,
+                    "--out-dir", str(out),
+                ],
+                priority=4,
+                job_tier="titan3",
+            )
+
+    for s in range(5):
+        for name, meth, kmax in bind_specs:
+            out = ROOT / "runs" / "bind_deep_150k" / f"s{s}_{name}"
+            add(
+                "bind_deep_150k",
+                f"s{s}_{name}",
+                out,
+                [
+                    "-m", "cdr.clevr_train",
+                    "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                    "--mode", "bind",
+                    "--backbone", "pixels",
+                    "--train-limit", "150000",
+                    "--val-limit", "10000",
+                    "--hidden", "512",
+                    "--slot-dim", "128",
+                    "--t-max", "6",
+                    "--group-size", "8",
+                    "--batch-size", "256",
+                    "--pretrain-steps", "4000",
+                    "--steps", "20000",
+                    "--seed", str(s),
+                    "--method", meth,
+                    "--k-max", str(kmax),
+                    "--out-dir", str(out),
+                ],
+                priority=4,
+                job_tier="titan3",
+            )
+
+    # Priority 4B (lab2 tier): Deep Multi-Epoch 150k 3-Hop (K=3), CoGenT OOD, and Pareto Frontier (110 long-horizon runs)
+    for s in range(5):
+        for m in hop3_methods:
+            out = ROOT / "runs" / "lucid_3hop_deep_150k" / f"s{s}_{m}"
+            add(
+                "lucid_3hop_deep_150k",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.lucid_3hop",
+                    "--method", m,
+                    "--seed", str(s),
+                    "--train-limit", "150000",
+                    "--val-limit", "10000",
+                    "--hidden", "512",
+                    "--slot-dim", "128",
+                    "--t-max", "6",
+                    "--group-size", "8",
+                    "--batch-size", "256",
+                    "--pretrain-steps", "4000",
+                    "--steps", "20000",
+                    "--out-dir", str(out),
+                ],
+                priority=4,
+                job_tier="lab2",
+            )
+
+    for s in range(5):
+        for m in cogent_methods:
+            out = ROOT / "runs" / "cogent_deep_150k" / f"s{s}_{m}"
+            add(
+                "cogent_deep_150k",
+                f"s{s}_{m}",
+                out,
+                [
+                    "-m", "cdr.cogent_gen",
+                    "--method", m,
+                    "--seed", str(s),
+                    "--n-train", "150000",
+                    "--n-val", "10000",
+                    "--hidden", "512",
+                    "--slot-dim", "128",
+                    "--t-max", "6",
+                    "--group-size", "8",
+                    "--batch-size", "256",
+                    "--pretrain-steps", "4000",
+                    "--steps", "20000",
+                    "--out-dir", str(out),
+                ],
+                priority=4,
+                job_tier="lab2",
+            )
+
+    pareto_methods = ["reason_stop", "denoise_stop", "both_stops"]
+    for s in range(3):
+        for pm in pareto_methods:
+            for lcomp in ("0.002", "0.005", "0.01", "0.02", "0.04"):
+                tag = f"{pm}_lc{lcomp.replace('.', '')}"
+                out = ROOT / "runs" / "pareto_frontier_deep" / f"s{s}_{tag}"
+                add(
+                    "pareto_frontier_deep",
+                    f"s{s}_{tag}",
+                    out,
+                    [
+                        "-m", "cdr.clevr_train",
+                        "--root", str(ROOT / "data" / "CLEVR_v1.0"),
+                        "--mode", "bind",
+                        "--backbone", "pixels",
+                        "--train-limit", "60000",
+                        "--val-limit", "4000",
+                        "--hidden", "384",
+                        "--slot-dim", "64",
+                        "--t-max", "6",
+                        "--group-size", "8",
+                        "--batch-size", "256",
+                        "--lambda-comp", lcomp,
+                        "--pretrain-steps", "3000",
+                        "--steps", "15000",
+                        "--seed", str(s),
+                        "--method", pm,
+                        "--k-max", "2",
+                        "--out-dir", str(out),
+                    ],
+                    priority=5,
+                    job_tier="lab2",
+                )
 
     return jobs
 
@@ -193,9 +485,9 @@ def active_external_outdirs() -> set[str]:
     return busy
 
 
-def init_queue_file() -> list[dict]:
+def init_queue_file(tier: str = "all") -> list[dict]:
     QUEUE_DIR.mkdir(parents=True, exist_ok=True)
-    jobs = default_jobs()
+    jobs = default_jobs(tier=tier)
     if JOBS_FILE.exists():
         existing = {j["id"]: j for j in json.loads(JOBS_FILE.read_text())}
         for j in jobs:
@@ -223,8 +515,32 @@ def refresh_summaries() -> None:
             ["direct", "k2_sft", "k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_inner", "k2_reason", "k2_denoise", "k2_both", "k2"],
         ),
         (
+            ROOT / "runs/bind_full_60k",
+            ["direct", "k2_sft", "k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_inner", "k2_reason", "k2_denoise", "k2_both", "k2"],
+        ),
+        (
+            ROOT / "runs/bind_deep_150k",
+            ["direct", "k2_sft", "k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_inner", "k2_reason", "k2_denoise", "k2_both", "k2"],
+        ),
+        (
             ROOT / "runs/clip_bind",
             ["k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_both", "k2"],
+        ),
+        (
+            ROOT / "runs/clip_bind_full",
+            ["k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_both", "k2"],
+        ),
+        (
+            ROOT / "runs/clip_bind_b32_deep",
+            ["k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_both", "k2"],
+        ),
+        (
+            ROOT / "runs/clip_bind_vitl14_deep",
+            ["k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_both", "k2"],
+        ),
+        (
+            ROOT / "runs/bind_ablations",
+            ["t2", "t4", "t6", "g2", "g8", "ground_only", "struct_only", "high_verifier"],
         ),
     ):
         if not suite_dir.exists():
@@ -278,6 +594,8 @@ def run_daemon(
     poll_sec: float,
     not_before: str = DEFAULT_RESERVATION_START,
     force_now: bool = False,
+    tier: str = "all",
+    keep_alive: bool = False,
 ) -> None:
     if not force_now and time.time() < reservation_start_epoch(not_before):
         print(
@@ -288,13 +606,14 @@ def run_daemon(
         return
     QUEUE_DIR.mkdir(parents=True, exist_ok=True)
     PID_FILE.write_text(f"{os.getpid()}\n")
-    jobs = init_queue_file()
+    jobs = init_queue_file(tier=tier)
     running: dict[str, dict] = {}
     completed_since_refresh = 0
+    logged_idle = False
 
     print(
-        f"[queue] started pid={os.getpid()} gpus={allowed_gpus} min_free_mb={min_free_mb} "
-        f"max_per_gpu={max_per_gpu} total_jobs={len(jobs)}",
+        f"[queue] started pid={os.getpid()} tier={tier} keep_alive={keep_alive} gpus={allowed_gpus} "
+        f"min_free_mb={min_free_mb} max_per_gpu={max_per_gpu} total_jobs={len(jobs)}",
         flush=True,
     )
 
@@ -411,9 +730,18 @@ def run_daemon(
             STATUS_FILE.write_text(json.dumps(status_payload, indent=2) + "\n")
 
             if not pending_jobs and not running and not ext_busy:
-                refresh_summaries()
-                print("[queue] all queued jobs completed! Exiting cleanly.", flush=True)
-                break
+                if not logged_idle:
+                    refresh_summaries()
+                    logged_idle = True
+                    if keep_alive:
+                        print("[queue] all queued jobs completed; staying alive (--keep-alive) and monitoring...", flush=True)
+                    else:
+                        print("[queue] all queued jobs completed! Exiting cleanly.", flush=True)
+                        break
+                if keep_alive:
+                    jobs = init_queue_file(tier=tier)
+            else:
+                logged_idle = False
 
             time.sleep(poll_sec)
     finally:
@@ -443,14 +771,17 @@ def main() -> None:
     d_p.add_argument("--poll-sec", type=float, default=5.0)
     d_p.add_argument("--not-before", default=DEFAULT_RESERVATION_START)
     d_p.add_argument("--force-now", action="store_true")
+    d_p.add_argument("--tier", choices=("all", "titan3", "lab2"), default="all")
+    d_p.add_argument("--keep-alive", action="store_true")
 
     sub.add_parser("status")
-    sub.add_parser("init")
+    i_p = sub.add_parser("init")
+    i_p.add_argument("--tier", choices=("all", "titan3", "lab2"), default="all")
 
     args = parser.parse_args()
     if args.cmd == "init":
-        jobs = init_queue_file()
-        print(f"Initialized {len(jobs)} jobs in {JOBS_FILE}")
+        jobs = init_queue_file(tier=args.tier)
+        print(f"Initialized {len(jobs)} jobs (tier={args.tier}) in {JOBS_FILE}")
     elif args.cmd == "status":
         print_status()
     elif args.cmd == "daemon":
@@ -462,6 +793,8 @@ def main() -> None:
             args.poll_sec,
             not_before=args.not_before,
             force_now=args.force_now,
+            tier=args.tier,
+            keep_alive=args.keep_alive,
         )
 
 

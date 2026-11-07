@@ -1,0 +1,77 @@
+{
+  "method": "k2_terminal",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 2,
+  "k_max": 2,
+  "accuracy": 0.7083333730697632,
+  "val_se": 0.007626508225990961,
+  "mean_cost": 8.0,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.5931869745254517,
+    "read_B_state0": 0.033502254635095596,
+    "col_within1_A_state0": 0.8493806719779968,
+    "col_within1_B_state0": 0.47944819927215576,
+    "read_A_state1": 0.6556869745254517,
+    "read_B_state1": 0.02083333395421505,
+    "col_within1_A_state1": 0.8972409963607788,
+    "col_within1_B_state1": 0.4625563323497772,
+    "iia_state0_flip_A": 0.33496034145355225,
+    "clock_state0_flip_A": [
+      0.0,
+      0.15192189812660217,
+      0.2294081598520279,
+      0.4423428773880005
+    ],
+    "iia_state1_flip_A": 0.8102501034736633,
+    "clock_state1_flip_A": [
+      0.0,
+      0.27821841835975647,
+      0.4429529905319214,
+      0.8102501034736633
+    ],
+    "iia_state0_flip_B": 0.16129031777381897,
+    "clock_state0_flip_B": [
+      0.0,
+      0.12903225421905518,
+      0.12903225421905518,
+      0.29032257199287415
+    ],
+    "iia_state1_flip_B": 0.6129032373428345,
+    "clock_state1_flip_B": [
+      0.0,
+      0.12903225421905518,
+      0.14516128599643707,
+      0.6129032373428345
+    ],
+    "ctrl_noise_state0": 0.9677419066429138,
+    "ctrl_noise_state1": 0.9838709235191345,
+    "ctrl_stay_B_state0": 0.9996023774147034,
+    "ctrl_stay_B_state1": 1.0,
+    "ctrl_move_other_state0": 1.0,
+    "ctrl_move_other_state1": 1.0
+  },
+  "config": {
+    "method": "k2_terminal",
+    "seed": 2,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "terminal_critic",
+    "stop": "fixed"
+  }
+}

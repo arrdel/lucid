@@ -1,0 +1,77 @@
+{
+  "method": "k2_terminal",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 3,
+  "k_max": 2,
+  "accuracy": 0.6769230961799622,
+  "val_se": 0.012366722153014405,
+  "mean_cost": 8.0,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.5384615659713745,
+    "read_B_state0": 0.027972029522061348,
+    "col_within1_A_state0": 0.8342657685279846,
+    "col_within1_B_state0": 0.47902098298072815,
+    "read_A_state1": 0.5412587523460388,
+    "read_B_state1": 0.024475526064634323,
+    "col_within1_A_state1": 0.8349650502204895,
+    "col_within1_B_state1": 0.4755244851112366,
+    "iia_state0_flip_A": 0.5460992455482483,
+    "clock_state0_flip_A": [
+      0.0,
+      0.17907801270484924,
+      0.35992905497550964,
+      0.5319148898124695
+    ],
+    "iia_state1_flip_A": 0.6382978558540344,
+    "clock_state1_flip_A": [
+      0.0,
+      0.21631205081939697,
+      0.4592198431491852,
+      0.6382978558540344
+    ],
+    "iia_state0_flip_B": 0.6111111044883728,
+    "clock_state0_flip_B": [
+      0.0,
+      0.2222222238779068,
+      0.3333333432674408,
+      0.5555555820465088
+    ],
+    "iia_state1_flip_B": 0.5555555820465088,
+    "clock_state1_flip_B": [
+      0.0,
+      0.2222222238779068,
+      0.4444444477558136,
+      0.5555555820465088
+    ],
+    "ctrl_noise_state0": 0.944444477558136,
+    "ctrl_noise_state1": 0.944444477558136,
+    "ctrl_stay_B_state0": 0.9989429116249084,
+    "ctrl_stay_B_state1": 0.9989429116249084,
+    "ctrl_move_other_state0": 0.998881459236145,
+    "ctrl_move_other_state1": 1.0
+  },
+  "config": {
+    "method": "k2_terminal",
+    "seed": 3,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "terminal_critic",
+    "stop": "fixed"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "method": "k2_both",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 2,
+  "k_max": 2,
+  "accuracy": 0.9028716683387756,
+  "val_se": 0.004968776916464337,
+  "mean_cost": 7.504786014556885,
+  "n_val": 3552,
+  "causal": {
+    "read_A_state0": 0.747184693813324,
+    "read_B_state0": 0.025056306272745132,
+    "col_within1_A_state0": 0.9293355941772461,
+    "col_within1_B_state0": 0.4591779410839081,
+    "read_A_state1": 0.026745496317744255,
+    "read_B_state1": 0.7415540814399719,
+    "col_within1_A_state1": 0.45720723271369934,
+    "col_within1_B_state1": 0.9214527010917664,
+    "iia_state0_flip_A": 0.9939966201782227,
+    "clock_state0_flip_A": [
+      0.0,
+      0.09433962404727936,
+      0.8241852521896362,
+      0.9909948706626892
+    ],
+    "iia_state1_flip_A": 0.003859348362311721,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0,
+      0.00300171528942883,
+      0.003859348362311721
+    ],
+    "iia_state0_flip_B": 0.011195700615644455,
+    "clock_state0_flip_B": [
+      0.0,
+      0.0,
+      0.00358262425288558,
+      0.007613076362758875
+    ],
+    "iia_state1_flip_B": 0.98163902759552,
+    "clock_state1_flip_B": [
+      0.0,
+      0.058217644691467285,
+      0.751903235912323,
+      0.98163902759552
+    ],
+    "ctrl_noise_state0": 0.9982087016105652,
+    "ctrl_noise_state1": 0.980743408203125,
+    "ctrl_stay_B_state0": 0.9996870160102844,
+    "ctrl_stay_B_state1": 0.9962441325187683,
+    "ctrl_move_other_state0": 0.9984055757522583,
+    "ctrl_move_other_state1": 1.0
+  },
+  "config": {
+    "method": "k2_both",
+    "seed": 2,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 400,
+    "steps": 1200,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "both"
+  }
+}

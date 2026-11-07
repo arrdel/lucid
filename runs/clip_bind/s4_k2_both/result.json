@@ -1,0 +1,77 @@
+{
+  "method": "k2_both",
+  "backbone": "clip_vit_b32_patches",
+  "seed": 4,
+  "k_max": 2,
+  "accuracy": 0.755244791507721,
+  "val_se": 0.011369511936932121,
+  "mean_cost": 7.598601818084717,
+  "n_val": 1430,
+  "causal": {
+    "read_A_state0": 0.5825175046920776,
+    "read_B_state0": 0.09860140085220337,
+    "col_within1_A_state0": 0.8335664868354797,
+    "col_within1_B_state0": 0.5139860510826111,
+    "read_A_state1": 0.21818183362483978,
+    "read_B_state1": 0.4104895293712616,
+    "col_within1_A_state1": 0.5923076868057251,
+    "col_within1_B_state1": 0.7230769395828247,
+    "iia_state0_flip_A": 0.978723406791687,
+    "clock_state0_flip_A": [
+      0.0,
+      0.48024317622184753,
+      0.9179331660270691,
+      0.9893617033958435
+    ],
+    "iia_state1_flip_A": 0.012158054858446121,
+    "clock_state1_flip_A": [
+      0.0,
+      0.007598784286528826,
+      0.010638298466801643,
+      0.012158054858446121
+    ],
+    "iia_state0_flip_B": 0.038997214287519455,
+    "clock_state0_flip_B": [
+      0.0,
+      0.019498607143759727,
+      0.033426184207201004,
+      0.038997214287519455
+    ],
+    "iia_state1_flip_B": 0.9526461958885193,
+    "clock_state1_flip_B": [
+      0.0,
+      0.20334261655807495,
+      0.7214484810829163,
+      0.9526461958885193
+    ],
+    "ctrl_noise_state0": 0.9888579249382019,
+    "ctrl_noise_state1": 0.961002767086029,
+    "ctrl_stay_B_state0": 0.9990698099136353,
+    "ctrl_stay_B_state1": 0.9981395602226257,
+    "ctrl_move_other_state0": 0.9952471256256104,
+    "ctrl_move_other_state1": 0.9990494251251221
+  },
+  "config": {
+    "method": "k2_both",
+    "seed": 4,
+    "k_max": 2,
+    "t_max": 3,
+    "slot_dim": 32,
+    "hidden": 128,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 250,
+    "steps": 700,
+    "lr": 0.001,
+    "sigma": 0.2,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.5,
+    "lambda_struct": 0.5,
+    "lambda_comp": 0.01,
+    "credit": "state_measured",
+    "stop": "both"
+  }
+}

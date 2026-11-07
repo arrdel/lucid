@@ -1,0 +1,78 @@
+{
+  "method": "answer_only",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 2,
+  "steps": 1200,
+  "k_max": 2,
+  "thoughts": 2,
+  "accuracy": 0.716,
+  "mean_cost": 8.0,
+  "majority": 0.509,
+  "n_val": 1000,
+  "val_se": 0.014259873772232349,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000",
+  "causal": {
+    "read_A_state0": 0.8460000157356262,
+    "read_B_state0": 0.00800000037997961,
+    "read_A_state1": 0.9460000395774841,
+    "read_B_state1": 0.0,
+    "iia_state0_flip_A": 0.5053110718727112,
+    "clock_state0_flip_A": [
+      0.0,
+      0.15477997064590454,
+      0.3748103082180023,
+      0.5053110718727112
+    ],
+    "iia_state1_flip_A": 0.7754172682762146,
+    "clock_state1_flip_A": [
+      0.0,
+      0.24279209971427917,
+      0.5735963582992554,
+      0.7754172682762146
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.27482447028160095,
+    "clock_state0_flip_B": [
+      0.277833491563797,
+      0.2768304944038391,
+      0.27482447028160095,
+      0.27482447028160095
+    ],
+    "iia_state1_flip_B": 0.277833491563797,
+    "clock_state1_flip_B": [
+      0.277833491563797,
+      0.277833491563797,
+      0.277833491563797,
+      0.277833491563797
+    ],
+    "swap_all_flip_B": 0.27482447028160095,
+    "ctrl_noise_state0": 1.0,
+    "ctrl_noise_state1": 1.0,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552,
+    "swap_all_move_other": 0.9999999403953552,
+    "router_curve": {
+      "0.75": {
+        "accuracy": 0.7220000624656677,
+        "mean_cost": 7.404000282287598
+      },
+      "0.80": {
+        "accuracy": 0.7320000529289246,
+        "mean_cost": 7.676000595092773
+      },
+      "0.85": {
+        "accuracy": 0.7160000205039978,
+        "mean_cost": 7.9200005531311035
+      },
+      "0.90": {
+        "accuracy": 0.7280000448226929,
+        "mean_cost": 7.9800004959106445
+      }
+    }
+  }
+}

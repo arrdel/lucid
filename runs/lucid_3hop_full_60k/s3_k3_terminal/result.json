@@ -1,0 +1,148 @@
+{
+  "accuracy": 0.4272500276565552,
+  "val_se": 0.007821563806618661,
+  "mean_cost": 15.000000953674316,
+  "n_val": 4000,
+  "causal": {
+    "read_A_state0": 0.21900001168251038,
+    "read_B_state0": 0.15650001168251038,
+    "read_A_state1": 0.21325001120567322,
+    "read_B_state1": 0.15575000643730164,
+    "read_A_state2": 0.19825001060962677,
+    "read_B_state2": 0.16600000858306885,
+    "probe_trace": {
+      "probe_color_a": [
+        0.11250000447034836,
+        0.9332500696182251,
+        0.9857500195503235,
+        0.9947500228881836,
+        0.999250054359436
+      ],
+      "probe_rel": [
+        0.5112500190734863,
+        0.5195000171661377,
+        0.6397500038146973,
+        0.6540000438690186,
+        0.6632500290870667
+      ],
+      "probe_shape_b": [
+        0.3385000228881836,
+        0.3582500219345093,
+        0.3972500264644623,
+        0.4127500057220459,
+        0.4162500202655792
+      ]
+    },
+    "sample_interpretation": [
+      "z^(1) [State 1]: Anchor is a brown cube at x=0.40",
+      "z^(2) [State 2]: The gray object (x=0.48) is positioned to the right of the brown cube",
+      "z^(3) [State 3]: The requested target object is the gray cube"
+    ],
+    "iia_state0_flip_anchor": 0.2800000011920929,
+    "clock_state0_flip_anchor": [
+      0.0,
+      0.11999999731779099,
+      0.19999998807907104,
+      0.2800000011920929,
+      0.2800000011920929
+    ],
+    "iia_state1_flip_anchor": 0.3199999928474426,
+    "clock_state1_flip_anchor": [
+      0.0,
+      0.19999998807907104,
+      0.23999999463558197,
+      0.2800000011920929,
+      0.3199999928474426
+    ],
+    "iia_state2_flip_anchor": 0.3999999761581421,
+    "clock_state2_flip_anchor": [
+      0.0,
+      0.03999999910593033,
+      0.11999999731779099,
+      0.3199999928474426,
+      0.3999999761581421
+    ],
+    "swap_all_flip_anchor": 1.0,
+    "iia_state0_flip_neighbor": 0.380952388048172,
+    "clock_state0_flip_neighbor": [
+      0.0,
+      0.1428571492433548,
+      0.190476194024086,
+      0.2857142984867096,
+      0.380952388048172
+    ],
+    "iia_state1_flip_neighbor": 0.380952388048172,
+    "clock_state1_flip_neighbor": [
+      0.0,
+      0.0476190485060215,
+      0.095238097012043,
+      0.190476194024086,
+      0.380952388048172
+    ],
+    "iia_state2_flip_neighbor": 0.3333333432674408,
+    "clock_state2_flip_neighbor": [
+      0.0,
+      0.1428571492433548,
+      0.190476194024086,
+      0.2380952388048172,
+      0.3333333432674408
+    ],
+    "swap_all_flip_neighbor": 1.0,
+    "iia_state0_flip_shape": 0.17687074840068817,
+    "clock_state0_flip_shape": [
+      0.0,
+      0.020408162847161293,
+      0.0793650820851326,
+      0.13832199573516846,
+      0.17687074840068817
+    ],
+    "iia_state1_flip_shape": 0.43083900213241577,
+    "clock_state1_flip_shape": [
+      0.0,
+      0.05895691737532616,
+      0.18367347121238708,
+      0.3333333432674408,
+      0.43083900213241577
+    ],
+    "iia_state2_flip_shape": 0.2925170063972473,
+    "clock_state2_flip_shape": [
+      0.0,
+      0.05215419456362724,
+      0.14512471854686737,
+      0.24263039231300354,
+      0.2925170063972473
+    ],
+    "swap_all_flip_shape": 1.0,
+    "ctrl_stay_state0": 0.9999999403953552,
+    "ctrl_stay_state1": 0.9999999403953552,
+    "ctrl_stay_state2": 0.9999999403953552,
+    "swap_all_stay": 0.9999999403953552,
+    "ctrl_move_other_state0": 1.0,
+    "ctrl_move_other_state1": 1.0,
+    "ctrl_move_other_state2": 1.0,
+    "swap_all_move_other": 1.0
+  },
+  "config": {
+    "seed": 3,
+    "k_max": 3,
+    "t_max": 4,
+    "slot_dim": 32,
+    "hidden": 128,
+    "sigma": 0.25,
+    "gamma": 0.99,
+    "clip_eps": 0.2,
+    "kl_beta": 0.01,
+    "lr": 0.001,
+    "batch_size": 64,
+    "group_size": 4,
+    "pretrain_steps": 600,
+    "steps": 2000,
+    "credit": "terminal_critic",
+    "stop": "fixed",
+    "lambda_ans": 1.0,
+    "lambda_ground": 0.4,
+    "lambda_struct": 0.4,
+    "lambda_comp": 0.01
+  },
+  "method": "k3_terminal"
+}

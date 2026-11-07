@@ -1,0 +1,90 @@
+{
+  "method": "state_measured",
+  "mode": "bind",
+  "backbone": "pixels",
+  "seed": 2,
+  "steps": 1200,
+  "k_max": 2,
+  "thoughts": 2,
+  "accuracy": 0.958,
+  "mean_cost": 14.0,
+  "majority": 0.509,
+  "n_val": 1000,
+  "val_se": 0.006343185319695463,
+  "git_sha": "ab8f0ad",
+  "device": "NVIDIA RTX A6000",
+  "causal": {
+    "read_A_state0": 1.0,
+    "read_B_state0": 0.0,
+    "read_A_state1": 0.0,
+    "read_B_state1": 1.0,
+    "iia_state0_flip_A": 1.0,
+    "clock_state0_flip_A": [
+      0.0,
+      0.050646550953388214,
+      0.19396550953388214,
+      0.44504308700561523,
+      0.7413793206214905,
+      0.9396551847457886,
+      1.0
+    ],
+    "iia_state1_flip_A": 0.0,
+    "clock_state1_flip_A": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "swap_all_flip_A": 1.0,
+    "iia_state0_flip_B": 0.0,
+    "clock_state0_flip_B": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "iia_state1_flip_B": 0.9999999403953552,
+    "clock_state1_flip_B": [
+      0.0,
+      0.04854368790984154,
+      0.18015101552009583,
+      0.44768068194389343,
+      0.7777777314186096,
+      0.9449837803840637,
+      0.9999999403953552
+    ],
+    "swap_all_flip_B": 0.9999999403953552,
+    "ctrl_noise_state0": 0.9999999403953552,
+    "ctrl_noise_state1": 0.9600862860679626,
+    "ctrl_stay_B_state0": 1.0,
+    "ctrl_stay_B_state1": 1.0,
+    "swap_all_stay_B": 1.0,
+    "ctrl_move_other_state0": 0.9999999403953552,
+    "ctrl_move_other_state1": 0.9999999403953552,
+    "swap_all_move_other": 0.9999999403953552,
+    "router_curve": {
+      "0.75": {
+        "accuracy": 0.8130000233650208,
+        "mean_cost": 7.693000316619873
+      },
+      "0.80": {
+        "accuracy": 0.8180000185966492,
+        "mean_cost": 7.875000476837158
+      },
+      "0.85": {
+        "accuracy": 0.8190000653266907,
+        "mean_cost": 7.994000434875488
+      },
+      "0.90": {
+        "accuracy": 0.8480000495910645,
+        "mean_cost": 8.47700023651123
+      }
+    }
+  }
+}
