@@ -143,6 +143,12 @@ def clevr_config(args: argparse.Namespace, method: str) -> Config:
         stop = "both"
     elif method == "fixed_sft":
         steps = 0
+    if getattr(args, "lambda_ground", None) is not None:
+        lambda_ground = float(args.lambda_ground)
+    if getattr(args, "lambda_struct", None) is not None:
+        lambda_struct = float(args.lambda_struct)
+    if getattr(args, "stop_override", None):
+        stop = str(args.stop_override)
     if args.mode == "bind":
         from cdr.bind_data import FEAT_DIM, QUESTION_DIM, SIDE_DIM
 
@@ -152,21 +158,21 @@ def clevr_config(args: argparse.Namespace, method: str) -> Config:
             steps=steps,
             pretrain_steps=pretrain,
             batch_size=args.batch_size,
-            group_size=4,
+            group_size=getattr(args, "group_size", None) or 4,
             n_slots=1,
-            slot_dim=32,
-            hidden=128,
+            slot_dim=getattr(args, "slot_dim", None) or 32,
+            hidden=getattr(args, "hidden", None) or 128,
             feat_dim=FEAT_DIM,
             question_dim=QUESTION_DIM,
             n_classes=2,
             k_max=args.k_max,
-            t_max=3,
+            t_max=getattr(args, "t_max", None) or 3,
             sigma=0.3,
             credit=credit,
             stop=stop,
             lambda_ground=lambda_ground,
             lambda_struct=lambda_struct,
-            lambda_comp=0.01,
+            lambda_comp=getattr(args, "lambda_comp", None) if getattr(args, "lambda_comp", None) is not None else 0.01,
             struct_classes=6,
             side_dim=SIDE_DIM,
             use_images=False,
@@ -355,6 +361,14 @@ def main() -> None:
     parser.add_argument("--mode", choices=("spatial", "exist", "compose", "bind"), default="spatial")
     parser.add_argument("--backbone", choices=("pixels", "clip"), default="pixels")
     parser.add_argument("--k-max", type=int, default=2)
+    parser.add_argument("--t-max", type=int, default=None)
+    parser.add_argument("--group-size", type=int, default=None)
+    parser.add_argument("--hidden", type=int, default=None)
+    parser.add_argument("--slot-dim", type=int, default=None)
+    parser.add_argument("--lambda-ground", type=float, default=None)
+    parser.add_argument("--lambda-struct", type=float, default=None)
+    parser.add_argument("--lambda-comp", type=float, default=None)
+    parser.add_argument("--stop-override", default=None)
     parser.add_argument("--thoughts", type=int, default=2)
     args = parser.parse_args()
     seed_everything(args.seed, deterministic=True)

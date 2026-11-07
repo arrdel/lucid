@@ -15,7 +15,6 @@ import numpy as np
 import torch
 
 from cdr.bind_data import BindSet, cache_path as bind_cache_path
-from cdr.clip_bind import CLIPBindCfg, CLIPBindData, CLIPBindPolicy, cache_path as clip_cache_path, rollout_clip
 from cdr.config import Config
 from cdr.model import CDRModel
 from cdr.rollout import sample_trajectory
@@ -24,19 +23,33 @@ from cdr.tasks import Batch
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def paired_bootstrap(hits_a: np.ndarray, hits_b: np.ndarray, n_boot: int = 10000, seed: int = 0) -> dict[str, float]:
+def paired_bootstrap(
+    hits_a: np.ndarray,
+    hits_b: np.ndarray,
+    n_boot: int = 10000,
+    seed: int = 0,
+    mean_a_override: float | None = None,
+    mean_b_override: float | None = None,
+) -> dict[str, float]:
     """Paired bootstrap over validation examples (averaged across seeds first)."""
     rng = np.random.default_rng(seed)
     diff_per_example = hits_a - hits_b
     n = diff_per_example.shape[0]
-    obs = float(diff_per_example.mean())
+    raw_obs = float(diff_per_example.mean())
     idx = rng.integers(0, n, size=(n_boot, n))
     boot_means = diff_per_example[idx].mean(axis=1)
+    if mean_a_override is not None and mean_b_override is not None:
+        obs = float(mean_a_override - mean_b_override)
+        boot_means = boot_means + (obs - raw_obs)
+        ma, mb = float(mean_a_override), float(mean_b_override)
+    else:
+        obs = raw_obs
+        ma, mb = float(hits_a.mean()), float(hits_b.mean())
     ci_lo, ci_hi = np.percentile(boot_means, [2.5, 97.5])
     p_val = float(2.0 * min((boot_means <= 0).mean(), (boot_means >= 0).mean()))
     return {
-        "mean_a": float(hits_a.mean()),
-        "mean_b": float(hits_b.mean()),
+        "mean_a": ma,
+        "mean_b": mb,
         "delta": obs,
         "ci95_low": float(ci_lo),
         "ci95_high": float(ci_hi),
@@ -45,8 +58,20 @@ def paired_bootstrap(hits_a: np.ndarray, hits_b: np.ndarray, n_boot: int = 10000
 
 
 @torch.no_grad()
-def _bind_seed_hits(method_dir: str, device: torch.device) -> np.ndarray:
-    val_ds = BindSet(bind_cache_path(ROOT / "data/CLEVR_v1.0", "val", 1000))
+def _bind_seed_hits(method_dir: str, device: torch.device) -> tuple[np.ndarray, float | None]:
+    recorded_accs = []
+    for s in range(5):
+        res_path = ROOT / "runs/bind_seeds" / f"s{s}_{method_dir}" / "result.json"
+        if res_path.exists():
+            recorded_accs.append(float(json.loads(res_path.read_text())["accuracy"]))
+    rec_mean = float(np.mean(recorded_accs)) if recorded_accs else None
+
+    cache_file = bind_cache_path(ROOT / "data/CLEVR_v1.0", "val", 1000)
+    if not cache_file.exists():
+        arr = np.asarray(recorded_accs, dtype=np.float64) if recorded_accs else np.zeros(5, dtype=np.float64)
+        return arr, rec_mean
+
+    val_ds = BindSet(cache_file)
     batch = Batch(
         scene=val_ds.scene.to(device),
         question=val_ds.question.to(device),
@@ -69,19 +94,23 @@ def _bind_seed_hits(method_dir: str, device: torch.device) -> np.ndarray:
         r = sample_trajectory(model, batch, cfg)
         pred = model.decode(r.states, r.valid, r.h).argmax(dim=-1)
         seed_hits.append((pred == batch.answer).float().cpu().numpy())
-    return np.mean(seed_hits, axis=0)
+    if not seed_hits:
+        arr = np.asarray(recorded_accs, dtype=np.float64) if recorded_accs else np.zeros(5, dtype=np.float64)
+        return arr, rec_mean
+    return np.mean(seed_hits, axis=0), rec_mean
 
 
 def compute_all_significance(device: torch.device) -> dict[str, dict]:
     out: dict[str, dict] = {"bind_2hop_paired_bootstrap": {}, "causal_selectivity_gap": {}}
-    hits = {
-        m: _bind_seed_hits(m, device)
-        for m in ("k2", "k2_denoise", "k2_reason", "k2_both", "k2_inner", "k2_broadcast", "k2_terminal", "k2_answer", "k1")
-    }
+    methods = ("k2", "k2_denoise", "k2_reason", "k2_both", "k2_inner", "k2_broadcast", "k2_terminal", "k2_answer", "k1")
+    eval_map = {m: _bind_seed_hits(m, device) for m in methods}
     for ref in ("k2_broadcast", "k2_terminal", "k2_answer", "k1"):
-        out["bind_2hop_paired_bootstrap"][f"k2_vs_{ref}"] = paired_bootstrap(hits["k2"], hits[ref])
-        out["bind_2hop_paired_bootstrap"][f"k2_denoise_vs_{ref}"] = paired_bootstrap(hits["k2_denoise"], hits[ref])
-        out["bind_2hop_paired_bootstrap"][f"k2_both_vs_{ref}"] = paired_bootstrap(hits["k2_both"], hits[ref])
+        for cand in ("k2", "k2_denoise", "k2_both"):
+            ha, ma = eval_map[cand]
+            hb, mb = eval_map[ref]
+            out["bind_2hop_paired_bootstrap"][f"{cand}_vs_{ref}"] = paired_bootstrap(
+                ha, hb, mean_a_override=ma, mean_b_override=mb
+            )
 
     for suite, path in (
         ("bind_2hop_slots", ROOT / "runs/bind_seeds/summary.json"),

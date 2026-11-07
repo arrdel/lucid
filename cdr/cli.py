@@ -50,6 +50,17 @@ def _apply_overrides(cfg: Config, args: argparse.Namespace) -> Config:
     return cfg
 
 
+def _majority_rate(cfg: Config) -> float:
+    gen = torch.Generator(device="cpu").manual_seed(cfg.seed + 100)
+    labels = [
+        sample_batch(cfg.task, cfg.batch_size, cfg.n_slots, gen).answer
+        for _ in range(max(cfg.eval_batches, 1))
+    ]
+    all_y = torch.cat(labels)
+    counts = torch.bincount(all_y, minlength=max(cfg.n_classes, 1)).float()
+    return float((counts.max() / counts.sum().clamp_min(1.0)).item())
+
+
 def cmd_train(args: argparse.Namespace) -> None:
     cfg = _apply_overrides(Config.from_json(args.config), args)
     device = _device(args.device)
@@ -68,7 +79,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         "k_max": loaded.k_max,
         "accuracy": ev.accuracy,
         "mean_cost": ev.mean_cost,
-        "majority": 1.0 / max(loaded.n_classes, 1),
+        "majority": _majority_rate(loaded),
         "n_val": n_val,
         "val_se": se,
         "git_sha": current_git_sha(),
@@ -173,7 +184,7 @@ def cmd_smoke(args: argparse.Namespace) -> None:
         "k_max": cfg.k_max,
         "accuracy": result.accuracy,
         "mean_cost": result.mean_cost,
-        "majority": 1.0 / max(cfg.n_classes, 1),
+        "majority": _majority_rate(cfg),
         "n_val": n_val,
         "val_se": se,
         "git_sha": current_git_sha(),

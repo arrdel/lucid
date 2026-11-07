@@ -8,17 +8,17 @@
   "k_max": 2,
   "accuracy": 0.25,
   "mean_cost": 6.0,
-  "majority": 0.2,
+  "majority": 0.75,
   "n_val": 4,
   "val_se": 0.21650635094610965,
-  "git_sha": "ab8f0ad",
+  "git_sha": "fa9be73",
   "device": "cpu",
   "eval": {
     "name": "smoke",
     "accuracy": 0.25,
     "mean_cost": 6.0,
     "mean_inner_steps": 4.0,
-    "seconds_per_example": 0.0006759744137525558
+    "seconds_per_example": 0.001225220039486885
   },
   "causal": {
     "answer_change_when_factor_differs": 0.0,

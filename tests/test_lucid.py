@@ -124,8 +124,10 @@ def test_cogent_splits_invert_single_object_shortcut():
     val_iid = apply_cogent_layout(raw, bias_prob=0.85, ood=False, split_seed=20)
     val_ood = apply_cogent_layout(raw, bias_prob=0.85, ood=True, split_seed=30)
 
-    ceil_iid = shortcut_ceiling({"scene": val_iid.scene, "question": val_iid.question, "answer": val_iid.answer})
-    ceil_ood = shortcut_ceiling({"scene": val_ood.scene, "question": val_ood.question, "answer": val_ood.answer})
+    iid_dict = {"scene": val_iid.scene, "question": val_iid.question, "answer": val_iid.answer}
+    ood_dict = {"scene": val_ood.scene, "question": val_ood.question, "answer": val_ood.answer}
+    ceil_iid = shortcut_ceiling(iid_dict)
+    ceil_ood = shortcut_ceiling(ood_dict, reference=iid_dict)
     sc = evaluate_single_object_shortcut(val_iid, val_ood)
 
     # 1. Best-sign ceiling (scanning both signs +1 and -1) stays ~0.85 on both splits
@@ -137,6 +139,40 @@ def test_cogent_splits_invert_single_object_shortcut():
     #    but collapses below 0.25 on OOD Condition B where the single-object bias is inverted.
     assert sc["iid_shortcut_acc"] > 0.80
     assert sc["iid_fixed_sign_ood_shortcut"] < 0.25
+    assert ceil_ood["x_A_only_ref_sign"] < 0.25
+    assert abs(ceil_ood["x_A_only_ref_sign"] - sc["iid_fixed_sign_ood_shortcut"]) < 1e-6
+
+
+def test_3hop_and_cogent_result_schema_completeness():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    required = {
+        "method",
+        "mode",
+        "backbone",
+        "seed",
+        "steps",
+        "k_max",
+        "accuracy",
+        "mean_cost",
+        "majority",
+        "n_val",
+        "val_se",
+        "git_sha",
+        "device",
+    }
+    for suite in ("cogent_gen", "lucid_3hop", "cogent_full_60k", "lucid_3hop_full_60k"):
+        suite_dir = root / "runs" / suite
+        if not suite_dir.exists():
+            continue
+        for r_path in sorted(suite_dir.glob("s*/result.json")):
+            row = json.loads(r_path.read_text())
+            missing = required - set(row.keys())
+            assert not missing, f"{r_path} missing required schema keys: {missing}"
+            assert row["git_sha"] != "unknown" and len(str(row["git_sha"])) >= 7
+            assert row["val_se"] >= 0.0
 
 
 def test_gpu_queue_reservation_gate():

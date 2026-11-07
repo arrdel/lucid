@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS_COGENT = ROOT / "runs" / "cogent_gen"
 RUNS_3HOP = ROOT / "runs" / "lucid_3hop"
 FIG_DIR = ROOT / "figures" / "interp_exp"
-OVERLEAF_DIR = ROOT / "figures" / "overleaf"
 
 BLUE, ORANGE, GREEN, PURPLE, RED, GRAY, INK = (
     "#2B5C9A",
@@ -45,12 +44,27 @@ def _mean_se(vals: list[float]) -> tuple[float, float]:
     return float(arr.mean()), float(arr.std(ddof=1) / np.sqrt(len(arr)))
 
 
+def _paired_seed_ci(vals_a: list[float], vals_b: list[float], n_boot: int = 10000, seed: int = 0) -> dict[str, float]:
+    n = min(len(vals_a), len(vals_b))
+    if n == 0:
+        return {"delta": 0.0, "ci95_low": 0.0, "ci95_high": 0.0}
+    diffs = np.asarray(vals_a[:n], dtype=float) - np.asarray(vals_b[:n], dtype=float)
+    if n == 1:
+        d = float(diffs[0])
+        return {"delta": d, "ci95_low": d, "ci95_high": d}
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, n, size=(n_boot, n))
+    boot = diffs[idx].mean(axis=1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    return {"delta": float(diffs.mean()), "ci95_low": float(lo), "ci95_high": float(hi)}
+
+
 def summarize_cogent() -> dict[str, dict]:
     methods = ["k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_both", "k2"]
     summary: dict[str, dict] = {}
     for m in methods:
         rows = []
-        for s in (0, 1, 2):
+        for s in range(5):
             p = RUNS_COGENT / f"s{s}_{m}" / "result.json"
             if p.exists():
                 rows.append(json.loads(p.read_text()))
@@ -81,14 +95,22 @@ def summarize_cogent() -> dict[str, dict]:
             "method": m,
             "k_max": rows[0]["k_max"],
             "n_seeds": len(rows),
+            "compute_matching": {
+                "pretrain_steps": rows[0].get("pretrain_steps", 400),
+                "rl_steps": rows[0].get("steps", 1000),
+                "cost_formula": "sum_{k=1}^K (1 + T_k) forward transitions",
+            },
             "acc_iid_mean": iid_mu,
             "acc_iid_se": iid_se,
+            "accs_iid": [r["acc_iid"] for r in rows],
             "acc_ood_mean": ood_mu,
             "acc_ood_se": ood_se,
+            "accs_ood": [r["acc_ood"] for r in rows],
             "gen_gap_mean": gap_mu,
             "gen_gap_se": gap_se,
             "cost_mean": cost_mu,
             "cost_se": cost_se,
+            "costs_ood": [r["cost_ood"] for r in rows],
             "majority_iid_mean": maj_iid_mu,
             "majority_ood_mean": maj_ood_mu,
             "iid_shortcut_ceiling": iid_sc_mu,
@@ -103,6 +125,12 @@ def summarize_cogent() -> dict[str, dict]:
             "iia1_flip_B": iia1_b,
             "seeds": rows,
         }
+    if "k2" in summary:
+        for m in summary:
+            if m != "k2":
+                summary[m]["paired_ood_vs_k2"] = _paired_seed_ci(
+                    summary["k2"]["accs_ood"], summary[m]["accs_ood"]
+                )
     (RUNS_COGENT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -120,7 +148,7 @@ def summarize_3hop() -> dict[str, dict]:
     summary: dict[str, dict] = {}
     for m in methods:
         rows = []
-        for s in (0, 1, 2):
+        for s in range(5):
             p = RUNS_3HOP / f"s{s}_{m}" / "result.json"
             if p.exists():
                 rows.append(json.loads(p.read_text()))
@@ -153,16 +181,29 @@ def summarize_3hop() -> dict[str, dict]:
             "method": m,
             "k_max": k_max,
             "n_seeds": len(rows),
+            "compute_matching": {
+                "pretrain_steps": rows[0]["config"].get("pretrain_steps", 400),
+                "rl_steps": rows[0]["config"].get("steps", 1000),
+                "cost_formula": "sum_{k=1}^K (1 + T_k) forward transitions",
+            },
             "accuracy_mean": acc_mu,
             "accuracy_se": acc_se,
+            "accuracies": [r["accuracy"] for r in rows],
             "cost_mean": cost_mu,
             "cost_se": cost_se,
+            "costs": [r["mean_cost"] for r in rows],
             "reads": reads,
             "causal_iia": c_means,
             "probe_trace": probe_trace,
             "sample_interpretation": rows[0]["causal"]["sample_interpretation"],
             "seeds": rows,
         }
+    if "k3_state_measured" in summary:
+        for m in summary:
+            if m != "k3_state_measured":
+                summary[m]["paired_vs_k3_state_measured"] = _paired_seed_ci(
+                    summary["k3_state_measured"]["accuracies"], summary[m]["accuracies"]
+                )
     (RUNS_3HOP / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -175,14 +216,14 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
     # Panel A: CoGenT IID vs OOD Generalization
     ax = axes[0]
     c_order = ["k1", "k2_answer", "k2_terminal", "k2_broadcast", "k2_both", "k2"]
-    c_labels = [
-        "K=1\nLUCID",
-        "K=2\nAnswer-Only",
-        "K=2\nTerm. Critic",
-        "K=2\nLaDi-RL\n(broadcast)",
-        "K=2\nLUCID\n(both stops)",
-        "K=2\nLUCID\n(state TD)",
-    ]
+    c_labels = {
+        "k1": "K=1\nLUCID",
+        "k2_answer": "K=2\nAnswer-Only",
+        "k2_terminal": "K=2\nTerm. Critic",
+        "k2_broadcast": "K=2\nLaDi-RL\n(broadcast)",
+        "k2_both": "K=2\nLUCID\n(both stops)",
+        "k2": "K=2\nLUCID\n(state TD)",
+    }
     present_c = [m for m in c_order if m in cogent]
     x = np.arange(len(present_c))
     w = 0.36
@@ -193,9 +234,14 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
 
     ax.bar(x - w / 2, iid_vals, width=w, yerr=iid_ses, color=BLUE, alpha=0.85, capsize=3, label="IID Val (Cond. A)")
     ax.bar(x + w / 2, ood_vals, width=w, yerr=ood_ses, color=GREEN, alpha=0.9, capsize=3, label="OOD Val (Cond. B)")
+    for i, m in enumerate(present_c):
+        pts_iid = cogent[m].get("accs_iid", [r["acc_iid"] for r in cogent[m]["seeds"]])
+        pts_ood = cogent[m].get("accs_ood", [r["acc_ood"] for r in cogent[m]["seeds"]])
+        ax.scatter([i - w / 2] * len(pts_iid), pts_iid, color=INK, s=11, zorder=4)
+        ax.scatter([i + w / 2] * len(pts_ood), pts_ood, color=INK, s=11, zorder=4)
     for i, (vi, vo) in enumerate(zip(iid_vals, ood_vals)):
-        ax.text(i - w / 2, vi + 0.02, f"{vi:.2f}", ha="center", fontsize=7.5, color=BLUE)
-        ax.text(i + w / 2, vo + 0.02, f"{vo:.2f}", ha="center", fontsize=7.5, color=GREEN, weight="bold")
+        ax.text(i - w / 2, vi + 0.025, f"{vi:.2f}", ha="center", fontsize=7.5, color=BLUE)
+        ax.text(i + w / 2, vo + 0.025, f"{vo:.2f}", ha="center", fontsize=7.5, color=GREEN, weight="bold")
     if present_c:
         sc_iid = float(np.mean([cogent[m]["iid_shortcut_ceiling"] for m in present_c]))
         sc_ood = float(np.mean([cogent[m]["ood_shortcut_ceiling"] for m in present_c]))
@@ -203,11 +249,11 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
         ax.axhline(sc_ood, color=RED, ls=":", lw=1.1, label=f"1-obj OOD transfer ({sc_ood:.2f})")
     ax.set_xticks(
         x,
-        [f"{c_labels[c_order.index(m)]}\n(n={cogent[m]['n_seeds']})" for m in present_c],
+        [f"{c_labels[m]}\n(n={cogent[m]['n_seeds']})" for m in present_c],
         fontsize=7.8,
     )
-    ax.set_ylim(0.0, 1.12)
-    ax.set_ylabel("Validation Accuracy (mean +/- SE)")
+    ax.set_ylim(0.0, 1.14)
+    ax.set_ylabel("Validation Accuracy (mean ± SE)")
     ax.set_title("(a) CoGenT Systematic Generalization (IID vs. OOD)", loc="left", fontsize=10.5, weight="bold")
     ax.legend(fontsize=7.5, frameon=False, loc="upper left", ncol=2)
 
@@ -222,15 +268,15 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
         "k3_both_stops",
         "k3_state_measured",
     ]
-    h_labels = [
-        "K=1\nLUCID",
-        "K=2\nLUCID",
-        "K=3\nAns-Only",
-        "K=3\nTerm.",
-        "K=3\nLaDi-RL",
-        "K=3\nLUCID\n(stops)",
-        "K=3\nLUCID\n(state TD)",
-    ]
+    h_labels = {
+        "k1_state_measured": "K=1\nLUCID",
+        "k2_state_measured": "K=2\nLUCID",
+        "k3_answer_only": "K=3\nAns-Only",
+        "k3_terminal": "K=3\nTerm.",
+        "k3_broadcast": "K=3\nLaDi-RL",
+        "k3_both_stops": "K=3\nLUCID\n(stops)",
+        "k3_state_measured": "K=3\nLUCID\n(state TD)",
+    }
     present_h = [m for m in h_order if m in hop3]
     xh = np.arange(len(present_h))
     h_vals = [hop3[m]["accuracy_mean"] for m in present_h]
@@ -241,16 +287,18 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
     ]
     ax.bar(xh, h_vals, yerr=h_ses, color=h_cols, width=0.58, capsize=3)
     for i, (m, v) in enumerate(zip(present_h, h_vals)):
+        pts_h = hop3[m].get("accuracies", [r["accuracy"] for r in hop3[m]["seeds"]])
+        ax.scatter([i] * len(pts_h), pts_h, color=INK, s=11, zorder=4)
         c_str = f"{v:.3f}\n(C={hop3[m]['cost_mean']:.1f})"
         ax.text(i, v + 0.025, c_str, ha="center", fontsize=7.5)
     ax.axhline(1.0 / 3.0, color=ORANGE, ls=":", lw=1.1, label="3-shape chance (0.333)")
     ax.set_xticks(
         xh,
-        [f"{h_labels[h_order.index(m)]}\n(n={hop3[m]['n_seeds']})" for m in present_h],
+        [f"{h_labels[m]}\n(n={hop3[m]['n_seeds']})" for m in present_h],
         fontsize=7.8,
     )
     ax.set_ylim(0.20, 1.05)
-    ax.set_ylabel("3-Hop Shape Accuracy (mean +/- SE)")
+    ax.set_ylabel("3-Hop Shape Accuracy (mean ± SE)")
     ax.set_title("(b) 3-Hop Relational Chain (K=3 Headroom & Credit)", loc="left", fontsize=10.5, weight="bold")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
 
@@ -285,8 +333,6 @@ def plot_lucid_figure(cogent: dict[str, dict], hop3: dict[str, dict]) -> Path:
     fig.tight_layout()
     out_fig = FIG_DIR / "10_lucid_3hop_and_cogent.png"
     fig.savefig(out_fig, dpi=170)
-    if OVERLEAF_DIR.exists():
-        fig.savefig(OVERLEAF_DIR / "10_lucid_3hop_and_cogent.png", dpi=170)
     plt.close(fig)
     return out_fig
 
