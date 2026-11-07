@@ -28,7 +28,7 @@ from cdr.interp.data import X, shortcut_ceiling, slots
 from cdr.model import CDRModel
 from cdr.rollout import sample_trajectory
 from cdr.tasks import Batch
-from cdr.train import pretrain_step, rl_step
+from cdr.train import current_git_sha, device_label, pretrain_step, rl_step, seed_everything
 
 
 def apply_cogent_layout(
@@ -183,7 +183,7 @@ def run_cogent_experiment(
     val_ood = splits["val_ood"].to(device)
 
     cfg = make_cogent_config(method, seed, steps, pretrain_steps, str(out_dir))
-    torch.manual_seed(seed)
+    seed_everything(seed, deterministic=True)
     model = CDRModel(cfg).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     gen = torch.Generator(device=device).manual_seed(seed)
@@ -221,14 +221,29 @@ def run_cogent_experiment(
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
+    n_iid_actual = int(val_iid.answer.shape[0])
+    n_ood_actual = int(val_ood.answer.shape[0])
+    se_iid = math.sqrt(acc_iid * (1.0 - acc_iid) / max(n_iid_actual, 1))
+    se_ood = math.sqrt(acc_ood * (1.0 - acc_ood) / max(n_ood_actual, 1))
     row = {
         "method": method,
+        "mode": "cogent",
+        "backbone": "slots",
         "seed": seed,
+        "steps": steps,
+        "pretrain_steps": pretrain_steps,
         "k_max": cfg.k_max,
+        "accuracy": acc_ood,
+        "val_se": se_ood,
+        "mean_cost": cost_ood,
+        "majority": sc["majority_ood"],
+        "n_val": n_ood_actual,
+        "git_sha": current_git_sha(),
+        "device": device_label(device),
         "acc_iid": acc_iid,
-        "se_iid": math.sqrt(acc_iid * (1.0 - acc_iid) / max(n_val, 1)),
+        "se_iid": se_iid,
         "acc_ood": acc_ood,
-        "se_ood": math.sqrt(acc_ood * (1.0 - acc_ood) / max(n_val, 1)),
+        "se_ood": se_ood,
         "gen_gap": acc_ood - acc_iid,
         "cost_iid": cost_iid,
         "cost_ood": cost_ood,
@@ -288,6 +303,8 @@ def main() -> None:
     parser.add_argument("--root", default="data/CLEVR_v1.0")
     parser.add_argument("--method", required=True)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--n-train", type=int, default=8000)
+    parser.add_argument("--n-val", type=int, default=1000)
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--pretrain-steps", type=int, default=400)
     parser.add_argument("--out-dir", required=True)
@@ -301,6 +318,8 @@ def main() -> None:
         steps=args.steps,
         pretrain_steps=args.pretrain_steps,
         out_dir=args.out_dir,
+        n_train=args.n_train,
+        n_val=args.n_val,
     )
     print(
         json.dumps(

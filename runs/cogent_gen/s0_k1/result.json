@@ -39,5 +39,16 @@
   "majority_iid": 0.503000020980835,
   "majority_ood": 0.503000020980835,
   "iid_fixed_sign_ood_shortcut": 0.13899999856948853,
-  "best_sign_ood_shortcut": 0.8610000014305115
+  "best_sign_ood_shortcut": 0.8610000014305115,
+  "mode": "cogent",
+  "backbone": "slots",
+  "steps": 1000,
+  "pretrain_steps": 400,
+  "accuracy": 0.14000000059604645,
+  "val_se": 0.010972693399031681,
+  "mean_cost": 4.0,
+  "majority": 0.503000020980835,
+  "n_val": 1000,
+  "git_sha": "c2ac854",
+  "device": "NVIDIA RTX A6000"
 }

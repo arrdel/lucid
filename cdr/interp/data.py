@@ -90,18 +90,48 @@ def twins(data: dict[str, torch.Tensor], seed: int = 0) -> dict[str, dict[str, t
     return out
 
 
-def shortcut_ceiling(data: dict[str, torch.Tensor]) -> dict[str, float]:
-    """Best single-threshold accuracy using only x_A or only x_B."""
+def shortcut_ceiling(
+    data: dict[str, torch.Tensor],
+    reference: dict[str, torch.Tensor] | None = None,
+) -> dict[str, float]:
+    """Best single-threshold accuracy using only x_A or only x_B.
+
+    If `reference` is provided (e.g. IID Condition A), also evaluates the
+    threshold and sign selected on `reference` when applied to `data` (e.g. OOD
+    Condition B), returned under `x_A_only_ref_sign` and `x_B_only_ref_sign`.
+    """
     a, b = slots(data["scene"], data["question"])
     rows = torch.arange(a.shape[0])
     y = data["answer"].float()
-    res = {}
-    for name, x in (("x_A_only", data["scene"][rows, a, X]), ("x_B_only", data["scene"][rows, b, X])):
+    res: dict[str, float] = {}
+    ref_ab = slots(reference["scene"], reference["question"]) if reference is not None else None
+    ref_rows = torch.arange(ref_ab[0].shape[0]) if ref_ab is not None else None
+    ref_y = reference["answer"].float() if reference is not None else None
+
+    for idx_slot, (name, x) in enumerate(
+        (("x_A_only", data["scene"][rows, a, X]), ("x_B_only", data["scene"][rows, b, X]))
+    ):
         best = 0.0
+        best_ref = -1.0
+        ref_eval = 0.0
+        x_ref = (
+            reference["scene"][ref_rows, ref_ab[idx_slot], X]
+            if (reference is not None and ref_ab is not None and ref_rows is not None)
+            else None
+        )
         for thr in torch.linspace(0, 1, 201):
             for sign in (1, -1):
                 pred = ((x - thr) * sign < 0).float()
-                best = max(best, float((pred == y).float().mean()))
+                acc = float((pred == y).float().mean())
+                best = max(best, acc)
+                if x_ref is not None and ref_y is not None:
+                    pred_ref = ((x_ref - thr) * sign < 0).float()
+                    acc_ref = float((pred_ref == ref_y).float().mean())
+                    if acc_ref > best_ref:
+                        best_ref = acc_ref
+                        ref_eval = acc
         res[name] = best
+        if x_ref is not None:
+            res[f"{name}_ref_sign"] = ref_eval
     res["majority"] = float(max(y.mean(), 1 - y.mean()))
     return res

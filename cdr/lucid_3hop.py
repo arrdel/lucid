@@ -34,6 +34,7 @@ from cdr.credit import (
 )
 from cdr.model import bernoulli_log_prob, gaussian_log_prob, sigma_at
 from cdr.rewards import grounding_reward, structural_reward
+from cdr.train import current_git_sha, device_label, seed_everything
 
 N_OBJECTS = 10
 FEAT_DIM = len(COLORS) + len(SHAPES) + 3 + 1  # 8 colors + 3 shapes + (x, y, z) + present = 15
@@ -937,8 +938,9 @@ def train_3hop(
     train_data: dict[str, torch.Tensor],
     val_data: dict[str, torch.Tensor],
     out_dir: Path | None = None,
+    method: str | None = None,
 ) -> dict[str, object]:
-    torch.manual_seed(cfg.seed)
+    seed_everything(cfg.seed, deterministic=True)
     device = train_data["scene"].device
     model = Lucid3HopModel(cfg).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
@@ -963,7 +965,21 @@ def train_3hop(
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
 
+    resolved_method = method or (
+        f"k{cfg.k_max}_{cfg.credit}" if cfg.stop == "fixed" else f"k{cfg.k_max}_{cfg.stop}_stops"
+    )
     res = evaluate_3hop(model, val_data, cfg, seed=cfg.seed)
+    counts = torch.bincount(val_data["answer"], minlength=N_SHAPES).float()
+    res["method"] = resolved_method
+    res["mode"] = "lucid_3hop"
+    res["backbone"] = "slots"
+    res["seed"] = cfg.seed
+    res["steps"] = cfg.steps
+    res["pretrain_steps"] = cfg.pretrain_steps
+    res["k_max"] = cfg.k_max
+    res["majority"] = float((counts.max() / counts.sum().clamp_min(1.0)).item())
+    res["git_sha"] = current_git_sha()
+    res["device"] = device_label(device)
     res["config"] = asdict(cfg)
     if out_dir is not None:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -1016,9 +1032,7 @@ def main() -> None:
         lambda_ground=lg,
         lambda_struct=ls,
     )
-    res = train_3hop(cfg, train_data, val_data, Path(args.out_dir))
-    res["method"] = args.method
-    Path(args.out_dir, "result.json").write_text(json.dumps(res, indent=2) + "\n")
+    res = train_3hop(cfg, train_data, val_data, Path(args.out_dir), method=args.method)
     print(
         json.dumps(
             {

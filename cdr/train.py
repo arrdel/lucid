@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import subprocess
 from dataclasses import asdict
@@ -25,6 +26,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def seed_everything(seed: int, deterministic: bool = True) -> None:
     """Set random, NumPy, PyTorch, and CUDA deterministic flags."""
+    if deterministic:
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -268,7 +271,15 @@ def train(
     metrics_path = out / "metrics.jsonl"
 
     if resume_from is not None:
-        model, opt, _, meta, generator = load_checkpoint(resume_from, device, resume_rng=True)
+        raw_ckpt = torch.load(resume_from, map_location=device, weights_only=False)
+        seed_everything(int(raw_ckpt["config"].get("seed", cfg.seed)), deterministic=True)
+        model, opt, loaded_cfg, meta, generator = load_checkpoint(resume_from, device, resume_rng=True)
+        loaded_cfg.steps = cfg.steps
+        loaded_cfg.out_dir = cfg.out_dir
+        loaded_cfg.log_every = cfg.log_every
+        loaded_cfg.eval_batches = cfg.eval_batches
+        cfg = loaded_cfg
+        cfg.to_json(out / "config.json")
         start_rl_step = int(meta["step"])
         mode = "a" if metrics_path.exists() else "w"
     else:
@@ -311,13 +322,14 @@ def train(
                 handle.write(json.dumps(row) + "\n")
                 handle.flush()
 
+    saved_step = max(start_rl_step, final_step)
     save_checkpoint(
         out / "checkpoint.pt",
         model,
         opt,
         cfg,
         generator=generator,
-        step=final_step,
+        step=saved_step,
         phase="rl",
     )
     return out

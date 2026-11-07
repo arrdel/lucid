@@ -109,5 +109,14 @@
     "lambda_struct": 0.4,
     "lambda_comp": 0.01
   },
-  "method": "k2_state_measured"
+  "method": "k2_state_measured",
+  "mode": "lucid_3hop",
+  "backbone": "slots",
+  "seed": 0,
+  "steps": 1000,
+  "pretrain_steps": 400,
+  "k_max": 2,
+  "majority": 0.345,
+  "git_sha": "c2ac854",
+  "device": "NVIDIA RTX A6000"
 }

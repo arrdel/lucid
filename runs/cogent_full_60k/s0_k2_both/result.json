@@ -58,5 +58,16 @@
     "ctrl_move_other_state0": 1.0,
     "ctrl_move_other_state1": 1.0,
     "swap_all_move_other": 1.0
-  }
+  },
+  "mode": "cogent",
+  "backbone": "slots",
+  "steps": 2000,
+  "pretrain_steps": 600,
+  "accuracy": 0.9022500514984131,
+  "val_se": 0.004695606884885169,
+  "mean_cost": 6.012500286102295,
+  "majority": 0.5009999871253967,
+  "n_val": 4000,
+  "git_sha": "c2ac854",
+  "device": "NVIDIA RTX A6000"
 }
